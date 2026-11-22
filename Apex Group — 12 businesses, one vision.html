@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apex Group — 12 businesses, one vision</title>
+<style>
+:root{--bg:#f7f7f4;--card:#fff;--tx:#16181d;--mu:#5d6370;--bd:#e3e3dc;--h:222;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111317;--card:#1a1d23;--tx:#eceef2;--mu:#98a0ae;--bd:#2a2e37;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111317;--card:#1a1d23;--tx:#eceef2;--mu:#98a0ae;--bd:#2a2e37;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit;text-decoration:none}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--bd)}
+header .w{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:8px 12px;flex-wrap:wrap}
+.logo{font-weight:800;letter-spacing:-.02em;font-size:20px}
+.logo b{color:hsl(var(--h) 75% 55%)}
+nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-block;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:9px 16px;border-radius:10px;font:600 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer}
+.btn.p{background:hsl(var(--h) 70% 48%);border-color:transparent;color:#fff}
+.hero{padding:72px 0 48px}
+.hero h1{font-size:clamp(34px,6vw,60px);line-height:1.05;margin:0 0 16px;letter-spacing:-.03em;max-width:15ch}
+.hero p{color:var(--mu);font-size:18px;max-width:56ch;margin:0 0 24px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:32px 0}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:28px;letter-spacing:-.02em}
+.stat span{color:var(--mu);font-size:14px}
+h2{font-size:28px;letter-spacing:-.02em;margin:48px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{display:block;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px;border-top:4px solid hsl(var(--h) 70% 52%);transition:transform .15s}
+.card:hover{transform:translateY(-3px)}
+.card .ic{font-size:30px}
+.card h3{margin:8px 0 4px;font-size:18px}
+.card p{margin:0;color:var(--mu);font-size:14px}
+.card small{display:block;margin-top:12px;font-weight:600;color:hsl(var(--h) 65% 48%)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:22px}
+footer{margin-top:64px;border-top:1px solid var(--bd);padding:28px 0;color:var(--mu);font-size:14px}
+.ubar{background:hsl(var(--h) 60% 18%);color:#fff;padding:10px 0;font-size:14px}
+.ubar .w{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ubar a.back{font-weight:700;background:rgba(255,255,255,.14);padding:6px 12px;border-radius:8px}
+.chips{display:flex;gap:6px;overflow-x:auto;flex:1;min-width:0}
+.chips a{white-space:nowrap;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.08)}
+.uhero{background:linear-gradient(135deg,hsl(var(--h) 70% 40%),hsl(calc(var(--h) + 40) 70% 30%));color:#fff;padding:64px 0}
+.uhero h1{font-size:clamp(32px,5vw,52px);margin:8px 0;letter-spacing:-.03em}
+.uhero p{max-width:60ch;opacity:.9;font-size:18px}
+form{display:grid;gap:10px}
+input,select,textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--bd);white-space:nowrap}
+.note{color:var(--mu);font-size:13px}
+.ok{color:#1a9a55;font-weight:600}
+.login{max-width:400px;margin:64px auto}
+input,select,textarea{font-size:16px;min-height:44px}
+img,svg,video{max-width:100%;height:auto}
+@media(max-width:900px){.hero{padding:52px 0 32px}.uhero{padding:48px 0}}
+@media(max-width:640px){.w{padding:0 16px}header .w{padding-top:8px;padding-bottom:8px}.logo{font-size:18px}nav .btn{padding:8px 12px;font-size:13px}.hero{padding:36px 0 20px}.hero p,.uhero p{font-size:16px}h2{font-size:24px;margin:36px 0 12px}.grid{grid-template-columns:1fr 1fr;gap:10px}.card{padding:14px}.card .ic{font-size:26px}.card h3{font-size:16px}.card p{font-size:13px}.stats{grid-template-columns:1fr 1fr}.stat b{font-size:24px}.ubar .chips{flex-basis:100%;order:3}.box{padding:16px}.login{margin:28px auto}th,td{padding:8px}td:last-child{white-space:normal;min-width:160px}}
+@media(max-width:380px){.grid{grid-template-columns:1fr}.hero h1{font-size:30px}}
+@media(pointer:coarse){.btn{min-height:44px}.chips a{padding:9px 12px}}
+@media(hover:none){.card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w"><a class="logo" href="#home">Apex<b>Group</b></a><nav id="nav"></nav></div></header>
+<main id="app"></main>
+<script>
+var U=[
+{id:"realty",n:"Apex Realty",i:"🏢",h:222,t:"Spaces that build futures",d:"Residential, commercial and industrial property development and management across major cities.",s:["Residential projects","Commercial leasing","Property management"],k:"2.4M sq ft built"},
+{id:"logistics",n:"Apex Logistics",i:"🚚",h:28,t:"Moving business forward",d:"Freight, warehousing and last-mile delivery with real-time tracking.",s:["Road and air freight","Smart warehousing","Last-mile delivery"],k:"18,000 shipments/mo"},
+{id:"foods",n:"Apex Foods",i:"🍽️",h:12,t:"Fresh, trusted, everywhere",d:"Packaged foods, dairy and a growing restaurant chain.",s:["Packaged foods","Dairy","Restaurants"],k:"120 outlets"},
+{id:"tech",n:"Apex Tech",i:"💻",h:262,t:"Software that scales",d:"Enterprise software, cloud and AI solutions for modern organisations.",s:["Custom software","Cloud and DevOps","AI and analytics"],k:"250+ engineers"},
+{id:"energy",n:"Apex Energy",i:"⚡",h:48,t:"Powering tomorrow",d:"Solar, wind and storage projects for homes, industry and the grid.",s:["Solar EPC","Wind projects","Battery storage"],k:"600 MW installed"},
+{id:"health",n:"Apex Health",i:"🏥",h:350,t:"Care that comes first",d:"Multi-speciality hospitals, diagnostics and telemedicine.",s:["Hospitals","Diagnostics","Telemedicine"],k:"9 facilities"},
+{id:"hospitality",n:"Apex Hospitality",i:"🏨",h:190,t:"Stay. Celebrate. Return.",d:"Hotels, resorts and event venues with signature service.",s:["Luxury hotels","Resorts","Banquets and events"],k:"14 properties"},
+{id:"finance",n:"Apex Finance",i:"💳",h:150,t:"Capital with confidence",d:"Lending, insurance and wealth management for individuals and businesses.",s:["Business loans","Insurance","Wealth advisory"],k:"Serving 400K clients"},
+{id:"retail",n:"Apex Retail",i:"🛍️",h:310,t:"Everything you love",d:"Supermarkets, fashion and an omnichannel online store.",s:["Supermarkets","Fashion","E-commerce"],k:"85 stores"},
+{id:"education",n:"Apex Education",i:"🎓",h:205,t:"Learning without limits",d:"Schools, a university campus and online skill academies.",s:["K-12 schools","University","Online academy"],k:"30,000 learners"},
+{id:"media",n:"Apex Media",i:"🎬",h:290,t:"Stories that travel",d:"Film production, streaming, news and digital advertising.",s:["Film and TV","Streaming","Digital ads"],k:"40M monthly viewers"},
+{id:"agro",n:"Apex Agro",i:"🌾",h:100,t:"Rooted in progress",d:"Farm inputs, agri-tech and direct farmer-to-market supply chains.",s:["Seeds and inputs","Agri-tech","Farm-to-market"],k:"50K farmers"}
+];
+var mem={};
+function sg(k){try{var v=localStorage.getItem(k);return v==null?mem[k]:v}catch(e){return mem[k]}}
+function ss(k,v){mem[k]=v;try{localStorage.setItem(k,v)}catch(e){}}
+function getLog(id){try{return JSON.parse(sg("apex-log-"+id)||"[]")}catch(e){return[]}}
+function authed(){try{return sessionStorage.getItem("apex-auth")==="1"}catch(e){return mem.auth==="1"}}
+function setAuth(v){mem.auth=v?"1":"0";try{sessionStorage.setItem("apex-auth",v?"1":"0")}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var app=document.getElementById("app"),nav=document.getElementById("nav");
+function setH(h){document.documentElement.style.setProperty("--h",h)}
+function find(id){return U.filter(function(u){return u.id===id})[0]}
+
+function navbar(){
+  nav.innerHTML=authed()
+   ?'<a class="btn" href="#dashboard">Dashboard</a><button class="btn" onclick="setAuth(false);location.hash=\'home\';route()">Log out</button>'
+   :'<a class="btn" href="#home">Our businesses</a><a class="btn p" href="#login">Log in</a>';
+}
+function home(){
+  setH(222);document.title="Apex Group — 12 businesses, one vision";
+  var cards=U.map(function(u){return'<a class="card" style="--h:'+u.h+'" href="#unit-'+u.id+'"><div class="ic">'+u.i+'</div><h3>'+u.n+'</h3><p>'+u.t+'</p><small>Visit website →</small></a>'}).join("");
+  app.innerHTML='<div class="w"><section class="hero"><h1>One group. Twelve businesses. Endless reach.</h1><p>Apex Group brings together companies across property, logistics, food, technology, energy, healthcare, hospitality, finance, retail, education, media and agriculture — each with its own website, team and data.</p><a class="btn p" href="#businesses">Explore businesses</a> <a class="btn" href="#about">About the group</a></section>'
+  +'<div class="stats"><div class="stat"><b>12</b><span>Business units</span></div><div class="stat"><b>25+</b><span>Years of growth</span></div><div class="stat"><b>45,000</b><span>Employees</span></div><div class="stat"><b>18</b><span>Countries</span></div></div>'
+  +'<h2 id="businesses">Our businesses</h2><div class="grid">'+cards+'</div>'
+  +'<h2 id="about">About the group</h2><div class="two"><div class="box"><h3>Our vision</h3><p>To build enduring businesses that improve everyday life, with every unit run independently and measured transparently.</p></div><div class="box"><h3>How we operate</h3><p>Each business has its own website and its own data log for leads, bookings and feedback, all visible to leadership through one secure dashboard.</p></div><div class="box"><h3>Contact the group office</h3><p>corporate@apexgroup.example<br>+91 40 0000 0000<br>Hyderabad, India</p></div></div></div>'
+  +'<footer><div class="w">© 2026 Apex Group. Sample content for demonstration.</div></footer>';
+}
+function unit(id){
+  var u=find(id);if(!u)return home();
+  setH(u.h);document.title=u.n+" — Apex Group";
+  var chips=U.filter(function(x){return x.id!==id}).map(function(x){return'<a href="#unit-'+x.id+'">'+x.i+' '+x.n.replace("Apex ","")+'</a>'}).join("");
+  app.innerHTML='<div class="ubar"><div class="w"><a class="back" href="#home">← Apex Group home</a><div class="chips">'+chips+'</div></div></div>'
+  +'<section class="uhero"><div class="w"><div style="font-size:44px">'+u.i+'</div><h1>'+u.n+'</h1><p><b>'+u.t+'.</b> '+u.d+'</p><span class="btn" style="background:rgba(255,255,255,.15);color:#fff;border:0">'+u.k+'</span></div></section>'
+  +'<div class="w"><h2>What we do</h2><div class="grid">'+u.s.map(function(s){return'<div class="card"><h3>'+s+'</h3><p>Delivered by '+u.n+' with the quality standards of Apex Group.</p></div>'}).join("")+'</div>'
+  +'<h2>Get in touch</h2><div class="two"><div class="box"><form id="f"><select name="type"><option>Inquiry</option><option>Booking</option><option>Feedback</option><option>Partnership</option></select><input name="name" placeholder="Your name" required><input name="email" type="email" placeholder="Email" required><input name="phone" placeholder="Phone"><textarea name="msg" rows="4" placeholder="How can we help?"></textarea><button class="btn p" type="submit">Send to '+u.n+'</button><div id="ok" class="ok"></div></form><p class="note">Submissions are logged in this unit\u2019s own data log.</p></div>'
+  +'<div class="box"><h3>Explore the group</h3><p>'+u.n+' is part of Apex Group. Discover our other businesses from the bar above, or return to the central home page.</p><a class="btn" href="#home">Back to Apex Group</a></div></div></div>'
+  +'<footer><div class="w">© 2026 '+u.n+', an Apex Group company.</div></footer>';
+  document.getElementById("f").onsubmit=function(e){
+    e.preventDefault();var fd=new FormData(e.target),r={t:new Date().toLocaleString()};
+    fd.forEach(function(v,k){r[k]=v});
+    var l=getLog(id);l.unshift(r);ss("apex-log-"+id,JSON.stringify(l));
+    e.target.reset();document.getElementById("ok").textContent="Thank you — your message was logged."};
+}
+function login(){
+  setH(222);document.title="Log in — Apex Group";
+  app.innerHTML='<div class="w"><div class="box login"><h2 style="margin-top:0">Group login</h2><form id="lf"><input id="u" placeholder="Username" autocomplete="username"><input id="p" type="password" placeholder="Password" autocomplete="current-password"><button class="btn p">Log in</button><div id="e" class="note"></div></form><p class="note">Demo access: admin / apex123. This is a front-end demo; real security needs a server.</p><a href="#home" class="note">← Back to Apex Group</a></div></div>';
+  document.getElementById("lf").onsubmit=function(e){e.preventDefault();
+    if(document.getElementById("u").value==="admin"&&document.getElementById("p").value==="apex123"){setAuth(true);location.hash="dashboard"}
+    else document.getElementById("e").textContent="Incorrect username or password."};
+}
+function dash(){
+  if(!authed()){location.hash="login";return}
+  setH(222);document.title="Dashboard — Apex Group";
+  var rows=U.map(function(u){var l=getLog(u.id);return'<tr><td>'+u.i+' '+u.n+'</td><td>'+l.length+'</td><td>'+(l[0]?esc(l[0].t):"—")+'</td><td><a class="btn" href="#dashboard-'+u.id+'">View log</a></td></tr>'}).join("");
+  var tot=U.reduce(function(a,u){return a+getLog(u.id).length},0);
+  app.innerHTML='<div class="w"><h2>Group dashboard</h2><div class="stats"><div class="stat"><b>'+tot+'</b><span>Total records</span></div><div class="stat"><b>'+U.length+'</b><span>Business units</span></div></div><div class="box tw"><table><tr><th>Business</th><th>Records</th><th>Latest</th><th></th></tr>'+rows+'</table></div><p class="note">Logs are stored per business unit in this browser.</p></div>';
+}
+function dlog(id){
+  if(!authed()){location.hash="login";return}
+  var u=find(id);if(!u)return dash();setH(u.h);
+  var l=getLog(id);
+  app.innerHTML='<div class="w"><h2>'+u.i+' '+u.n+' — data log</h2><p><a class="btn" href="#dashboard">← Dashboard</a> <a class="btn" href="#unit-'+id+'">Open website</a> <button class="btn" id="cp">Copy CSV</button> <button class="btn" id="cl">Clear log</button></p><div class="box tw"><table><tr><th>Time</th><th>Type</th><th>Name</th><th>Email</th><th>Phone</th><th>Message</th></tr>'
+  +(l.length?l.map(function(r){return'<tr><td>'+esc(r.t)+'</td><td>'+esc(r.type)+'</td><td>'+esc(r.name)+'</td><td>'+esc(r.email)+'</td><td>'+esc(r.phone||"")+'</td><td>'+esc(r.msg||"")+'</td></tr>'}).join(""):'<tr><td colspan="6">No records yet.</td></tr>')+'</table></div></div>';
+  document.getElementById("cl").onclick=function(){if(confirm("Clear this log?")){ss("apex-log-"+id,"[]");dlog(id)}};
+  document.getElementById("cp").onclick=function(){
+    var c=["time,type,name,email,phone,message"].concat(l.map(function(r){return[r.t,r.type,r.name,r.email,r.phone||"",r.msg||""].map(function(x){return'"'+String(x).replace(/"/g,'""')+'"'}).join(",")})).join("\n");
+    try{navigator.clipboard.writeText(c);this.textContent="Copied"}catch(e){this.textContent="Copy failed"}};
+}
+function route(){
+  var h=(location.hash||"#home").slice(1);navbar();
+  if(h==="businesses"||h==="about"){if(!document.getElementById(h))home();var el=document.getElementById(h);if(el)el.scrollIntoView();return}
+  window.scrollTo(0,0);
+  if(h.indexOf("unit-")===0)unit(h.slice(5));
+  else if(h==="login")login();
+  else if(h==="dashboard")dash();
+  else if(h.indexOf("dashboard-")===0)dlog(h.slice(10));
+  else home();
+}
+window.addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
