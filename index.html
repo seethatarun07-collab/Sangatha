@@ -1,3 +1,6 @@
+Index · HTML
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,7 +18,7 @@ a{color:inherit;text-decoration:none}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:#fff;border-bottom:1px solid var(--bd)}
 header .w{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:8px 12px;flex-wrap:wrap}
 .lg{display:flex;align-items:center;gap:12px;color:var(--n)}.lg svg{height:38px;width:auto;flex:none}.lg .tx{display:flex;flex-direction:column}.lg b{font:900 24px/1 "Arial Black","Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em}.lg .sl{font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-top:5px;white-space:nowrap}
-
+ 
 nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;min-height:42px;border:1px solid var(--n);background:#fff;color:var(--n);padding:0 20px;border-radius:2px;font:700 14px "Helvetica Neue",Arial,sans-serif;letter-spacing:.03em;cursor:pointer}
 .btn.p{background:var(--n);color:#fff}
@@ -163,7 +166,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;
 var app=document.getElementById("app"),nav=document.getElementById("nav");
 function setH(h){document.documentElement.style.setProperty("--h",h)}
 function find(id){return U.filter(function(u){return u.id===id})[0]}function fa(id){return ALL.filter(function(u){return u.id===id})[0]}
-
+ 
 function navbar(){var o="";
   if(LU){var sh=LU.id==="truefoods";[["","Home"],["why","Why Us"]].concat(sh?[["products","Products"]]:[]).concat([["svc",sh?"Baskets":"Services"],["contact","Contact Us"]]).forEach(function(x){var h=LU.id+(x[0]?"-"+x[0]:"");o+='<a class="btn'+(R==="unit-"+h?" on":"")+'" href="#unit-'+h+'">'+x[1]+'</a>'});if(sh)o+='<a class="btn" href="#account">'+(me()?"My account":"Sign in / Register")+'</a>'}
   else[["home","Home"],["membership","Membership"],["businesses","Our Businesses"],["partners","Partners"],["careers","Careers"],["notifications","Notifications ("+nfs().length+")"],["account",me()?"My account":"Sign in / Register"]].forEach(function(x){o+='<a class="btn'+(R===x[0]?" on":"")+'" href="#'+x[0]+'">'+x[1]+'</a>'});
