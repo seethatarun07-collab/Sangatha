@@ -157,12 +157,155 @@ body.unit .dg{background:var(--n);box-shadow:0 6px 20px rgba(0,0,0,.28),0 0 0 2p
 .bgart .m{opacity:.09}.bgart .m *{fill:currentColor;stroke:currentColor}
 body{background:radial-gradient(1000px 520px at 100% 0,var(--soft),transparent 62%),radial-gradient(800px 520px at 0 100%,var(--soft),transparent 62%),var(--w) fixed}
 .uhero svg.art.tf{max-width:460px}.art.tf .fl{stroke-dasharray:1 14;animation:fl 1.6s linear infinite}@keyframes fl{to{stroke-dashoffset:-15}}@media(prefers-reduced-motion:reduce){.art.tf .fl{animation:none}}
+/* ===== Location capture component ===== */
+.lc{border:1px solid var(--bd);border-radius:20px;padding:16px;margin:0;display:grid;gap:10px;background:#fff;min-width:0}
+.lc legend{padding:0 8px;font-weight:700;color:var(--n)}
+.lc-gps{justify-content:center;min-height:48px;font-size:15px}
+.lc-mp{justify-content:center}
+.lc-st{min-height:20px}
+.lc-st.ok{color:var(--n);font-weight:700}.lc-st.warn{color:#8a5a00;font-weight:700}.lc-st.err{color:#b00020;font-weight:700}
+.lc-r3{display:grid;grid-template-columns:1.2fr 1.2fr .8fr;gap:10px}
+.lc-ll{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lc label.f{display:grid;gap:4px;font-size:12px;color:var(--mu);font-weight:700}
+.lc-map{display:none;position:relative;z-index:0;height:260px;border-radius:16px;overflow:hidden;border:1px solid var(--bd);background:var(--soft)}
+.lc-map.on{display:block}
+.lc-pinw{background:none;border:0}
+.lc-pin{width:26px;height:26px;border-radius:50% 50% 50% 0;background:var(--n);border:3px solid #fff;transform:rotate(-45deg);box-shadow:0 2px 6px rgba(0,0,0,.45)}
+.lc-sv{display:none;border-radius:14px;padding:10px 14px;font-weight:700;font-size:14px}
+.lc-sv.serviceable,.lc-sv.not_serviceable,.lc-sv.pending,.lc-sv.bad{display:block}
+.lc-sv.serviceable{background:var(--soft);color:var(--n);border:1px solid var(--n)}
+.lc-sv.not_serviceable,.lc-sv.bad{background:#fdecea;color:#b00020;border:1px solid #b00020}
+.lc-sv.pending{background:#fff7e0;color:#6b4a00;border:1px solid #fbaa13}
+.lc-er{display:none;background:#fdecea;color:#b00020;border-radius:14px;padding:10px 14px;font-size:14px;font-weight:600}
+@media(max-width:640px){.lc-r3{grid-template-columns:1fr}}
+
+/* ===== Shop: category navigation + product grid ===== */
+.shop{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;align-items:start}
+.shs{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--hh,64px) + 16px);max-height:calc(100vh - var(--hh,64px) - 40px);overflow:auto;border:1px solid var(--bd);border-radius:26px;padding:14px;background:#fff}
+.shs h3{margin:4px 8px 10px;font-size:15px;color:var(--n)}
+.cn{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;padding:8px 14px;border:0;background:none;border-radius:16px;text-align:left;font:600 15px "Helvetica Neue",Arial,sans-serif;color:var(--tx);cursor:pointer}
+.cn:hover{background:var(--soft)}
+.cn:focus-visible{outline:2px solid var(--n);outline-offset:1px}
+.cn small{font-size:12px;font-weight:700;color:var(--mu);min-width:22px;text-align:right}
+.cn.in{color:var(--n);font-weight:800}
+.cn.on{background:var(--n);color:#fff}.cn.on small{color:rgba(255,255,255,.8)}
+.cs{margin:0 0 6px 18px;padding-left:8px;border-left:2px solid var(--bd)}
+.cs .cn{font-weight:500;font-size:14px;min-height:38px}.cs .cn.on{font-weight:700}
+.cdv{height:1px;background:var(--bd);margin:8px 10px}
+.msub{display:none}
+.shm{min-width:0}
+.sh{margin:0 0 2px;font-size:clamp(24px,3vw,32px)}
+#shh{scroll-margin-top:calc(var(--hh,64px) + 96px)}
+.tbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.tbar input[type=search]{flex:1 1 220px;width:auto}
+.tbar select{flex:0 1 210px;width:auto}
+.ckl{display:flex;gap:8px;align-items:center;font-size:14px}.ckl input{width:auto;min-height:0}
+.fr{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+.fr>b{font-size:13px;color:var(--mu);margin-right:4px}
+.fc{border:1px solid var(--n);background:#fff;color:var(--n);border-radius:999px;min-height:34px;padding:0 14px;font:600 13px "Helvetica Neue",Arial,sans-serif;cursor:pointer}
+.fc.on{background:var(--n);color:#fff}
+.bb{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:var(--soft);border-radius:20px;padding:12px 16px;margin:0 0 16px;font-size:14px}
+.bb .btn{min-height:38px}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-bottom:8px}
+.sc{border:1px solid var(--bd);border-radius:26px;padding:16px;display:flex;flex-direction:column;gap:8px;background:#fff;min-width:0}
+.sc.na{opacity:.72}
+.sc .pi svg{height:140px}
+.sc h3{margin:2px 0 0;color:var(--n);font-size:18px}
+.sc p{margin:0;font-size:13px;color:var(--mu)}
+.bdgs{display:flex;gap:6px;flex-wrap:wrap}
+.bg{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;background:var(--soft);color:var(--n)}
+.bg.u{background:#eee;color:#555}.bg.h{background:var(--hl);color:var(--n)}
+.sc .vs{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0}
+.vb{border:1px solid var(--n);background:#fff;color:var(--n);border-radius:999px;min-height:32px;padding:0 14px;font:600 13px "Helvetica Neue",Arial,sans-serif;cursor:pointer}
+.vb.on{background:var(--n);color:#fff}
+.sc .ft{margin-top:auto;display:grid;gap:10px;padding-top:6px}
+.sc .pr{font-size:22px}
+.sc .btn{justify-content:center;width:100%}
+.qs{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--n);border-radius:999px;overflow:hidden;min-height:42px}
+.qs button{border:0;background:var(--n);color:#fff;width:48px;min-height:42px;font:700 20px "Helvetica Neue",Arial,sans-serif;cursor:pointer}
+.qs button:disabled{opacity:.4;cursor:default}
+.qs b{color:var(--n)}
+.gh3{margin:26px 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;color:var(--n)}
+.gh3 button{border:0;background:none;color:var(--n);font:700 14px "Helvetica Neue",Arial,sans-serif;text-decoration:underline;cursor:pointer}
+@media(max-width:860px){
+ .shop{grid-template-columns:minmax(0,1fr);gap:12px}
+ .shs{top:calc(env(safe-area-inset-top,0px) + var(--hh,64px));z-index:8;max-height:none;overflow:visible;border:0;border-bottom:1px solid var(--bd);border-radius:0;padding:8px 0;background:#fff;box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax)}
+ .shs h3,.cdv{display:none}
+ .cl,.msub{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+ .msub{margin-top:6px}
+ .cg{display:contents}
+ .cs{display:none}
+ .cn{flex:none;width:auto;min-height:40px;border:1px solid var(--bd);border-radius:999px;white-space:nowrap}
+ .cn.on{border-color:var(--n)}
+ .msub .cn{min-height:36px;font-size:13px;font-weight:600}
+ .tbar select{flex:1 1 150px}
+}
+@media(max-width:480px){.sg{grid-template-columns:minmax(0,1fr)}}
+/* ===== Photos, category tiles, charts, timeline ===== */
+.pic{position:relative;overflow:hidden}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff;z-index:1}
+.ct{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:0 0 18px}
+.ctl{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:140px;padding:16px;border:0;border-radius:24px;text-align:left;cursor:pointer;color:#fff;background:linear-gradient(145deg,var(--n),rgba(0,0,0,.35)),var(--n);font-family:inherit}
+.ctl:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.ctl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.ctl>*{position:relative}
+.ctl .ci{font-size:34px;line-height:1.1}.ctl b{font-size:17px}.ctl small{font-size:12px;opacity:.9}
+.ctl .cth{display:flex;gap:4px;margin-top:auto;padding-top:8px}.ctl .cth i{width:16px;height:16px;border-radius:50%;border:2px solid #fff}
+.br b{text-align:right}
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 0;position:relative}
+.tm{background:#fff;border:1px solid var(--bd);border-top:5px solid var(--n);border-radius:16px;padding:10px 12px;display:grid;gap:8px;align-content:start}
+.tmh{font-weight:800;color:var(--n)}
+.tmi{display:grid;grid-template-columns:34px 1fr;gap:8px;align-items:center;font-size:13px}
+.tb{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-size:18px;border:2px solid var(--n)}
+.stp{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0;text-align:center}
+.stp div{opacity:.45}.stp div.dn{opacity:1}
+.stp span{display:grid;place-items:center;width:44px;height:44px;margin:0 auto 4px;border-radius:50%;background:var(--soft);border:2px solid var(--bd);font-size:20px}
+.stp .dn span{background:var(--n);border-color:var(--n)}
+.stp small{display:block;font-size:12px;font-weight:700;color:var(--n)}
+.br:nth-child(odd) i{background:var(--n)}
 </style>
 </head>
 <body>
 <header><div class="w"><a class="lg" id="lg" href="#home" aria-label="Atiris Foundation home"></a><nav id="nav"></nav></div></header>
 <main id="app"></main>
 <div id="dg"></div>
+<!-- ===== CONFIG BLOCKS (edit these to change the shop without touching app code) =====
+ tf-catalog: categories (id, name, parent, order, desc, special) and per-product settings (cat, available, new, best).
+             Categories with no products are hidden automatically. Product prices/pack sizes live in the product list (var P).
+ tf-serviceability: GeoJSON FeatureCollection of Polygon/MultiPolygon zones, coordinates as [longitude, latitude].
+             Empty = every location shows "Serviceability verification pending". Nothing is assumed serviceable. -->
+<script type="application/json" id="tf-catalog">
+{"version":1,
+ "categories":[
+  {"id":"oils","name":"Edible Oils","icon":"🌻","order":10,"desc":"Everyday cooking oils in 1 L and 5 L packs."},
+  {"id":"oil-sunflower","name":"Sunflower Oil","parent":"oils","order":1},
+  {"id":"oil-safflower","name":"Safflower Oil","parent":"oils","order":2},
+  {"id":"oil-groundnut","name":"Groundnut Oil","parent":"oils","order":3},
+  {"id":"ghee","name":"Ghee","icon":"🧈","order":20,"desc":"Cow and buffalo ghee in a 500 ml jar."},
+  {"id":"ghee-cow","name":"Cow Ghee","parent":"ghee","order":1},
+  {"id":"ghee-buffalo","name":"Buffalo Ghee","parent":"ghee","order":2},
+  {"id":"honey","name":"Honey","icon":"🍯","order":30,"desc":"Multiflower and single flower honey in a 500 g bottle."},
+  {"id":"honey-multiflower","name":"Multiflower Honey","parent":"honey","order":1},
+  {"id":"honey-single","name":"Single Flower Honey","parent":"honey","order":2},
+  {"id":"daily-essentials","name":"Daily Food Essentials","icon":"🌾","order":40},
+  {"id":"household","name":"Household Essentials","icon":"🧺","order":50},
+  {"id":"combos","name":"Combos & Value Baskets","icon":"🎁","order":60},
+  {"id":"new-arrivals","name":"New Arrivals","icon":"✨","order":900,"special":"new"},
+  {"id":"best-sellers","name":"Best Sellers","icon":"⭐","order":910,"special":"best"}
+ ],
+ "products":{
+  "sun":{"cat":"oil-sunflower","available":true},
+  "saf":{"cat":"oil-safflower","available":true},
+  "gnd":{"cat":"oil-groundnut","available":true},
+  "cow":{"cat":"ghee-cow","available":true},
+  "buf":{"cat":"ghee-buffalo","available":true},
+  "mfl":{"cat":"honey-multiflower","available":true},
+  "sfl":{"cat":"honey-single","available":true}
+ }}
+</script>
+<script type="application/geo+json" id="tf-serviceability">
+{"type":"FeatureCollection","features":[]}
+</script>
 <script src="/config.js"></script>
 <script>
 var CFG={googleClientId:window.ATIRIS_GOOGLE_CLIENT_ID||"",authApi:"/api/auth"},GOK="";
@@ -194,11 +337,11 @@ function find(id){return U.filter(function(u){return u.id===id})[0]}function fa(
 
 function navbar(){var o="",ca=curAuth();
   if(PR){o='<a class="btn" href="'+(PR==="membership"?"#membership":"#unit-"+PR)+'">← Website</a>'}
-  else if(LU){var sh=LU.id==="truefoods";[["","Home"],["why","Why Us"]].concat(sh?[["products","Products"]]:[]).concat([["svc",sh?"Baskets":"Services"],["partners","Partners"],["careers","Careers"],["contact","Contact Us"]]).forEach(function(x){var h=LU.id+(x[0]?"-"+x[0]:"");o+='<a class="btn'+(R==="unit-"+h?" on":"")+'" href="#unit-'+h+'">'+x[1]+'</a>'});}
+  else if(LU){var sh=LU.id==="truefoods";[["","Home"],["why","Why Us"]].concat(sh?[["products","Products"]]:[]).concat([["svc",sh?"Baskets"+(bkN()?" ("+bkN()+")":""):"Services"],["partners","Partners"],["careers","Careers"],["contact","Contact Us"]]).forEach(function(x){var h=LU.id+(x[0]?"-"+x[0]:"");o+='<a class="btn'+(R==="unit-"+h?" on":"")+'" href="#unit-'+h+'">'+x[1]+'</a>'});}
   else{[["home","Home"],["membership","Membership"],["businesses","Our Businesses"]].forEach(function(x){o+='<a class="btn'+(R===x[0]?" on":"")+'" href="#'+x[0]+'">'+x[1]+'</a>'});var n=nfs().length;o+='<a class="btn bell'+(R==="notifications"?" on":"")+'" href="#notifications" aria-label="Notifications ('+n+')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a1.9 1.9 0 0 0 3.4 0"/></svg><span class="bdg">'+n+'</span></a>'}
   var own=LU?LU.id===ca:(PR?PR===ca:ca==="membership"),lo=LU?"unit-"+LU.id:(PR&&PR!=="membership"?"unit-"+PR:"home");
   if(ca&&own)o+='<a class="btn" href="#backend-'+ca+'">Backend</a><button class="btn" onclick="setAuth(\'\');location.hash=\''+lo+'\';route()">Log out</button>';
-  nav.innerHTML=o;dg()}
+  nav.innerHTML=o;dg();hh()}
 function dgT(k){var o=DG[k];DG.s=0;DG.q=0;DG[k]=o?0:1;dg()}
 function gOut(){if(CFG.googleClientId){try{fetch(CFG.authApi+"/logout",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json"},body:JSON.stringify({business:ak()})}).catch(function(){});window.google&&google.accounts.id.disableAutoSelect()}catch(e){}}}
 function dgOut(){gOut();ss(MK(),"");route()}
@@ -214,7 +357,6 @@ function dg(){var el=document.getElementById("dg");if(!el)return;if(PR||!LU){el.
 window.addEventListener("scroll",dgC,{passive:true});
 function gl(i){var o='<svg viewBox="0 0 54 54" aria-hidden="true">';for(var r=0;r<3;r++)for(var c=0;c<3;c++){var a=(r*2+c*3+i)%4===0,m=(r+c+i)%3===0;o+='<rect x="'+(c*19)+'" y="'+(r*19)+'" width="16" height="16" fill="'+'currentColor'+'" opacity="'+(a||m?1:.14)+'"/>'}return o+'</svg>'}
 var AR={truefoods:'<circle class="a3" cx="120" cy="120" r="108"/><path class="a1" style="opacity:.75" d="M120 28C158 58 158 106 120 132 82 106 82 58 120 28Z" transform="rotate(-50 120 132)"/><path class="a1" style="opacity:.75" d="M120 28C158 58 158 106 120 132 82 106 82 58 120 28Z" transform="rotate(50 120 132)"/><path class="a1" d="M120 28C158 58 158 106 120 132 82 106 82 58 120 28Z"/><path class="s3" d="M120 44V120"/><path class="a2" d="M44 138H196A76 76 0 0 1 44 138Z"/>',consultancy:'<circle class="a3" cx="120" cy="120" r="108"/><path class="s1" d="M36 190H204M36 190V50"/><polyline class="s2" points="48,160 88,126 122,142 164,84 200,62"/><circle class="a1" cx="88" cy="126" r="8"/><circle class="a1" cx="122" cy="142" r="8"/><circle class="a1" cx="164" cy="84" r="8"/><circle class="a2" cx="200" cy="62" r="10"/>',education:'<circle class="a3" cx="120" cy="120" r="108"/><path class="a2" d="M120 92C92 72 58 72 32 84V172C58 160 92 160 120 180Z"/><path class="a2" style="opacity:.8" d="M120 92C148 72 182 72 208 84V172C182 160 148 160 120 180Z"/><path class="s3" d="M120 92V180"/><circle class="a1" cx="120" cy="46" r="18"/>',sales:'<circle class="a3" cx="120" cy="120" r="108"/><circle class="s1" cx="120" cy="120" r="88"/><circle class="s1" cx="120" cy="120" r="58"/><circle class="a1" cx="120" cy="120" r="26"/><path class="s2" d="M40 200L112 128M112 128H86M112 128V154"/>',health:'<circle class="a3" cx="120" cy="120" r="108"/><path class="a2" d="M120 202C22 132 40 52 100 70 114 74 120 90 120 90 120 90 126 74 140 70 200 52 218 132 120 202Z"/><polyline class="s2" points="22,124 78,124 98,92 124,160 146,112 162,124 218,124"/>',sports:'<circle class="a3" cx="120" cy="120" r="108"/><circle class="s1" cx="120" cy="120" r="86"/><path class="s1" d="M120 34V206M34 120H206M62 58C98 94 98 146 62 182M178 58C142 94 142 146 178 182"/><circle class="a1" cx="198" cy="46" r="14"/>',amc:'<circle class="a3" cx="120" cy="120" r="108"/><circle class="s1" cx="120" cy="120" r="88"/><circle class="s1" cx="120" cy="120" r="56"/><circle class="a2" cx="120" cy="120" r="22"/><circle class="a1" cx="208" cy="120" r="12"/><circle class="a1" cx="64" cy="64" r="9"/><circle class="a1" cx="150" cy="198" r="9"/>'};
-
 function tfArt(){var A="#fbaa13",N="#104d24",st=[[80,55,"Source","Verified producers"],[380,140,"Quality &amp; Traceability","Every batch tracked"],[80,225,"Standardisation","SOP-led processing"],[380,310,"Supply Network","Connected distribution"],[80,395,"Households","Delivered to your door"]],
   ic=['<path d="M-22 17Q-6 5 22 15V19H-22Z" fill="@A" opacity=".55"/><path d="M0 15V-12" stroke="@A" stroke-width="3" stroke-linecap="round"/><g fill="@A"><ellipse cx="-6" cy="-2" rx="3" ry="6" transform="rotate(-35 -6 -2)"/><ellipse cx="6" cy="-2" rx="3" ry="6" transform="rotate(35 6 -2)"/><ellipse cx="-6" cy="8" rx="3" ry="6" transform="rotate(-35 -6 8)"/><ellipse cx="6" cy="8" rx="3" ry="6" transform="rotate(35 6 8)"/><ellipse cx="0" cy="-14" rx="3" ry="6"/></g>',
   '<path d="M0 -21L16 -15V0C16 10 8 17 0 21C-8 17 -16 10 -16 0V-15Z" fill="none" stroke="@W" stroke-width="3" stroke-linejoin="round"/><path d="M-7 0L-2 6L8 -6" fill="none" stroke="@A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -249,10 +391,14 @@ function tfwhy(){var ms=["To standardize high-volume daily consumption in Indian
 function tfhome(){var fd=[["Cultivator- and customer-centric","Business initiatives built around the people who grow our food and the families who eat it."],["Non-commercial food","We promote non-commercial food cultivation and consumption."],["Environment-centric","Business initiatives that put the environment first."],["Medical research","We support medical research."]].map(function(x,k){return'<div class="box"><span class="bd">0'+(k+1)+'</span><h3>'+x[0]+'</h3><p>'+x[1]+'</p></div>'}).join("");
   var cats=["Grains (cereals and pulses)","Edible oil","Dairy","Egg, meat and vegetables","Spices and seasonings","Fruits","Sugars and sweeteners"].map(function(x){return'<span class="chip c2">'+x+'</span>'}).join("");
   var jr=[["Research and discovery","Tell us why you want to subscribe and schedule a call with our team."],["Persona development","We build your basket of choice for the first subscription cycle."],["Logistics mapping","We map delivery details and our stock holder in your area."],["Team review and input","After every delivery, share reviews and feedback."],["Prioritize improvements","We identify the highest-impact gaps and fix them."],["Launch and iterate","New categories launch for the next subscription cycle, with milestones shared."]].map(function(x,k){return'<div class="box"><span class="bd">0'+(k+1)+'</span><h3>'+x[0]+'</h3><p>'+x[1]+'</p></div>'}).join("");
-  return'<h2>What we stand for</h2><div class="two">'+fd+'</div><h2>Kitchen essentials, made pure</h2><p class="sub">High-volume products for Indian kitchens, excluding processed foods. Available now: T-Oil, T-Ghee and T-Honey.</p><p>'+cats+'</p><h2>Your subscription journey</h2><div class="jr">'+jr+'</div><h2 id="enq">Start a subscription</h2><div class="two"><div class="box">'+fm("truefoods",["Family Basket booking","Family Basket + add-ons","Bulk enquiry"],"Request a call")+'</div><div class="box"><h3>Subscription-based supply</h3><p>Choose your kitchen basket and receive trusted, traceable products on a regular cycle. Tell us your needs and our team will call you.</p></div></div><div style="height:24px"></div>'}
+  return'<h2>What we stand for</h2><div class="two">'+fd+'</div><h2>Kitchen essentials, made pure</h2><p class="sub">High-volume products for Indian kitchens, excluding processed foods. Available now: T-Oil, T-Ghee and T-Honey.</p><p>'+cats+'</p><h2>Your subscription journey</h2><div class="jr">'+jr+'</div><h2 id="enq">Start a subscription</h2><div class="two"><div class="box">'+fm("truefoods",["Family Basket booking","Family Basket + add-ons","Bulk enquiry"],"Request a call","",1)+'</div><div class="box"><h3>Subscription-based supply</h3><p>Choose your kitchen basket and receive trusted, traceable products on a regular cycle. Tell us your needs and our team will call you.</p></div></div><div style="height:24px"></div>'}
 function bottle(c){return c==="Ghee"||c==="Honey"?'<svg viewBox="0 0 100 140" aria-hidden="true"><rect x="22" y="22" width="56" height="16" rx="5" fill="var(--n)"/><rect x="16" y="38" width="68" height="84" rx="14" style="fill:var(--hl)"/><rect x="26" y="62" width="48" height="36" rx="6" fill="#fff"/><circle cx="50" cy="80" r="9" style="fill:var(--n)"/></svg>':'<svg viewBox="0 0 100 140" aria-hidden="true"><rect x="40" y="6" width="20" height="14" rx="3" fill="var(--n)"/><path d="M42 20h16v14c14 8 22 18 22 36v52a10 10 0 0 1-10 10H30a10 10 0 0 1-10-10V70c0-18 8-28 22-36z" style="fill:var(--hl)"/><rect x="28" y="70" width="44" height="36" rx="6" fill="#fff"/><path d="M50 78c8 6 8 16 0 22-8-6-8-16 0-22z" style="fill:var(--n)"/></svg>'}
-function fm(log,types,btn,extra){return'<form class="ff" data-log="'+log+'"><select name="type">'+types.map(function(t){return'<option>'+t+'</option>'}).join("")+'</select><input name="name" placeholder="Your name" required><input name="email" type="email" placeholder="Email" required><input name="phone" placeholder="Phone">'+(extra||"")+'<textarea name="msg" rows="4" placeholder="Tell us more"></textarea><button class="btn p" type="submit">'+btn+'</button><div class="ok"></div></form>'}
-function bind(){document.querySelectorAll("form.ff").forEach(function(f){f.onsubmit=function(e){e.preventDefault();var r={t:new Date().toLocaleString()};new FormData(f).forEach(function(v,k){r[k]=v});if(r.grade)r.msg="Grade "+r.grade+". "+(r.msg||"");if(r.link)r.msg="Link: "+r.link+". "+(r.msg||"");var l=getLog(f.dataset.log);l.unshift(r);ss("apex-log-"+f.dataset.log,JSON.stringify(l));f.reset();f.querySelector(".ok").textContent="Thank you — your request was logged."}})}
+function fm(log,types,btn,extra,loc){return'<form class="ff" data-log="'+log+'"><select name="type">'+types.map(function(t){return'<option>'+t+'</option>'}).join("")+'</select><input name="name" placeholder="'+(loc?"Customer or business name":"Your name")+'" required><input name="email" type="email" placeholder="Email" required><input name="phone" '+(loc?'required inputmode="tel" autocomplete="tel" placeholder="Mobile number (10 digits)"':'placeholder="Phone"')+'>'+(loc?locField(log+"-f"):"")+(extra||"")+'<textarea name="msg" rows="4" placeholder="Tell us more"></textarea><button class="btn p" type="submit">'+btn+'</button><div class="ok"></div></form>'}
+function bind(){document.querySelectorAll("form.ff").forEach(function(f){locBind(f.querySelector(".lc"));f.onsubmit=function(e){e.preventDefault();var o=f.querySelector(".ok"),L=null,ph="";o.style.color="";
+  if(f.querySelector(".lc")){ph=normPh(f.phone.value);if(!ph){o.style.color="#b00020";o.textContent="Enter a valid 10-digit mobile number.";f.phone.focus();return}L=locRead(f);if(!L.ok){o.textContent="";return}}
+  var r={t:new Date().toLocaleString()};new FormData(f).forEach(function(v,k){r[k]=v});if(r.grade)r.msg="Grade "+r.grade+". "+(r.msg||"");if(r.link)r.msg="Link: "+r.link+". "+(r.msg||"");
+  if(L){["addr","city","state","pin","lat","lng","acc","src","ts"].forEach(function(k){delete r[k]});r.phone=ph;r.location=L.loc;r.msg=(r.msg?r.msg+" · ":"")+lcSum(L.loc)}
+  var l=getLog(f.dataset.log);l.unshift(r);ss("apex-log-"+f.dataset.log,JSON.stringify(l));f.reset();o.textContent="Thank you — your request was logged."+(L?" "+SVM[L.loc.serviceability.status]:"")}})}
 function pick(t){var e=document.querySelector("form.ff select");if(e)e.value=t;document.getElementById("enq").scrollIntoView()}
 function ft(t,p){var l=p&&p!=="membership"?' · <a href="#login-'+p+'" style="text-decoration:underline">Staff login</a>':"";return'<footer><div class="w">© 2026 '+t+'. Sample content for demonstration.'+l+'</div></footer>'}
 function bizcards(){return U.map(function(u,i){return'<a class="card" href="#unit-'+u.id+'"><span class="no">0'+(i+1)+'</span>'+gl(i)+'<h3>'+u.n+'</h3><p>'+u.t+'</p><small>VISIT WEBSITE →</small></a>'}).join("")}
@@ -285,20 +431,20 @@ function member(){document.title="Membership — Atiris Foundation";
   var bn=[["📞","Direct calls from consultants","Talk to our consultants directly to explore the right service for you."],["🚀","Priority in new launches & projects","Be first in line when we launch something new."],["🎓","Free online workshops","Learn from our teams, live and online, at no cost."],["🛟","Priority customer support","Your questions go to the front of the queue."],["🏷️","Early access to offers","Hear about offers before everyone else."],["📚","Free knowledge resources","Guides, notes and resources, free for members."],["🎁","Exclusive free products or services","Member-only products and services, as applicable."]].map(function(x){return'<div class="box rv"><div class="bf">'+x[0]+'</div><h3>'+x[1]+'</h3><p>'+x[2]+'</p></div>'}).join("");
   app.innerHTML='<section class="band hx"><div class="w mh"><div><div class="eyebrow">Atiris Foundation Membership</div><h1>One membership. <em>Seven</em> perks.</h1><p>Join the Atiris community and get priority, savings and learning across every Atiris business. Pay by cash on delivery.</p><button class="btn a" onclick="document.getElementById(\'join\').scrollIntoView()">Join for ₹500 / year</button></div><div class="pb"><div><b>₹500</b><br><small>PER YEAR</small><br><span class="note" style="color:var(--n)">about ₹42 a month</span></div></div></div></section><div class="w"><h2>What you get</h2><p class="sub">Seven benefits for the price of ₹500 a year.</p><div class="two">'+bn+'</div><h2 id="join">Join now</h2><div class="two"><div class="box" id="mbx"></div><div class="box"><h3>How it works</h3><p><b>1.</b> Fill in your details.<br><b>2.</b> Verify with a one-time code.<br><b>3.</b> Pay ₹500 by <b>cash on delivery</b> and start enjoying benefits.</p><p class="note">Membership fee: ₹500 per year. Cash on delivery is available for membership.</p></div></div></div>'+ft("Atiris Foundation","membership");
   var io=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.1}):null;document.querySelectorAll(".rv").forEach(function(t){io?io.observe(t):t.classList.add("in")});mb1()}
-function mb1(){var x=document.getElementById("mbx");
-  x.innerHTML='<span class="step">STEP 1 OF 2 · YOUR DETAILS</span><form id="m1"><input name="name" placeholder="Full name" required><input name="phone" inputmode="numeric" placeholder="Phone number (10 digits)" required><input name="phone2" inputmode="numeric" placeholder="Alternate phone number (optional)"><input name="loc" placeholder="Location (area / city)" required><input name="email" type="email" placeholder="Email" required><input name="pin" inputmode="numeric" maxlength="6" placeholder="Pin code (6 digits)" required><button type="button" class="btn" id="gl">📍 Use my live location</button><div class="note" id="gs"></div><button class="btn p">Send verification code</button><div class="note" id="m1e" style="color:#b00020"></div></form>';
-  document.getElementById("gl").onclick=function(){var s=document.getElementById("gs");if(!navigator.geolocation){s.textContent="Live location is not available on this device. Please type your pin code.";return}s.textContent="Requesting location…";navigator.geolocation.getCurrentPosition(function(p){MB.geo=p.coords.latitude.toFixed(5)+","+p.coords.longitude.toFixed(5);s.textContent="Location captured ✓ ("+MB.geo+"). Please confirm your pin code above."},function(){s.textContent="Location access was not allowed. Please type your pin code."})};
-  document.getElementById("m1").onsubmit=function(e){e.preventDefault();var f=new FormData(e.target),d={};f.forEach(function(v,k){d[k]=String(v).trim()});var er=document.getElementById("m1e");
+function mb1(){var x=document.getElementById("mbx"),d=MB.d||{},a=function(k){return esc(d[k]||"")};
+  x.innerHTML='<span class="step">STEP 1 OF 2 · YOUR DETAILS</span><form id="m1"><input name="name" placeholder="Full name" required value="'+a("name")+'"><input name="phone" inputmode="numeric" placeholder="Mobile number (10 digits)" required value="'+a("phone")+'"><input name="phone2" inputmode="numeric" placeholder="Alternate phone number (optional)" value="'+a("phone2")+'"><input name="email" type="email" placeholder="Email" required value="'+a("email")+'">'+locField("mb",MB.L)+'<button class="btn p">Send verification code</button><div class="note" id="m1e" style="color:#b00020"></div></form>';
+  locBind(x.querySelector(".lc"));
+  document.getElementById("m1").onsubmit=function(e){e.preventDefault();var f=new FormData(e.target),d={};f.forEach(function(v,k){d[k]=String(v).trim()});var er=document.getElementById("m1e");er.textContent="";
     if(!/^\d{10}$/.test(d.phone)){er.textContent="Enter a valid 10-digit phone number.";return}
     if(d.phone2&&!/^\d{10}$/.test(d.phone2)){er.textContent="Alternate phone must be 10 digits (or leave blank).";return}
-    if(!/^\d{6}$/.test(d.pin)){er.textContent="Enter a valid 6-digit pin code.";return}
-    MB.d=d;MB.otp=String(Math.floor(100000+Math.random()*900000));mb2()}}
+    var L=locRead(e.target);if(!L.ok)return;
+    d.loc=L.loc.city;d.pin=L.loc.pin;MB.d=d;MB.L=L.loc;MB.otp=String(Math.floor(100000+Math.random()*900000));mb2()}}
 function mb2(){var x=document.getElementById("mbx"),d=MB.d;
   x.innerHTML='<span class="step">STEP 2 OF 2 · VERIFY</span><p>We sent a 6-digit code to <b>+91 '+esc(d.phone)+'</b>.</p><p class="note" style="background:#fff;padding:10px;border-radius:12px">Demo mode: a real SMS/email can’t be sent from this page, so your code is <b>'+MB.otp+'</b>.</p><form id="m2"><input name="otp" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit code" required><button class="btn p">Verify &amp; join</button><button type="button" class="btn" id="bk">← Edit details</button><div class="note" id="m2e" style="color:#b00020"></div></form>';
   document.getElementById("bk").onclick=mb1;
   document.getElementById("m2").onsubmit=function(e){e.preventDefault();if(new FormData(e.target).get("otp").trim()!==MB.otp){document.getElementById("m2e").textContent="That code is not correct. Please try again.";return}
-    var id="AM"+String(Date.now()).slice(-6),r={t:new Date().toLocaleString(),type:"Membership",id:id,name:d.name,email:d.email,phone:d.phone,phone2:d.phone2,loc:d.loc,pin:d.pin,geo:MB.geo||"",amt:500,pay:"Cash on delivery",status:"Verified (OTP)",msg:"₹500/year · COD · "+d.loc+" "+d.pin+(d.phone2?" · alt "+d.phone2:"")+(MB.geo?" · geo "+MB.geo:"")},l=getLog("membership");l.unshift(r);ss("apex-log-membership",JSON.stringify(l));
-    x.innerHTML='<h3>Welcome to Atiris, '+esc(d.name)+'! 🎉</h3><p>Membership number <b>'+id+'</b>. Phone verified ✓</p><p>Please keep <b>₹500</b> ready: you will pay by <b>cash on delivery</b> when our team contacts you.</p>'}}
+    var id="AM"+String(Date.now()).slice(-6),r={t:new Date().toLocaleString(),type:"Membership",id:id,name:d.name,email:d.email,phone:d.phone,phone2:d.phone2,loc:d.loc,pin:d.pin,geo:MB.L.lat+","+MB.L.lng,location:MB.L,amt:500,pay:"Cash on delivery",status:"Verified (OTP)",msg:"₹500/year · COD · "+lcSum(MB.L)+(d.phone2?" · alt "+d.phone2:"")},l=getLog("membership");l.unshift(r);ss("apex-log-membership",JSON.stringify(l));
+    x.innerHTML='<h3>Welcome to Atiris, '+esc(d.name)+'! 🎉</h3><p>Membership number <b>'+id+'</b>. Phone verified ✓</p><p>Please keep <b>₹500</b> ready: you will pay by <b>cash on delivery</b> when our team contacts you.</p><p class="note">'+SVM[MB.L.serviceability.status]+'</p>'}}
 function partBody(u){var ls=u.id==="truefoods"?[["🌾","Cultivator partners","Farmers and cultivators who supply traceable produce."],["🚚","Logistics & stock-holder partners","Delivery and local stock-holding across areas."],["🔬","Research partners","Institutions that support medical and food research."],["🏪","Community & retail partners","Societies, communities and stores that bring Atiris closer to families."]]:[["🤝","Channel partners","Partners who help "+u.n+" reach more people."],["🧠","Knowledge partners","Experts and institutions we collaborate with."],["🏘️","Community partners","Communities and organisations we grow with."]];
   return'<h2 style="margin-top:0">Upcoming</h2><div class="two">'+ls.map(function(x){return'<div class="box"><div class="bf">'+x[0]+'</div><span class="chip c2">Upcoming</span><h3>'+x[1]+'</h3><p>'+x[2]+'</p><a class="btn p" href="mailto:hello@atirisfoundation.example?subject='+encodeURIComponent("Partnership enquiry - "+u.n+" - "+x[1])+'">Mail us for details</a></div>'}).join("")+'</div>'}
 function carBody(u){var tf=u.id==="truefoods",jb=tf?[["📣","Social Media Executive","Plan and publish content across social channels, grow our community and track engagement.",["Content calendar","Community growth","Campaign reporting"]],["🗂️","Category Manager","Own a food category end to end: supplier development, pricing, quality and consistency.",["Supplier development","Pricing & margins","Quality standards"]],["🤝","Sales Consultant","Talk to families and partners, turn enquiries into baskets and memberships, and build lasting relationships.",["Customer conversations","Conversion","Relationship management"]]]:[["🧑‍💼","General application","No roles are listed for "+u.n+" yet. Send your profile and we will contact you when a role opens.",["Open application"]]];
@@ -317,25 +463,28 @@ function backendP(id,t){var u=fa(id);if(!u){location.hash="login";return}
   if(t==="admin"&&role()!=="admin"){location.hash="backend-"+id;return}
   document.title=u.n+" backend — Atiris Foundation";
   var l=getLog(id),h="",tf=id==="truefoods",mb=id==="membership",base=location.href.split("#")[0],H='<h2 style="margin-top:16px">'+u.n+' · ';
-  if(t===""){h=H+'Overview</h2><div class="stats"><div class="stat"><b>'+l.length+'</b><span>Total records</span></div></div><p class="note">Latest: '+(l[0]?esc(l[0].t):"—")+'. Records are stored in this browser.</p><p><button class="btn" id="cp">Copy CSV</button> <button class="btn" id="cl">Clear log</button></p>'+tb(["Time","Type","Name","Email","Phone","Details"],l.map(function(r){return[esc(r.t),esc(r.type||""),esc(r.name||""),esc(r.email||""),esc(r.phone||""),'<span style="white-space:normal;display:inline-block;min-width:240px">'+esc(r.msg||"")+'</span>']}),"No records yet.")}
+  if(t===""){h=H+'Overview</h2><div class="stats"><div class="stat"><b>'+l.length+'</b><span>Total records</span></div></div><p class="note">Latest: '+(l[0]?esc(l[0].t):"—")+'. Records are stored in this browser.</p><p><button class="btn" id="cp">Copy CSV</button> <button class="btn" id="cl">Clear log</button> <button class="btn" id="gx">Export locations (GeoJSON)</button></p>'+(tf||mb?locViz(l):"")+tb(["Time","Type","Name","Email","Phone","Location","Serviceability","Details"],l.map(function(r){return[esc(r.t),esc(r.type||""),esc(r.name||""),esc(r.email||""),esc(r.phone||""),esc(lcTxt(r)),esc(svTxt(r)),'<span style="white-space:normal;display:inline-block;min-width:240px">'+esc(r.msg||"")+'</span>']}),"No records yet.")}
   else if(t==="customers"){
     var cm={},ks=[];l.forEach(function(r){var k=String(r.email||r.phone||"").toLowerCase();if(!k)return;if(!cm[k]){cm[k]={n:r.name,e:r.email,p:r.phone,c:0,ty:r.type};ks.push(k)}cm[k].c++});
     h=H+'Customers</h2>';
     if(tf){var us=users();h+='<h3>Accounts</h3>'+tb(["Name","Email","Phone","Welcome coupon"],Object.keys(us).map(function(k){return[esc(us[k].name),esc(k),esc(us[k].phone||""),us[k].coupon.used?"Used":"Unused"]}),"No accounts yet.")+'<h3 style="margin-top:28px">Contacts &amp; bookers</h3>'}
-    if(mb)h+='<div class="stats"><div class="stat"><b>'+l.length+'</b><span>Members</span></div></div>'+tb(["Time","ID","Name","Phone","Email","Location","Pin","Status"],l.map(function(r){return[esc(r.t),esc(r.id||""),esc(r.name),esc(r.phone||""),esc(r.email),esc(r.loc||""),esc(r.pin||""),esc(r.status||"")]}),"No members yet.");
+    if(mb)h+='<div class="stats"><div class="stat"><b>'+l.length+'</b><span>Members</span></div></div>'+tb(["Time","ID","Name","Phone","Email","Location","Pin","Lat, Lng","Serviceability","Status"],l.map(function(r){return[esc(r.t),esc(r.id||""),esc(r.name),esc(r.phone||""),esc(r.email),esc(r.loc||""),esc(r.pin||""),esc(llTxt(r)),esc(svTxt(r)),esc(r.status||"")]}),"No members yet.");
     else h+=tb(["Name","Email","Phone","Records","Latest type"],ks.map(function(k){var c=cm[k];return[esc(c.n||""),esc(c.e||""),esc(c.p||""),c.c,esc(c.ty||"")]}),"No customers yet.")}
   else if(t==="sales"){h=H+'Sales</h2>';
     if(tf){var bk=l.filter(function(r){return r.type==="Basket booking"}),rev=bk.reduce(function(a,r){return a+(+r.amt||0)},0),ag={};bk.forEach(function(r){if(r.aff){ag[r.aff]=ag[r.aff]||[0,0];ag[r.aff][0]++;ag[r.aff][1]+=+r.amt||0}});
-      h+='<div class="stats"><div class="stat"><b>'+bk.length+'</b><span>Basket bookings</span></div><div class="stat"><b>'+inr(rev)+'</b><span>Basket sales</span></div></div><h3>Basket bookings</h3>'+tb(["Time","Booking","Customer","Phone","Basket","Add-ons","Amount","Affiliate","Payment"],bk.map(function(r){return[esc(r.t),esc(r.id||""),esc(r.name),esc(r.phone||""),'<span style="white-space:normal;display:inline-block;min-width:260px">'+esc(r.basket||r.msg||"")+'</span>',esc(r.add||"—"),inr(+r.amt||0),esc(r.aff||"—"),esc(r.pay||"")]}),"No bookings yet.")+'<h3 style="margin-top:28px">By affiliate</h3>'+tb(["Affiliate","Bookings","Sales"],Object.keys(ag).map(function(k){return[esc(k),ag[k][0],inr(ag[k][1])]}),"No affiliate sales yet.")}
+      h+='<div class="stats"><div class="stat"><b>'+bk.length+'</b><span>Basket bookings</span></div><div class="stat"><b>'+inr(rev)+'</b><span>Basket sales</span></div></div><h3>Basket bookings</h3>'+tb(["Time","Booking","Customer","Phone","Delivery address","Serviceability","Basket","Add-ons","Amount","Affiliate","Payment"],bk.map(function(r){return[esc(r.t),esc(r.id||""),esc(r.name),esc(r.phone||""),'<span style="white-space:normal;display:inline-block;min-width:220px">'+esc(r.addr||lcTxt(r))+'</span>',esc(svTxt(r)),'<span style="white-space:normal;display:inline-block;min-width:260px">'+esc(r.basket||r.msg||"")+'</span>',esc(r.add||"—"),inr(+r.amt||0),esc(r.aff||"—"),esc(r.pay||"")]}),"No bookings yet.")+'<h3 style="margin-top:28px">By affiliate</h3>'+tb(["Affiliate","Bookings","Sales"],Object.keys(ag).map(function(k){return[esc(k),ag[k][0],inr(ag[k][1])]}),"No affiliate sales yet.")}
     else if(mb)h+='<div class="stats"><div class="stat"><b>'+l.length+'</b><span>Memberships</span></div><div class="stat"><b>'+inr(l.length*500)+'</b><span>Fees (₹500 each, COD)</span></div></div>'+tb(["Time","Member ID","Name","Amount","Payment"],l.map(function(r){return[esc(r.t),esc(r.id||""),esc(r.name),inr(+r.amt||500),esc(r.pay||"")]}),"No memberships yet.");
     else{var tc={};l.forEach(function(r){tc[r.type||"Other"]=(tc[r.type||"Other"]||0)+1});h+='<div class="stats"><div class="stat"><b>'+l.length+'</b><span>Enquiries &amp; applications</span></div></div>'+tb(["Type","Count"],Object.keys(tc).map(function(k){return[esc(k),tc[k]]}),"Nothing yet.")+'<p class="note">Sales tracking for '+u.n+' can be added once its pricing is set.</p>'}}
   else{var st=staff(id),af=affs();
     h=H+'Admin</h2><div class="two"><div class="box"><h3>Create staff login</h3><form id="sfm"><input name="u" placeholder="Username" required><input name="p" type="password" placeholder="Password (min 6)" minlength="6" required><select name="r"><option value="admin">Admin (full access)</option><option value="staff">Staff (no Admin tab)</option></select><button class="btn p">Create login</button></form><p class="note">These logins work only for the '+u.n+' backend. Create a login named admin to replace the default password.</p></div>'+tb(["Username","Role"],Object.keys(st).map(function(k){return[esc(k),st[k].role]}),"")+'</div>';
-    if(tf)h+='<h2>Affiliate links</h2><div class="two"><div class="box"><h3>Create affiliate link</h3><p class="note">Anyone who opens the link sees all True Foods prices with your discount applied to the MRP.</p><form id="aff"><input name="l" placeholder="Affiliate / campaign name" required><input name="p" type="number" min="1" max="50" placeholder="Discount % (1–50)" required><button class="btn p">Create link</button></form></div><div class="box"><h3>How it works</h3><p>The discount is carried inside the link, so it works on any device. Share the link with the affiliate.</p><p class="note">Demo: a real system needs a server to stop people editing the discount in a link.</p></div></div><div style="margin-top:16px"></div>'+tb(["Name","Discount","Link","Opens (this browser)",""],Object.keys(af).map(function(c){var uu=base+"#aff-"+c+"-"+af[c].p;return[esc(af[c].l),af[c].p+"%",'<span style="font-size:12px">'+esc(uu)+'</span>',af[c].k||0,'<button class="btn" onclick="cpy(\''+uu+'\')">Copy</button> <button class="btn" onclick="affDel(\''+c+'\')">Delete</button>']}),"No affiliate links yet.")}
+    if(tf)h+='<h2>Affiliate links</h2><div class="two"><div class="box"><h3>Create affiliate link</h3><p class="note">Anyone who opens the link sees all True Foods prices with your discount applied to the MRP.</p><form id="aff"><input name="l" placeholder="Affiliate / campaign name" required><input name="p" type="number" min="1" max="50" placeholder="Discount % (1–50)" required><button class="btn p">Create link</button></form></div><div class="box"><h3>How it works</h3><p>The discount is carried inside the link, so it works on any device. Share the link with the affiliate.</p><p class="note">Demo: a real system needs a server to stop people editing the discount in a link.</p></div></div><div style="margin-top:16px"></div>'+tb(["Name","Discount","Link","Opens (this browser)",""],Object.keys(af).map(function(c){var uu=base+"#aff-"+c+"-"+af[c].p;return[esc(af[c].l),af[c].p+"%",'<span style="font-size:12px">'+esc(uu)+'</span>',af[c].k||0,'<button class="btn" onclick="cpy(\''+uu+'\')">Copy</button> <button class="btn" onclick="affDel(\''+c+'\')">Delete</button>']}),"No affiliate links yet.");if(tf)h+=adminCfg()}
   app.innerHTML=bnav(id,t)+'<div class="w">'+h+'</div>';
   var cl=document.getElementById("cl");if(cl){cl.onclick=function(){if(confirm("Clear this log?")){ss("apex-log-"+id,"[]");backendP(id,"")}};
-    document.getElementById("cp").onclick=function(){var c=["time,type,name,email,phone,details"].concat(l.map(function(r){return[r.t,r.type,r.name,r.email,r.phone||"",r.msg||""].map(function(x){return'"'+String(x==null?"":x).replace(/"/g,'""')+'"'}).join(",")})).join("\n");try{navigator.clipboard.writeText(c);this.textContent="Copied"}catch(e){this.textContent="Copy failed"}}}
+    document.getElementById("cp").onclick=function(){var c=["time,type,name,email,phone,address,city,state,pin,latitude,longitude,serviceability,details"].concat(l.map(function(r){return[r.t,r.type,r.name,r.email,r.phone||"",lcF(r,"address"),lcF(r,"city"),lcF(r,"state"),lcF(r,"pin"),lcF(r,"lat"),lcF(r,"lng"),svTxt(r),r.msg||""].map(function(x){return'"'+String(x==null?"":x).replace(/"/g,'""')+'"'}).join(",")})).join("\n");try{navigator.clipboard.writeText(c);this.textContent="Copied"}catch(e){this.textContent="Copy failed"}}}
+  var gx=document.getElementById("gx");if(gx)gx.onclick=function(){geoExport(l,id)};
+  if(t===""&&(tf||mb))covBind(l);
   var sf=document.getElementById("sfm");if(sf){sf.onsubmit=function(e){e.preventDefault();var f=new FormData(e.target),x={};try{x=JSON.parse(sg("staff-"+id)||"{}")}catch(z){}x[String(f.get("u")).trim()]={pw:f.get("p"),role:f.get("r")};ss("staff-"+id,JSON.stringify(x));backendP(id,"admin")}}
+  cfgBind();
   var af2=document.getElementById("aff");if(af2){af2.onsubmit=function(e){e.preventDefault();var f=new FormData(e.target),a=affs(),lb=String(f.get("l")).trim(),c=lb.replace(/[^A-Za-z0-9]/g,"").toUpperCase().slice(0,12)||"AFF",p=Math.max(1,Math.min(50,Math.round(+f.get("p"))));while(a[c])c=c.slice(0,10)+Math.floor(Math.random()*90+10);a[c]={l:lb,p:p,k:0};ss("tf-affs",JSON.stringify(a));backendP("truefoods","admin")}}}
 var BK={o:["sun","sun","sun"],gh:"cow",ho:"mfl",add:[]},MO=["Dec 2026","Jan 2027","Feb 2027"],CP={a:false};
 function inr(n){return"₹"+Math.round(n).toLocaleString("en-IN")}
@@ -345,6 +494,236 @@ function MK(){return ak()==="truefoods"?"tf-me":"acct-me-"+ak()}
 function users(){try{return JSON.parse(sg(UK())||"{}")}catch(e){return{}}}
 function me(){var e=sg(MK()),u=users()[e];return u?Object.assign({email:e},u):null}
 function putU(e,u){var a=users();a[e]=u;ss(UK(),JSON.stringify(a))}
+/* ================= SHARED HELPERS ================= */
+function safeJ(s){try{return JSON.parse(s)}catch(e){return null}}
+var INS=["Andaman and Nicobar Islands","Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chandigarh","Chhattisgarh","Dadra and Nagar Haveli and Daman and Diu","Delhi","Goa","Gujarat","Haryana","Himachal Pradesh","Jammu and Kashmir","Jharkhand","Karnataka","Kerala","Ladakh","Lakshadweep","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Puducherry","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal"];
+function normPh(s){var d=String(s||"").replace(/[\s\-()]/g,"").replace(/^\+/,"");if(d.length===12&&d.indexOf("91")===0)d=d.slice(2);else if(d.length===11&&d.charAt(0)==="0")d=d.slice(1);return /^[6-9]\d{9}$/.test(d)?d:""}
+function llErr(a,b){var la=String(a).trim(),lo=String(b).trim();if(la===""||lo===""||isNaN(+la)||isNaN(+lo))return"Latitude and longitude must be numbers, for example 17.385000 and 78.486700.";la=+la;lo=+lo;if(Math.abs(la)>90||Math.abs(lo)>180)return"Latitude must be between −90 and 90, and longitude between −180 and 180.";if(la<6||la>38||lo<68||lo>98.5)return"These coordinates are not in India. Latitude comes first (India is roughly 6 to 38) and longitude second (roughly 68 to 98). Check they have not been swapped.";return""}
+function jcfg(k,id){var s=sg(k),o=s?safeJ(s):null;if(o)return{d:o,src:"browser test data"};var el=document.getElementById(id);o=el?safeJ(el.textContent):null;return o?{d:o,src:"page config block"}:null}
+function hh(){var h=document.querySelector("header");if(h)document.documentElement.style.setProperty("--hh",h.offsetHeight+"px")}
+
+/* ================= SERVICEABILITY (GeoJSON) =================
+   Zones come from (in priority order): browser test data, hosted file (SVC_URL), page block #tf-serviceability.
+   With no active zones every location is "pending": nothing is ever assumed serviceable. */
+var SVC_URL="";
+var SVM={serviceable:"Great! Atiris True Foods is available in your area.",not_serviceable:"We are not serving your location yet. We are working towards reaching your neighbourhood soon.",pending:"Serviceability verification pending. Our team will confirm delivery availability for your area."};
+var SVL={serviceable:"Serviceable",not_serviceable:"Not serviceable",pending:"Verification pending"};
+var SVC={z:[],src:"none",ld:0,er:"",cb:[]};
+SVC.check=function(lat,lng){var t=new Date().toISOString(),zs=this.z.filter(function(z){return z.active});if(!zs.length)return{status:"pending",checkedAt:t};for(var i=0;i<zs.length;i++){if(inGeom(zs[i].geometry,lng,lat))return{status:"serviceable",zoneId:zs[i].id,zoneName:zs[i].name,checkedAt:t}}return{status:"not_serviceable",checkedAt:t}};
+function inRing(x,y,r){var c=false;for(var i=0,j=r.length-1;i<r.length;j=i++){var xi=r[i][0],yi=r[i][1],xj=r[j][0],yj=r[j][1];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
+function inGeom(g,x,y){var P=g.type==="Polygon"?[g.coordinates]:g.coordinates;return P.some(function(p){return inRing(x,y,p[0])&&!p.slice(1).some(function(h){return inRing(x,y,h)})})}
+function svcParse(o){var er=[],zs=[],fs;
+  if(!o||typeof o!=="object")return{er:["That is not valid JSON."]};
+  if(o.type==="FeatureCollection"&&Array.isArray(o.features))fs=o.features;
+  else if(o.type==="Feature")fs=[o];
+  else if(o.type==="Polygon"||o.type==="MultiPolygon")fs=[{type:"Feature",properties:{},geometry:o}];
+  else return{er:["Expected a GeoJSON FeatureCollection, Feature, Polygon or MultiPolygon."]};
+  fs.forEach(function(f,i){var g=f&&f.geometry,n="Feature "+(i+1);
+    if(!g||(g.type!=="Polygon"&&g.type!=="MultiPolygon")||!Array.isArray(g.coordinates)){er.push(n+": geometry must be a Polygon or MultiPolygon.");return}
+    var P=g.type==="Polygon"?[g.coordinates]:g.coordinates,bad=0,sw=0,tot=0;
+    P.forEach(function(p){if(!Array.isArray(p)||!p.length){bad=1;return}p.forEach(function(r){if(!Array.isArray(r)||r.length<4){bad=1;return}r.forEach(function(c){if(!Array.isArray(c)||c.length<2||!isFinite(c[0])||!isFinite(c[1])||Math.abs(c[0])>180||Math.abs(c[1])>90){bad=1;return}tot++;if(c[0]>=6&&c[0]<=38&&c[1]>=68&&c[1]<=98.5)sw++})})});
+    if(bad||!tot){er.push(n+": invalid coordinates. Every ring needs at least 4 [longitude, latitude] positions.");return}
+    if(sw===tot){er.push(n+" looks like [latitude, longitude]. GeoJSON requires [longitude, latitude]. Fix the order or no location will match.");return}
+    var pr=f.properties||{};zs.push({id:String(pr.id||("z"+(i+1))),name:String(pr.name||("Zone "+(i+1))),active:pr.active!==false,geometry:g})});
+  return er.length?{er:er}:{zones:zs}}
+function svcDone(){SVC.ld=0;SVC.cb.splice(0).forEach(function(f){f()})}
+function svcEmb(){var el=document.getElementById("tf-serviceability"),r=el?svcParse(safeJ(el.textContent)):null;if(r&&r.zones){SVC.z=r.zones;SVC.src="page config block"}else{SVC.z=[];SVC.src="none";if(r)SVC.er="The page's tf-serviceability block is invalid: "+r.er.join(" ")}}
+function svcInit(){SVC.z=[];SVC.src="none";SVC.er="";SVC.ld=0;
+  var loc=sg("tf-svc-local");if(loc){var r=svcParse(safeJ(loc));if(r.zones){SVC.z=r.zones;SVC.src="browser test data";return}}
+  if(SVC_URL&&window.fetch){SVC.ld=1;fetch(SVC_URL,{cache:"no-store"}).then(function(x){if(!x.ok)throw 0;return x.json()}).then(function(j){var r=svcParse(j);if(!r.zones)throw 0;SVC.z=r.zones;SVC.src="hosted file"}).catch(function(){SVC.er="Could not load "+SVC_URL+". Falling back to the page block.";svcEmb()}).then(svcDone);return}
+  svcEmb()}
+
+/* ================= LOCATION RECORD HELPERS ================= */
+function lcSum(l){return l.address+", "+l.city+", "+l.state+" "+l.pin+" · ("+l.lat+", "+l.lng+") · "+(SVL[l.serviceability.status]||"")}
+function lcTxt(r){var l=r.location;return l?l.city+", "+l.state+" "+l.pin:(r.loc?r.loc+(r.pin?" "+r.pin:""):(r.pin||""))}
+function llTxt(r){var l=r.location;return l?l.lat+", "+l.lng:(r.geo||"")}
+function svTxt(r){var l=r.location;return l&&l.serviceability?(SVL[l.serviceability.status]||""):""}
+function lcF(r,k){var l=r.location;return l?l[k]:(k==="pin"?(r.pin||""):"")}
+function geoExport(l,id){var f=l.filter(function(r){return r.location&&r.location.geo}).map(function(r){var o=r.location;return{type:"Feature",geometry:o.geo,properties:{record:r.id||"",type:r.type||"",time:r.t,city:o.city,state:o.state,pin:o.pin,accuracy_m:o.accuracy,source:o.source,captured_at:o.capturedAt,serviceability:o.serviceability.status,zone:o.serviceability.zoneName||""}}}),s=JSON.stringify({type:"FeatureCollection",features:f},null,1);
+  try{var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([s],{type:"application/geo+json"}));a.download="atiris-"+id+"-locations.geojson";document.body.appendChild(a);a.click();a.remove()}catch(e){prompt("Copy GeoJSON",s)}}
+
+/* ================= LOCATION CAPTURE COMPONENT (reusable) ================= */
+function locField(id,init){init=init||{};var v=function(k){return init[k]==null?"":esc(init[k])};
+  return'<fieldset class="lc" id="'+id+'-lc"><legend>Delivery location</legend>'+
+  '<button type="button" class="btn p lc-gps">📍 Use my current location</button>'+
+  '<div class="note lc-st" role="status" aria-live="polite">'+(init.lat!=null?"Saved location loaded. Check it is right, or tap the button above to update it.":"We ask for your device location only when you tap the button. You can also type your address and drop a pin on the map.")+'</div>'+
+  '<textarea name="addr" rows="3" required placeholder="Complete delivery address (house or flat no., street, area, landmark)" autocomplete="street-address">'+v("address")+'</textarea>'+
+  '<div class="lc-r3"><input name="city" required placeholder="City" autocomplete="address-level2" value="'+v("city")+'"><select name="state" required autocomplete="address-level1"><option value="">State</option>'+INS.map(function(s){return'<option'+(s===init.state?" selected":"")+'>'+s+'</option>'}).join("")+'</select><input name="pin" required inputmode="numeric" maxlength="6" placeholder="PIN code" autocomplete="postal-code" value="'+v("pin")+'"></div>'+
+  '<div class="lc-ll"><label class="f">Latitude<input name="lat" inputmode="decimal" placeholder="e.g. 17.385000" value="'+v("lat")+'"></label><label class="f">Longitude<input name="lng" inputmode="decimal" placeholder="e.g. 78.486700" value="'+v("lng")+'"></label></div>'+
+  '<input type="hidden" name="acc" value="'+v("accuracy")+'"><input type="hidden" name="src" value="'+v("source")+'"><input type="hidden" name="ts" value="'+v("capturedAt")+'">'+
+  '<button type="button" class="btn lc-mp">🗺️ Show map and adjust pin</button><div class="lc-map" role="application" aria-label="Map for placing your delivery pin"></div>'+
+  '<div class="lc-sv" role="status" aria-live="polite"></div><div class="lc-er" role="alert"></div>'+
+  '<p class="note" style="margin:0">Your location is used only to check delivery availability and plan delivery.</p></fieldset>'}
+var LF=0;
+function loadLeaflet(cb){if(window.L&&L.map)return cb(true);if(LF){LF.push(cb);return}LF=[cb];
+  var l=document.createElement("link");l.rel="stylesheet";l.href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css";document.head.appendChild(l);
+  var s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";
+  s.onload=function(){var q=LF;LF=0;q.forEach(function(f){f(true)})};s.onerror=function(){var q=LF;LF=0;q.forEach(function(f){f(false)})};document.head.appendChild(s)}
+function locBind(fs){if(!fs||fs._b)return;fs._b=1;
+  var q=function(n){return fs.querySelector('[name="'+n+'"]')},st=fs.querySelector(".lc-st"),sv=fs.querySelector(".lc-sv"),mpEl=fs.querySelector(".lc-map"),mpBtn=fs.querySelector(".lc-mp"),gps=fs.querySelector(".lc-gps"),er=fs.querySelector(".lc-er"),map=null,mk=null,idle=st.textContent;
+  function say(t,c){st.className="note lc-st "+(c||"");st.textContent=t}
+  function cur(){var a=q("lat").value,b=q("lng").value;return a.trim()!==""&&b.trim()!==""&&!llErr(a,b)?[+a,+b]:null}
+  function chk(){er.style.display="none";var a=q("lat").value,b=q("lng").value;
+    if(!a.trim()||!b.trim()){sv.className="lc-sv";sv.textContent="";return}
+    var m=llErr(a,b);if(m){sv.className="lc-sv bad";sv.textContent=m;return}
+    if(SVC.ld){sv.className="lc-sv pending";sv.textContent="Checking delivery areas…";SVC.cb.push(chk);return}
+    var s=SVC.check(+a,+b).status;sv.className="lc-sv "+s;sv.textContent=({serviceable:"✅ ",not_serviceable:"⛔ ",pending:"⏳ "})[s]+SVM[s]}
+  function pin(ctr){if(!map)return;var c=cur();
+    if(!c){if(mk){map.removeLayer(mk);mk=null}return}
+    if(!mk){mk=L.marker(c,{draggable:true,keyboard:false,icon:L.divIcon({className:"lc-pinw",html:'<div class="lc-pin"></div>',iconSize:[28,28],iconAnchor:[14,30]})}).addTo(map);
+      mk.on("dragend",function(){var p=mk.getLatLng();put(p.lat,p.lng,"map_pin",null);say("Pin moved. Check that the coordinates and address match.","ok")})}else mk.setLatLng(c);
+    if(ctr)map.setView(c,Math.max(map.getZoom(),16))}
+  function put(a,b,s,acc,ctr){q("lat").value=(+a).toFixed(6);q("lng").value=(+b).toFixed(6);q("src").value=s;q("acc").value=acc==null?"":Math.round(acc);q("ts").value=new Date().toISOString();pin(ctr);chk()}
+  function openMap(){mpEl.classList.add("on");mpBtn.textContent="🗺️ Hide map";
+    if(map){setTimeout(function(){map.invalidateSize();pin(1)},50);return}
+    loadLeaflet(function(ok){
+      if(!ok){mpEl.innerHTML='<div class="note" style="padding:16px">The map could not load (you may be offline). You can still type your latitude and longitude above.</div>';return}
+      mpEl.innerHTML="";map=L.map(mpEl,{scrollWheelZoom:false}).setView([20.5937,78.9629],4);
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap contributors"}).addTo(map);
+      map.on("click",function(e){put(e.latlng.lat,e.latlng.lng,"map_pin",null);say("Pin placed. Check that the coordinates and address match.","ok")});
+      pin(1);setTimeout(function(){map.invalidateSize()},50);
+      if(!cur())say("Tap the map to drop a pin on your delivery location.")})}
+  gps.onclick=function(){
+    if(!window.isSecureContext||!navigator.geolocation){say("Live location is not available here (it needs a secure https page and a device that supports it). Type your address and drop a pin on the map instead.","err");return}
+    gps.disabled=true;say("Requesting your location… please allow access when your browser asks.");
+    navigator.geolocation.getCurrentPosition(function(p){gps.disabled=false;var c=p.coords;put(c.latitude,c.longitude,"gps",c.accuracy,1);openMap();
+      if(c.accuracy>100)say("Location captured, but GPS accuracy is low (about ±"+Math.round(c.accuracy)+" m). Drag the pin on the map or edit the coordinates to correct it.","warn");
+      else say("Location captured (accuracy about ±"+Math.round(c.accuracy)+" m). Please type or confirm your address below.","ok")},
+    function(e){gps.disabled=false;
+      say(e.code===1?"Location permission was denied. Allow location for this site in your browser settings, or type your address and drop a pin on the map instead.":e.code===3?"Getting your location timed out. Try again, or drop a pin on the map.":"Your device could not work out your location. Try again, or drop a pin on the map.","err")},
+    {enableHighAccuracy:true,timeout:15000,maximumAge:0})};
+  ["lat","lng"].forEach(function(n){q(n).addEventListener("change",function(){q("src").value="manual_entry";q("acc").value="";q("ts").value=new Date().toISOString();pin(1);chk()})});
+  mpBtn.onclick=function(){if(mpEl.classList.contains("on")){mpEl.classList.remove("on");mpBtn.textContent="🗺️ Show map and adjust pin"}else openMap()};
+  var fm0=fs.closest("form");if(fm0)fm0.addEventListener("reset",function(){setTimeout(function(){q("src").value="";q("acc").value="";q("ts").value="";pin();chk();say(idle)},0)});
+  chk()}
+function locRead(f){var fs=f.querySelector(".lc"),er=fs.querySelector(".lc-er"),g=function(n){return String(fs.querySelector('[name="'+n+'"]').value||"").trim()},m=[];
+  if(g("addr").length<10)m.push("Enter your complete delivery address (house or flat number, street, area).");
+  if(g("city").length<2)m.push("Enter your city.");
+  if(INS.indexOf(g("state"))<0)m.push("Select your state.");
+  if(!/^[1-9]\d{5}$/.test(g("pin")))m.push("Enter a valid 6-digit PIN code.");
+  if(!g("lat")||!g("lng"))m.push("Capture your location: tap “Use my current location”, drop a pin on the map, or type the latitude and longitude.");
+  else{var x=llErr(g("lat"),g("lng"));if(x)m.push(x)}
+  if(!m.length&&SVC.ld)m.push("We are still loading delivery areas. Please try again in a moment.");
+  if(m.length){er.innerHTML=m.map(function(x){return"<div>• "+esc(x)+"</div>"}).join("");er.style.display="block";er.scrollIntoView({block:"center",behavior:"smooth"});return{ok:false}}
+  er.style.display="none";
+  var la=+(+g("lat")).toFixed(6),lo=+(+g("lng")).toFixed(6),ac=g("acc");
+  return{ok:true,loc:{address:g("addr"),city:g("city"),state:g("state"),pin:g("pin"),lat:la,lng:lo,geo:{type:"Point",coordinates:[lo,la]},accuracy:ac===""?null:+ac,source:g("src")||"manual_entry",capturedAt:g("ts")||new Date().toISOString(),serviceability:SVC.check(la,lo)}}}
+function savedLoc(l){return{address:l.address,city:l.city,state:l.state,pin:l.pin,lat:l.lat,lng:l.lng,geo:l.geo,accuracy:l.accuracy,source:l.source,capturedAt:l.capturedAt,savedAt:new Date().toISOString()}}
+function savedBox(m){return m.addr?'<div class="box"><h3>📍 Saved delivery address</h3><p>'+esc(m.addr.address)+', '+esc(m.addr.city)+', '+esc(m.addr.state)+' '+esc(m.addr.pin)+'</p><p class="note">Saved with your consent. Used only to prefill your next basket and check delivery availability.</p><button class="btn" id="rma">Remove saved address</button></div>':""}
+
+/* ================= BASKET ADD-ONS: persistence ================= */
+function bkSave(){ss("tf-bk",JSON.stringify({add:BK.add}));navbar()}
+function bkLoad(){var s=safeJ(sg("tf-bk"));if(s&&Array.isArray(s.add))BK.add=s.add.filter(function(x){return x&&PM[x.id]&&PM[x.id].v[x.v]&&x.q>=1&&x.q<=20}).map(function(x){return{id:x.id,v:x.v|0,q:x.q|0}})}
+function bkN(){return BK.add.reduce(function(a,x){return a+x.q},0)}
+
+/* ================= PRODUCT CATALOGUE (categories) =================
+   Source of truth: #tf-catalog block (or browser test data). Product prices/pack sizes stay in P above. */
+var CATD=null,CATSRC="";
+function catParse(o){var er=[],ids={};
+  if(!o||!Array.isArray(o.categories))return{er:["The catalogue needs a “categories” list."]};
+  o.categories.forEach(function(c,i){if(!c||!c.id||!c.name)er.push("Category "+(i+1)+" needs an id and a name.");else if(!/^[a-z0-9][a-z0-9_-]*$/i.test(c.id))er.push("Category id “"+c.id+"” may only use letters, numbers, - and _.");else if(ids[c.id])er.push("Duplicate category id: "+c.id);else ids[c.id]=1});
+  o.categories.forEach(function(c){if(c&&c.parent&&!ids[c.parent])er.push("Category “"+c.id+"” has an unknown parent “"+c.parent+"”.")});
+  var pr=o.products||{};Object.keys(pr).forEach(function(k){if(!PM[k])er.push("Unknown product id “"+k+"”. New products must first be added to the product list in the page code.");else if(pr[k].cat&&!ids[pr[k].cat])er.push("Product “"+k+"” uses unknown category “"+pr[k].cat+"”.")});
+  return er.length?{er:er}:{d:o}}
+function catFallback(){var cs=[],pr={},seen={};P.forEach(function(p){var id=p.c.toLowerCase().replace(/[^a-z0-9]+/g,"-");if(!seen[id]){seen[id]=1;cs.push({id:id,name:p.c,order:cs.length+1})}pr[p.id]={cat:id,available:true}});return{categories:cs,products:pr}}
+function catInit(){var j=jcfg("tf-cat-local","tf-catalog"),r=j?catParse(j.d):null;
+  if(r&&r.d){CATD=r.d;CATSRC=j.src}else{CATD=catFallback();CATSRC="automatic (from product list)"}
+  CATD.categories.sort(function(a,b){return(a.order||0)-(b.order||0)});
+  P.forEach(function(p){var c=(CATD.products||{})[p.id]||{};p.cat=c.cat||"";if(!p.cat){var m=CATD.categories.filter(function(x){return x.name===p.c&&!x.parent})[0];p.cat=m?m.id:""}p.av=c.available!==false;p.nw=!!c.new;p.bs=!!c.best})}
+function cById(id){return CATD.categories.filter(function(c){return c.id===id})[0]}
+function cKids(id){return CATD.categories.filter(function(c){return c.parent===id})}
+function cDesc(id){var o=[id],q=[id],n=0;while(q.length&&n++<50){cKids(q.shift()).forEach(function(k){if(o.indexOf(k.id)<0){o.push(k.id);q.push(k.id)}})}return o}
+function topOf(id){var c=cById(id),n=0;while(c&&c.parent&&cById(c.parent)&&n++<10)c=cById(c.parent);return c?c.id:""}
+function cIn(id){if(id==="all")return P.slice();var c=cById(id);if(!c)return[];if(c.special==="new")return P.filter(function(p){return p.nw});if(c.special==="best")return P.filter(function(p){return p.bs});var ds=cDesc(id);return P.filter(function(p){return ds.indexOf(p.cat)>=0})}
+
+/* ================= SHOP UI ================= */
+var SH={cat:"all",q:"",sort:"rel",pk:"",ty:"",av:0,sel:{}};
+function shTops(){return CATD.categories.filter(function(c){return!c.special&&(!c.parent||!cById(c.parent))})}
+function shSpec(){return CATD.categories.filter(function(c){return c.special})}
+function cnb(id,name,n){var ic=id==='all'?'🛒':((cById(id)||{}).icon||''),on=SH.cat===id,inn=!on&&topOf(SH.cat)===id&&SH.cat!==id;return'<button type="button" class="cn'+(on?" on":inn?" in":"")+'"'+(on?' aria-current="true"':"")+' onclick="shC(\''+id+'\')"><span>'+(ic?ic+' ':'')+esc(name)+'</span><small>'+n+'</small></button>'}
+function shS(){var h='<h3>Shop by category</h3><div class="cl">'+cnb("all","All Products",P.length),sub="";
+  shTops().forEach(function(c){var n=cIn(c.id).length;if(!n)return;var ks=cKids(c.id).filter(function(k){return cIn(k.id).length});
+    h+='<div class="cg">'+cnb(c.id,c.name,n)+(ks.length?'<div class="cs">'+ks.map(function(k){return cnb(k.id,k.name,cIn(k.id).length)}).join("")+'</div>':"")+'</div>';
+    if(ks.length&&topOf(SH.cat)===c.id)sub=cnb(c.id,"All "+c.name,n)+ks.map(function(k){return cnb(k.id,k.name,cIn(k.id).length)}).join("")});
+  var sp=shSpec().filter(function(c){return cIn(c.id).length});
+  if(sp.length)h+='<div class="cdv"></div>'+sp.map(function(c){return cnb(c.id,c.name,cIn(c.id).length)}).join("");
+  h+='</div>'+(sub?'<div class="msub" aria-label="Subcategories">'+sub+'</div>':"");
+  document.getElementById("shs").innerHTML=h}
+function shM(p,q){var t=(p.n+" "+PI[p.id][3]+" "+p.c+" "+((cById(p.cat)||{}).name||"")+" "+p.v.map(function(v){return v[0]}).join(" ")).toLowerCase();return q.split(/\s+/).every(function(w){return t.indexOf(w)>=0})}
+function shVi(p){if(SH.sel[p.id]!=null&&p.v[SH.sel[p.id]])return SH.sel[p.id];if(SH.pk){for(var i=0;i<p.v.length;i++)if(p.v[i][0]===SH.pk)return i}return 0}
+function shPr(p){var a=p.v.filter(function(v){return!SH.pk||v[0]===SH.pk}).map(function(v){return v[1]});return Math.min.apply(null,a)}
+function shCard(p){var q=PI[p.id],vi=shVi(p),v=p.v[vi],e=BK.add.filter(function(x){return x.id===p.id&&x.v===vi})[0],c=cById(p.cat),
+  pk=p.v.length>1?p.v.map(function(x,i){return'<button type="button" class="vb'+(i===vi?" on":"")+'" aria-pressed="'+(i===vi)+'" onclick="shVs(\''+p.id+'\','+i+')">'+x[0]+'</button>'}).join(""):'<span class="vb on" style="cursor:default">'+v[0]+'</span>',
+  ac=!p.av?'<button type="button" class="btn" disabled>Currently unavailable</button>':e?'<div class="qs"><button type="button" aria-label="Decrease quantity of '+esc(p.n)+'" onclick="shQ(\''+p.id+'\','+vi+',-1)">−</button><b aria-live="polite">'+e.q+' in basket</b><button type="button" aria-label="Increase quantity of '+esc(p.n)+'"'+(e.q>=20?" disabled":"")+' onclick="shQ(\''+p.id+'\','+vi+',1)">+</button></div>':'<button type="button" class="btn p" onclick="shQ(\''+p.id+'\','+vi+',1)">Add to basket</button>';
+  return'<div class="sc'+(p.av?"":" na")+'">'+pic(p.id)+'<div class="bdgs"><span class="bg'+(p.av?"":" u")+'">'+(p.av?"Available":"Unavailable")+'</span>'+(p.nw?'<span class="bg h">New</span>':"")+(p.bs?'<span class="bg h">Best seller</span>':"")+'</div><h3>'+esc(p.n)+'</h3><p>'+esc(q[3])+'</p><div class="note">'+(c?esc(c.name)+" · ":"")+'Pack size</div><div class="vs" role="group" aria-label="Pack size">'+pk+'</div><div class="ft"><div class="pr">'+ps(v[1])+'</div>'+ac+'</div></div>'}
+function shVs(id,i){SH.sel[id]=i;shR()}
+function shQ(id,vi,d){var x=BK.add.filter(function(a){return a.id===id&&a.v===vi})[0];
+  if(!x){if(d>0)BK.add.push({id:id,v:vi,q:1})}else{x.q=Math.min(20,x.q+d);if(x.q<1)BK.add.splice(BK.add.indexOf(x),1)}
+  bkSave();shR()}
+function shC(id){SH.cat=id;SH.pk="";SH.ty="";SH.q="";var i=document.getElementById("shq");if(i)i.value="";shS();shR();var h=document.getElementById("shh");if(h&&h.getBoundingClientRect().top<0)h.scrollIntoView()}
+function shF(k,v){SH[k]=v;shR()}
+function shX(){SH.q="";SH.pk="";SH.ty="";SH.av=0;var i=document.getElementById("shq"),a=document.getElementById("shav");if(i)i.value="";if(a)a.checked=false;shR()}
+function shChips(lab,k,opts,all){return opts.length>1?'<div class="fr" role="group" aria-label="'+lab+'"><b>'+lab+'</b><button type="button" class="fc'+(SH[k]===""?" on":"")+'" onclick="shF(\''+k+'\',\'\')">'+all+'</button>'+opts.map(function(o){return'<button type="button" class="fc'+(SH[k]===o[0]?" on":"")+'" aria-pressed="'+(SH[k]===o[0])+'" onclick="shF(\''+k+'\',\''+o[0]+'\')">'+esc(o[1])+'</button>'}).join("")+'</div>':""}
+function shR(){var q=SH.q.trim().toLowerCase(),cat=SH.cat==="all"?null:cById(SH.cat),scope=q?P.slice():cIn(SH.cat),
+  base=scope.filter(function(p){return(!q||shM(p,q))&&(!SH.av||p.av)}),tys=[],pks=[];
+  scope.forEach(function(p){var t=topOf(p.cat);if(t&&tys.indexOf(t)<0)tys.push(t);p.v.forEach(function(v){if(pks.indexOf(v[0])<0)pks.push(v[0])})});
+  if(SH.pk&&pks.indexOf(SH.pk)<0)SH.pk="";if(SH.ty&&tys.indexOf(SH.ty)<0)SH.ty="";
+  var list=base.filter(function(p){return(!SH.ty||topOf(p.cat)===SH.ty)&&(!SH.pk||p.v.some(function(v){return v[0]===SH.pk}))});
+  if(SH.sort==="pa")list.sort(function(a,b){return shPr(a)-shPr(b)});if(SH.sort==="pd")list.sort(function(a,b){return shPr(b)-shPr(a)});
+  var title=q?"Results for “"+esc(SH.q.trim())+"”":cat?esc(cat.name):"All products",desc=q?"Searching all categories.":cat&&cat.desc?esc(cat.desc):"";
+  var n=bkN(),sum=BK.add.reduce(function(a,x){return a+PM[x.id].v[x.v][1]*x.q},0);
+  var h='<div class="bb"><span>🧺 '+(n?"<b>"+n+" add-on item"+(n>1?"s":"")+"</b> in your basket · "+inr(pm(sum))+" MRP":"Every order is a 3-month Family Basket. Products you add here join it as add-ons.")+'</span><a class="btn p" href="#unit-truefoods-svc">Review &amp; book basket</a></div>';
+  h+='<div id="shh"><h2 class="sh">'+title+'</h2><p class="sub" style="margin-bottom:12px">'+list.length+" product"+(list.length===1?"":"s")+(desc?" · "+desc:"")+'</p></div>';
+  h+=shChips("Type","ty",tys.map(function(t){return[t,(cById(t)||{}).name||t]}),"All types")+shChips("Pack size","pk",pks.map(function(x){return[x,x]}),"Any size");
+  if(SH.cat==="all"&&!q&&!SH.ty&&!SH.pk&&!SH.av)h+=shTiles();
+  if(!list.length){h+='<div class="box" style="text-align:center"><p style="margin:0 0 12px">'+(scope.length?"No products match your search or filters.":"There are no products in this category yet.")+'</p><button type="button" class="btn p" onclick="shX()">Clear search and filters</button></div>'}
+  else if(SH.cat==="all"&&!q&&SH.sort==="rel"&&!SH.ty){
+    var gs=shTops().concat([{id:"",name:"Other"}]);gs.forEach(function(g){var ps2=list.filter(function(p){return topOf(p.cat)===g.id});if(!ps2.length)return;
+      h+='<div class="gh3"><h3 style="margin:0">'+esc(g.name)+'</h3>'+(g.id?'<button type="button" onclick="shC(\''+g.id+'\')">See all '+esc(g.name)+'</button>':"")+'</div><div class="sg">'+ps2.map(shCard).join("")+'</div>'})}
+  else h+='<div class="sg">'+list.map(shCard).join("")+'</div>';
+  document.getElementById("shr").innerHTML=h}
+function shop(){return'<div class="shop"><nav class="shs" id="shs" aria-label="Product categories"></nav><div class="shm"><div class="tbar"><input id="shq" type="search" placeholder="Search oils, ghee, honey…" aria-label="Search products" value="'+esc(SH.q)+'" oninput="SH.q=this.value;shR()"><select id="shso" aria-label="Sort products" onchange="SH.sort=this.value;shR()"><option value="rel"'+(SH.sort==="rel"?" selected":"")+'>Sort: Default</option><option value="pa"'+(SH.sort==="pa"?" selected":"")+'>Price: low to high</option><option value="pd"'+(SH.sort==="pd"?" selected":"")+'>Price: high to low</option></select><label class="ckl"><input type="checkbox" id="shav"'+(SH.av?" checked":"")+' onchange="SH.av=this.checked?1:0;shR()"> Available only</label></div><div id="shr"></div></div></div>'}
+function shInit(){if(!SH.cat||(SH.cat!=="all"&&!cIn(SH.cat).length))SH.cat="all";shS();shR()}
+
+/* ================= BACKEND ADMIN: serviceability + catalogue config ================= */
+function adminCfg(){var zs=SVC.z,act=zs.filter(function(z){return z.active}).length,
+  st=act?act+" active zone"+(act>1?"s":"")+" · source: "+SVC.src+". Customers get real serviceability results.":"No active zones. Customers see “Serviceability verification pending”.";
+  return'<h2>Delivery serviceability (GeoJSON)</h2><div class="two"><div class="box"><h3>Status</h3><p><b>'+esc(st)+'</b></p>'+(SVC.er?'<p class="note" style="color:#b00020">'+esc(SVC.er)+'</p>':"")+'<p class="note">GeoJSON uses [longitude, latitude] order. Polygon and MultiPolygon are supported. Set "active": false in a feature’s properties to switch a zone off.</p><form id="svf"><textarea name="g" rows="7" placeholder="Paste a GeoJSON FeatureCollection of serviceable areas"></textarea><button class="btn p">Validate &amp; test in this browser</button><button type="button" class="btn" id="svx">Remove browser test data</button><div class="note" id="sve"></div></form></div><div class="box"><h3>Going live for customers</h3><p>Pasting here changes <b>this browser only</b>, so you can test. To serve every customer, paste the same GeoJSON into the <code>tf-serviceability</code> block in the page, or host a <code>.geojson</code> file and set <code>SVC_URL</code>. No other code changes are needed.</p></div></div>'+
+  tb(["Zone","Active","Polygons"],zs.map(function(z){return[esc(z.name),z.active?"Yes":"No",z.geometry.type==="Polygon"?1:z.geometry.coordinates.length]}),"No zones configured.")+
+  '<h2>Product categories</h2><div class="two"><div class="box"><h3>Catalogue</h3><p class="note">Source: '+esc(CATSRC)+'. Categories with no products are hidden automatically. Rename, reorder (“order”), nest (“parent”) or add categories, assign products (“cat”), mark “available”, “new” or “best”.</p><form id="ctf"><textarea name="g" rows="12" style="font:12px monospace">'+esc(JSON.stringify(CATD,null,1))+'</textarea><button class="btn p">Validate &amp; test in this browser</button><button type="button" class="btn" id="ctx">Remove browser test data</button><div class="note" id="cte"></div></form></div><div class="box"><h3>Going live for customers</h3><p>Browser changes are for testing. To publish, paste the final JSON into the <code>tf-catalog</code> block in the page. New products still need a price and pack-size entry in the product list.</p></div></div>'}
+function cfgBind(){var sf=document.getElementById("svf");
+  if(sf){sf.onsubmit=function(e){e.preventDefault();var t=String(new FormData(e.target).get("g")).trim(),r=svcParse(safeJ(t)),el=document.getElementById("sve");if(!r.zones){el.style.color="#b00020";el.textContent=r.er.join(" ");return}ss("tf-svc-local",t);svcInit();backendP("truefoods","admin")};
+    document.getElementById("svx").onclick=function(){ss("tf-svc-local","");svcInit();backendP("truefoods","admin")}}
+  var cf=document.getElementById("ctf");
+  if(cf){cf.onsubmit=function(e){e.preventDefault();var t=String(new FormData(e.target).get("g")).trim(),r=catParse(safeJ(t)),el=document.getElementById("cte");if(!r.d){el.style.color="#b00020";el.textContent=(r.er||[]).join(" ");return}ss("tf-cat-local",t);catInit();SH.cat="all";backendP("truefoods","admin")};
+    document.getElementById("ctx").onclick=function(){ss("tf-cat-local","");catInit();SH.cat="all";backendP("truefoods","admin")}}}
+
+/* ================= VISUAL LAYER: photos, tiles, charts, map, timeline ================= */
+function pic(id,k){var p=PM[id],c=((CATD&&CATD.products)||{})[id]||{},src=c.img||"images/"+id+".jpg";
+  return'<div class="pi pic"><img src="'+esc(src)+'" alt="'+esc(p.n)+'" loading="lazy" onerror="this.remove()">'+pimg(k||PI[id][0],id)+'</div>'}
+function shTiles(){var t=shTops().concat(shSpec()).filter(function(c){return cIn(c.id).length});if(t.length<2)return"";
+  return'<div class="ct">'+t.map(function(c){var ps2=cIn(c.id),lo=Math.min.apply(null,ps2.map(function(p){return Math.min.apply(null,p.v.map(function(v){return v[1]}))}));
+    return'<button type="button" class="ctl" onclick="shC(\''+c.id+'\')"><img src="images/cat-'+c.id+'.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="ci">'+(c.icon||"🛒")+'</span><b>'+esc(c.name)+'</b><small>'+ps2.length+' product'+(ps2.length>1?"s":"")+' · from '+inr(pm(lo))+'</small><span class="cth">'+ps2.slice(0,4).map(function(p){return'<i style="background:'+PI[p.id][1]+'" title="'+esc(p.n)+'"></i>'}).join("")+'</span></button>'}).join("")+'</div>'}
+var OI={sun:"🌻",saf:"🌼",gnd:"🥜"};
+function supplyViz(){var ad=BK.add.reduce(function(a,x){return a+x.q},0);
+  return'<div class="tl" role="list" aria-label="Three-month supply plan">'+MO.map(function(x,k){var o=PM[BK.o[k]],it=function(e,c,t,q){return'<div class="tmi"><span class="tb" style="background:'+(c||"var(--soft)")+'">'+e+'</span><span><b>'+esc(t)+'</b> '+q+'</span></div>'};
+    return'<div class="tm" role="listitem"><div class="tmh">'+x+'</div>'+it(OI[o.id]||"🫗",PI[o.id][1],o.n,"· 5 L")+(k===0?it("🧈",PI[BK.gh][1],PM[BK.gh].n,"· 500 ml")+it("🍯",PI[BK.ho][1],PM[BK.ho].n,"· 500 g")+(ad?it("➕","",ad+" add-on item"+(ad>1?"s":""),""):""):"")+'</div>'}).join("")+'</div>'}
+function bkSteps(st){var s=[["📝","Booked",1],["📍","Area check",st!=="pending"],["📞","Team call",0],["🚚","Delivery",0]];
+  return'<div class="stp" aria-label="What happens next">'+s.map(function(x,k){return'<div class="'+(x[2]?"dn":"")+'"><span>'+x[0]+'</span><small>'+x[1]+'</small></div>'}).join("")+'</div>'}
+function bars(rows){var mx=Math.max.apply(null,rows.map(function(r){return r[1]}).concat([1]));return rows.length?rows.map(function(r){return'<div class="br"><span>'+esc(r[0])+'</span><i style="width:'+Math.max(2,Math.round(r[1]/mx*100))+'%;'+(r[2]?"background:"+r[2]:"")+'"></i><b>'+r[1]+'</b></div>'}).join(""):'<p class="note">No data yet.</p>'}
+function locViz(l){var ls=l.filter(function(r){return r.location}),sc={serviceable:0,not_serviceable:0,pending:0},pins={},ty={};
+  l.forEach(function(r){var k=r.type||"Other";ty[k]=(ty[k]||0)+1});
+  ls.forEach(function(r){sc[r.location.serviceability.status]++;var k=r.location.pin;pins[k]=(pins[k]||0)+1});
+  var top=Object.keys(pins).sort(function(a,b){return pins[b]-pins[a]}).slice(0,6).map(function(k){return["PIN "+k,pins[k]]});
+  return'<div class="two" style="margin:20px 0"><div class="box"><h3>Records by type</h3>'+bars(Object.keys(ty).map(function(k){return[k,ty[k]]}))+'</div><div class="box"><h3>Serviceability</h3>'+bars([["Serviceable",sc.serviceable,"#1b8a3a"],["Not serviceable",sc.not_serviceable,"#b00020"],["Verification pending",sc.pending,"#fbaa13"]])+'<h3 style="margin-top:14px">Top PIN codes</h3>'+bars(top)+'</div></div><div class="box" style="margin-bottom:20px"><h3>Customer map</h3><p class="note">Each dot is a captured location: green serviceable, red not serviceable, amber pending. Shaded areas are your serviceability zones.</p><div id="cmap" class="lc-map on" style="height:360px"></div></div>'}
+function covBind(l){var el=document.getElementById("cmap");if(!el)return;
+  loadLeaflet(function(ok){if(!ok){el.innerHTML='<div class="note" style="padding:16px">The map could not load (you may be offline).</div>';return}
+    var m=L.map(el,{scrollWheelZoom:false}).setView([20.5937,78.9629],4),g=[],col={serviceable:"#1b8a3a",not_serviceable:"#b00020",pending:"#fbaa13"};
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap contributors"}).addTo(m);
+    SVC.z.forEach(function(z){g.push(L.geoJSON(z.geometry,{style:{color:z.active?"#1b8a3a":"#888",weight:2,fillOpacity:.15}}).addTo(m).bindTooltip(esc(z.name)))});
+    l.forEach(function(r){if(!r.location)return;var o=r.location;g.push(L.circleMarker([o.lat,o.lng],{radius:8,color:"#fff",weight:2,fillColor:col[o.serviceability.status],fillOpacity:.95}).addTo(m).bindTooltip(esc((r.type||"")+" · "+o.city+" "+o.pin)))});
+    if(g.length){var b=L.featureGroup(g).getBounds();if(b.isValid())m.fitBounds(b.pad(.3),{maxZoom:15})}setTimeout(function(){m.invalidateSize()},50)})}
+
 function nfs(){var m=me(),a=[];
   if(!m)a.push({t:"🎁 Get ₹500 off",b:"Create a free account and receive a ₹500 welcome coupon for your first Atiris True Foods basket.",c:"Create account",h:"#unit-truefoods-account"});
   else if(!m.coupon.used)a.push({t:"🎟️ Your ₹500 coupon is ready",b:"Code "+m.coupon.code+" is in your account. It is applied automatically when you book a basket.",c:"Book a basket",h:"#unit-truefoods-svc"});
@@ -355,7 +734,7 @@ function nfs(){var m=me(),a=[];
 function notif(){document.title="Notifications — Atiris Foundation";
   app.innerHTML='<section class="band hx"><div class="w"><div class="eyebrow">Atiris Foundation</div><h1><em>Notifications</em></h1><p>Offers and updates from across the Atiris businesses.</p></div></section><div class="w pg"><div class="two">'+nfs().map(function(n){return'<div class="box"><h3>'+n.t+'</h3><p>'+n.b+'</p><a class="btn p" href="'+n.h+'">'+n.c+'</a></div>'}).join("")+'</div></div>'+ft("Atiris Foundation")}
 function acctBody(u){var m=me(),tf=u.id==="truefoods",h;
-  if(m)h=(GOK?'<p class="ok" role="status">'+GOK+'</p>':"")+'<div class="two"><div class="box"><h3>Hello, '+esc(m.name)+'</h3><p class="note">'+esc(m.email)+(m.phone?' · '+esc(m.phone):"")+'</p><button class="btn" id="so">Sign out</button></div>'+(tf&&m.coupon?'<div class="box"><h3>🎟️ Welcome coupon</h3><p><b>'+m.coupon.code+'</b> · ₹500 off your first basket</p><p class="ok">'+(m.coupon.used?"Used":"Available — applied automatically at booking")+'</p>'+(m.coupon.used?"":'<a class="btn p" href="#unit-truefoods-svc">Book a basket</a>')+'</div>':'<div class="box"><h3>Your '+esc(u.n)+' account</h3><p>This account works on the '+esc(u.n)+' website only.</p><a class="btn p" href="#unit-'+u.id+'-contact">Contact us</a></div>')+'</div>';
+  if(m)h=(GOK?'<p class="ok" role="status">'+GOK+'</p>':"")+'<div class="two"><div class="box"><h3>Hello, '+esc(m.name)+'</h3><p class="note">'+esc(m.email)+(m.phone?' · '+esc(m.phone):"")+'</p><button class="btn" id="so">Sign out</button></div>'+(tf&&m.coupon?'<div class="box"><h3>🎟️ Welcome coupon</h3><p><b>'+m.coupon.code+'</b> · ₹500 off your first basket</p><p class="ok">'+(m.coupon.used?"Used":"Available — applied automatically at booking")+'</p>'+(m.coupon.used?"":'<a class="btn p" href="#unit-truefoods-svc">Book a basket</a>')+'</div>':'<div class="box"><h3>Your '+esc(u.n)+' account</h3><p>This account works on the '+esc(u.n)+' website only.</p><a class="btn p" href="#unit-'+u.id+'-contact">Contact us</a></div>')+(tf?savedBox(m):"")+'</div>';
   else h='<div class="box" style="margin-bottom:16px"><h3>Continue with Google</h3><p class="note">New here? Signing in with Google creates your '+esc(u.n)+' account automatically.</p><div id="gbtn" style="min-height:44px"></div><div class="note" id="gmsg" role="status" aria-live="polite"></div></div><div class="two"><div class="box"><h3>Create account</h3><p>'+(tf?'Register now and get a <b>₹500 welcome coupon</b>.':'Register with '+esc(u.n)+'.')+'</p><form id="rf"><input name="name" placeholder="Full name" required><input name="email" type="email" placeholder="Email" required><input name="phone" placeholder="Phone"><input name="pw" type="password" placeholder="Password (min 6 characters)" minlength="6" required><button class="btn p">'+(tf?'Create account &amp; get ₹500':'Create account')+'</button><div class="ok" id="re"></div></form></div><div class="box"><h3>Sign in</h3><form id="sf"><input name="email" type="email" placeholder="Email" required><input name="pw" type="password" placeholder="Password" required><button class="btn p">Sign in</button><div class="note" id="se"></div></form></div></div><p class="note">Demo: accounts are stored in this browser only, separately for each business. Real accounts need a server.</p>';
   GOK="";return h}
 function gLoad(cb){if(window.google&&google.accounts&&google.accounts.id)return cb();var t=document.createElement("script");t.src="https://accounts.google.com/gsi/client";t.async=true;t.onload=function(){cb()};t.onerror=function(){cb(1)};document.head.appendChild(t)}
@@ -372,7 +751,7 @@ function gInit(u,rr){var m=document.getElementById("gmsg"),b=document.getElement
       .catch(function(e){m.textContent=e.message||"Sign-in failed.";b.style.pointerEvents="";b.style.opacity=1})}});
     m.textContent="";google.accounts.id.renderButton(b,{type:"standard",theme:"outline",size:"large",text:"continue_with",shape:"pill",logo_alignment:"left",width:Math.min(320,b.clientWidth||320)})})}
 function acctBind(u){var tf=u.id==="truefoods",rr=function(){navbar();unit(u,"account")};
-  var so=document.getElementById("so");if(so){so.onclick=function(){gOut();ss(MK(),"");rr()};var mm=me();if(mm&&mm.google&&CFG.googleClientId)fetch(CFG.authApi+"/me?business="+u.id,{credentials:"include"}).then(function(x){if(x.status===401){ss(MK(),"");rr()}}).catch(function(){});return}
+  var so=document.getElementById("so");if(so){so.onclick=function(){gOut();ss(MK(),"");rr()};var rm=document.getElementById("rma");if(rm)rm.onclick=function(){var x=me(),em=x.email;delete x.email;delete x.addr;putU(em,x);rr()};var mm=me();if(mm&&mm.google&&CFG.googleClientId)fetch(CFG.authApi+"/me?business="+u.id,{credentials:"include"}).then(function(x){if(x.status===401){ss(MK(),"");rr()}}).catch(function(){});return}
   gInit(u,rr);
   document.getElementById("rf").onsubmit=function(e){e.preventDefault();var f=new FormData(e.target),em=String(f.get("email")).trim().toLowerCase();
     if(users()[em]){document.getElementById("re").textContent="An account with this email already exists. Please sign in.";return}
@@ -396,10 +775,10 @@ function ob(list,sel){return list.map(function(p){return'<option value="'+p[0]+'
 function lst(c){return P.filter(function(p){return p.c===c}).map(function(p){return[p.id,p.n]})}
 function bkOil(k,v){BK.o[k]=v;bkR()}
 function bkSet(k,v){BK[k]=v;bkR()}
-function bkAdd(){BK.add.push({id:"sun",v:0,q:1});bkR()}
-function bkRm(i){BK.add.splice(i,1);bkR()}
-function bkAv(i,n){var a=AV[n];BK.add[i].id=a.id;BK.add[i].v=a.v;bkR()}
-function bkAq(i,q){BK.add[i].q=+q;bkR()}
+function bkAdd(){BK.add.push({id:"sun",v:0,q:1});bkSave();bkR()}
+function bkRm(i){BK.add.splice(i,1);bkSave();bkR()}
+function bkAv(i,n){var a=AV[n];BK.add[i].id=a.id;BK.add[i].v=a.v;bkSave();bkR()}
+function bkAq(i,q){BK.add[i].q=+q;bkSave();bkR()}
 function bkR(){
   var oc=lst("Edible Oils"),L=function(t,h){return'<label class="note">'+t+'<select onchange="'+h+'">'};
   var oi=[0,1,2].map(function(k){return L("Month "+(k+1)+" · 5 L oil pack",'bkOil('+k+',this.value)')+ob(oc,BK.o[k])+'</select></label>'}).join("");
@@ -408,14 +787,21 @@ function bkR(){
   document.getElementById("bkc").innerHTML='<div class="two">'+oi+'</div><div class="two" style="margin-top:12px">'+L("Ghee · 500 ml","bkSet(\'gh\',this.value)")+ob(lst("Ghee"),BK.gh)+'</select></label>'+L("Honey · 500 g","bkSet(\'ho\',this.value)")+ob(lst("Honey"),BK.ho)+'</select></label></div><h3 style="margin:22px 0 4px;color:var(--n)">Add-ons <span class="note">(paid additionally)</span></h3>'+ad+'<button class="btn" onclick="bkAdd()">+ Add-on product</button>';
   var p=bkP(),m=me(),R2=function(n,q,pr){return'<tr><td>'+n+'</td><td>'+q+'</td><td>'+ps(pr)+'</td></tr>'};
   var cp=m?(m.coupon.used?'<p class="note">Welcome coupon already used.</p>':'<label class="note"><input type="checkbox" style="width:auto;min-height:0" '+(CP.a?"checked":"")+' onchange="CP.a=this.checked;bkR()"> Apply ₹500 welcome coupon (WELCOME500)</label>'):'<p class="note">🎁 <a href="#unit-truefoods-account" style="text-decoration:underline">Create an account</a> to get a ₹500 welcome coupon.</p>';
-  document.getElementById("bks").innerHTML='<h3>Your 3-month basket</h3><div class="tw"><table><tr><th>Item</th><th>Qty</th><th>MRP</th></tr>'+BK.o.map(function(id,k){return R2(PM[id].n+" (month "+(k+1)+")","5 L",PM[id].v[1][1])}).join("")+R2(PM[BK.gh].n,"500 ml",p.g)+R2(PM[BK.ho].n,"500 g",p.h)+BK.add.map(function(x){return R2("Add-on: "+PM[x.id].n+" "+PM[x.id].v[x.v][0],"× "+x.q,PM[x.id].v[x.v][1]*x.q)}).join("")+(p.c?'<tr><td>Welcome coupon</td><td></td><td>−'+inr(p.c)+'</td></tr>':"")+'<tr><th>Total</th><th></th><th>'+inr(p.n)+'</th></tr></table></div>'+cp+'<p class="note"><b>Supply plan:</b> '+MO.map(function(x,k){return x+' — '+PM[BK.o[k]].n+' 5 L'+(k===0?" + ghee, honey"+(BK.add.length?" + add-ons":""):"")}).join(" · ")+'</p>'}
+  document.getElementById("bks").innerHTML='<h3>Your 3-month basket</h3><div class="tw"><table><tr><th>Item</th><th>Qty</th><th>MRP</th></tr>'+BK.o.map(function(id,k){return R2(PM[id].n+" (month "+(k+1)+")","5 L",PM[id].v[1][1])}).join("")+R2(PM[BK.gh].n,"500 ml",p.g)+R2(PM[BK.ho].n,"500 g",p.h)+BK.add.map(function(x){return R2("Add-on: "+PM[x.id].n+" "+PM[x.id].v[x.v][0],"× "+x.q,PM[x.id].v[x.v][1]*x.q)}).join("")+(p.c?'<tr><td>Welcome coupon</td><td></td><td>−'+inr(p.c)+'</td></tr>':"")+'<tr><th>Total</th><th></th><th>'+inr(p.n)+'</th></tr></table></div>'+cp+supplyViz()}
 function bkTxt(){var p=bkP(),a=AF();return"Family Basket: oil "+BK.o.map(function(i){return PM[i].n}).join(" + ")+" (3×5 L), "+PM[BK.gh].n+" 500 ml, "+PM[BK.ho].n+" 500 g"+(BK.add.length?" · Add-ons: "+BK.add.map(function(x){return PM[x.id].n+" "+PM[x.id].v[x.v][0]+" ×"+x.q}).join(", "):"")+(a?" · Affiliate "+a.c+" −"+a.p+"%":"")+(p.c?" · coupon −"+inr(p.c):"")+" · Total "+inr(p.n)}
-function bkInit(){var m=me();CP.a=!!(m&&!m.coupon.used);bkR();var f=document.getElementById("bf");if(m){f.name.value=m.name;f.email.value=m.email;f.phone.value=m.phone||""}
-  f.onsubmit=function(e){e.preventDefault();var d=new FormData(e.target),oid="TF"+String(Date.now()).slice(-6),p=bkP(),a=AF(),r={t:new Date().toLocaleString(),type:"Basket booking",id:oid,name:d.get("name"),email:d.get("email"),phone:d.get("phone"),amt:Math.round(p.n),aff:a?a.c:"",add:BK.add.length?BK.add.map(function(x){return PM[x.id].n+" "+PM[x.id].v[x.v][0]+" ×"+x.q}).join(", "):"",pay:d.get("pay"),basket:bkTxt(),msg:"#"+oid+" · "+bkTxt()+" · "+d.get("addr")+" · "+d.get("pay")},l=getLog("truefoods");l.unshift(r);ss("apex-log-truefoods",JSON.stringify(l));
-    var u=me();if(CP.a&&u){u.coupon.used=true;var em=u.email;delete u.email;putU(em,u)}
-    e.target.outerHTML='<h3>Basket booked ✓</h3><p>Thank you! Booking number <b>'+oid+'</b>. Total <b>'+inr(p.n)+'</b>. Our team will call you to confirm your 3-month delivery schedule.</p>';navbar()}}
-function prodPage(){var sec=[["Edible Oils","T-Oil","Everyday cooking oils in 1 L and 5 L packs."],["Ghee","T-Ghee","Cow and buffalo ghee in a 500 ml jar."],["Honey","T-Honey","Multiflower and single flower honey in a 500 g bottle."]];
-  return sec.map(function(s){return'<h2 style="margin-top:28px">'+s[1]+'</h2><p class="sub">'+s[2]+'</p><div class="grid">'+P.filter(function(p){return p.c===s[0]}).map(function(p){var q=PI[p.id];return'<div class="pc"><div class="pi">'+pimg(q[0],p.id)+'</div><h3>'+p.n+'</h3><span class="note">'+s[1]+' · '+p.c+'</span><p style="margin:0">'+q[3]+'</p>'+p.v.map(function(v){return'<div><b>'+v[0]+'</b> · MRP '+ps(v[1])+'</div>'}).join("")+'<p class="note" style="margin:4px 0 0">Store in a cool, dry place away from direct sunlight.</p><span class="chip c2">'+(p.c==="Edible Oils"?"5 L pack: choose in basket":"In every basket")+'</span></div>'}).join("")+'</div>'}).join("")}
+function bkInit(){var m=me();CP.a=!!(m&&!m.coupon.used);bkR();var f=document.getElementById("bf");locBind(f.querySelector(".lc"));
+  var bs=document.getElementById("bsv");
+  if(m){f.name.value=m.name;f.email.value=m.email;f.phone.value=m.phone||"";bs.innerHTML='<label class="note" style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" name="savea" style="width:auto;min-height:0;margin-top:3px"><span>Save this delivery address and location to my account for future baskets. You can remove it anytime from My account.</span></label>'}
+  else bs.innerHTML='<p class="note"><a href="#unit-truefoods-account" style="text-decoration:underline">Create an account</a> to save this address for your next basket.</p>';
+  f.onsubmit=function(e){e.preventDefault();var er=document.getElementById("bfe");er.textContent="";
+    var ph=normPh(f.phone.value);if(!ph){er.textContent="Enter a valid 10-digit mobile number.";f.phone.focus();return}
+    var L=locRead(f);if(!L.ok)return;var sv=L.loc.serviceability;
+    if(sv.status==="not_serviceable"){er.textContent=SVM.not_serviceable+" We cannot confirm this basket for the selected location. If your pin is wrong, correct it on the map and try again.";er.scrollIntoView({block:"center",behavior:"smooth"});return}
+    var d=new FormData(e.target),oid="TF"+String(Date.now()).slice(-6),p=bkP(),a=AF(),u=me(),full=L.loc.address+", "+L.loc.city+", "+L.loc.state+" "+L.loc.pin,
+    r={t:new Date().toLocaleString(),type:"Basket booking",id:oid,name:d.get("name"),email:d.get("email"),phone:ph,acct:u?u.email:"",addr:full,location:L.loc,amt:Math.round(p.n),aff:a?a.c:"",add:BK.add.length?BK.add.map(function(x){return PM[x.id].n+" "+PM[x.id].v[x.v][0]+" ×"+x.q}).join(", "):"",pay:d.get("pay"),basket:bkTxt(),msg:"#"+oid+" · "+bkTxt()+" · "+lcSum(L.loc)+" · "+d.get("pay")},l=getLog("truefoods");l.unshift(r);ss("apex-log-truefoods",JSON.stringify(l));
+    var saved=false;if(u){var em=u.email;delete u.email;if(CP.a)u.coupon.used=true;if(d.get("savea")){u.addr=savedLoc(L.loc);saved=true}putU(em,u)}
+    BK.add=[];bkSave();
+    e.target.outerHTML='<h3>Basket booked ✓</h3><p>Thank you! Booking number <b>'+oid+'</b>. Total <b>'+inr(p.n)+'</b>. Our team will call you to confirm your 3-month delivery schedule.</p><p><b>'+SVM[sv.status]+'</b></p>'+bkSteps(sv.status)+(saved?'<p class="note">Your delivery address was saved to your account.</p>':"")}}
 function unit(u,pg){
   var id=u.id,i=U.indexOf(u),sh=id==="truefoods",b="#unit-"+id,sv=SV[id],body="",tail="";
   document.title=u.n+" — Atiris Foundation";
@@ -427,9 +813,9 @@ function unit(u,pg){
   else if(pg==="partners")body=hd("Partners",u.n+": partner programmes launching soon. Mail us to get the details.",'<a class="btn a" href="mailto:hello@atirisfoundation.example?subject='+encodeURIComponent("Partnership enquiry - "+u.n)+'">Mail us</a>',1)+'<div class="w pg">'+partBody(u)+'</div>';
   else if(pg==="careers")body=hd("Careers",u.n+(sh?": we are hiring a Social Media Executive, a Category Manager and a Sales Consultant.":": join the team."),"",1)+'<div class="w pg">'+carBody(u)+'</div>';
   else if(pg==="products"&&sh){
-    body=hd("Our products","T-Oil, T-Ghee and T-Honey: pack sizes and MRP. Available only through 3-month baskets.",'<a class="btn a" href="'+b+'-svc">Book a basket</a>',1)+'<div class="w pg">'+afBanner()+prodPage()+'<p class="note">All prices are MRP. Products are supplied through the Family Basket, with add-ons for extra quantity. Product details are sample text; send final copy to replace it.</p></div>'}
+    tail="shop";body=hd("Our products","Browse by category: T-Oil, T-Ghee and T-Honey with pack sizes and MRP. Products are supplied through 3-month baskets.",'<a class="btn a" href="'+b+'-svc">Book a basket</a>',1)+'<div class="w pg">'+afBanner()+shop()+'<p class="note">All prices are MRP. Products are supplied through the Family Basket, with add-ons for extra quantity. Product details are sample text; send final copy to replace it.</p></div>'}
   else if((pg==="svc"||pg==="cart")&&sh){
-    body=hd("Book your Family Basket","November launch. Baskets only — no single-product orders. We supply for three months.","",1)+'<div class="w pg">'+afBanner()+'<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">'+[["oil","sun","T-Oil","15 L · 3 × 5 L packs"],["ghee","cow","T-Ghee","500 ml jar"],["honey","mfl","T-Honey","500 g bottle"]].map(function(x){return'<div class="pc"><div class="pi">'+pimg(x[0],x[1])+'</div><h3>'+x[2]+'</h3><span class="note">'+x[3]+'</span></div>'}).join("")+'</div><h2 style="margin-top:36px">Family Basket · 4 members</h2><p class="sub">15 L oil (choose each 5 L pack), 500 ml ghee and 500 g honey, supplied over three months. Need more? Add any product as an add-on.</p><div id="bkc"></div><div class="two" style="margin-top:20px"><div class="box" id="bks"></div><div class="box"><h3>Book this basket</h3><form id="bf"><input name="name" placeholder="Full name" required><input name="phone" placeholder="Phone" required><input name="email" type="email" placeholder="Email"><textarea name="addr" rows="3" placeholder="Delivery address" required></textarea><select name="pay"><option>Pay in full at start</option><option>Pay monthly on delivery</option></select><button class="btn p">Book basket</button></form><p class="note">All prices are MRP. Add-ons are charged in addition to the basket. Create an account to get a ₹500 welcome coupon.</p></div></div></div>';
+    body=hd("Book your Family Basket","November launch. Baskets only — no single-product orders. We supply for three months.","",1)+'<div class="w pg">'+afBanner()+'<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">'+[["oil","sun","T-Oil","15 L · 3 × 5 L packs"],["ghee","cow","T-Ghee","500 ml jar"],["honey","mfl","T-Honey","500 g bottle"]].map(function(x){return'<div class="pc">'+pic(x[1],x[0])+'<h3>'+x[2]+'</h3><span class="note">'+x[3]+'</span></div>'}).join("")+'</div><h2 style="margin-top:36px">Family Basket · 4 members</h2><p class="sub">15 L oil (choose each 5 L pack), 500 ml ghee and 500 g honey, supplied over three months. Need more? Add any product as an add-on.</p><div id="bkc"></div><div class="two" style="margin-top:20px"><div class="box" id="bks"></div><div class="box"><h3>Book this basket</h3><form id="bf"><input name="name" placeholder="Customer or business name" required><input name="phone" required inputmode="tel" autocomplete="tel" placeholder="Mobile number (10 digits)"><input name="email" type="email" placeholder="Email (optional)">'+locField("bf",(me()||{}).addr)+'<div id="bsv"></div><select name="pay"><option>Pay in full at start</option><option>Pay monthly on delivery</option></select><div class="note" id="bfe" role="alert" style="color:#b00020"></div><button class="btn p">Book basket</button></form><p class="note">All prices are MRP. Add-ons are charged in addition to the basket. Create an account to get a ₹500 welcome coupon.</p></div></div></div>';
     tail="bask"}
   else if(pg==="svc"){
     var cards=sv?sv.map(function(x,k){return'<div class="box"><span class="bd">0'+(k+1)+'</span><h3>'+x[0]+'</h3><p>'+x[1]+'</p><p>'+x[2].map(function(c){return'<span class="chip c2">'+c+'</span>'}).join("")+'</p><button class="btn p" onclick="pick(\''+x[0]+'\')">'+(id==="education"?"Register / Enquire":"Enquire")+'</button></div>'}).join(""):u.s.map(function(x,k){return'<div class="box"><span class="bd">0'+(k+1)+'</span><h3>'+x+'</h3><p>Delivered by '+u.n+' to the standards of Atiris Foundation.</p></div>'}).join("");
@@ -439,6 +825,8 @@ function unit(u,pg){
   bind();
   if(pg==="account")acctBind(u);
   if(tail==="bask")bkInit();
+  if(tail==="shop")shInit();
+  hh();
 }
 var MARK='<svg viewBox="152 437 241 252" aria-hidden="true"><g fill="currentColor" stroke="currentColor" stroke-width="6" stroke-linejoin="round"><polygon points="210,445 322,445 293,553 183,553"/><polygon points="326,493 385,493 371,553 307,553"/><polygon points="176,572 238,572 222,633 160,633"/><polygon points="251,572 362,572 333,682 222,682"/></g></svg>';
 function logo(l){return MARK+'<span class="tx"><b>ATIRIS</b><em class="sl">'+l+'</em></span>'}
@@ -475,7 +863,7 @@ function bgSvg(){var id=LU?LU.id:(PR&&PR!=="membership"?PR:""),cx=1010,cy=210,o=
   return o+'</svg>'}
 function paintBg(){document.querySelectorAll(".band").forEach(function(b){if(!b.querySelector(":scope>.bgart")){var d=document.createElement("div");d.className="bgart";d.setAttribute("aria-hidden","true");d.innerHTML=bgSvg();b.insertBefore(d,b.firstChild)}})}
 new MutationObserver(paintBg).observe(app,{childList:true});
-window.addEventListener("hashchange",route);route();
+catInit();svcInit();bkLoad();window.addEventListener("resize",hh);window.addEventListener("hashchange",route);route();
 </script>
 </body>
 </html>
