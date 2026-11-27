@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -158,20 +157,13 @@ body.unit .dg{background:var(--n);box-shadow:0 6px 20px rgba(0,0,0,.28),0 0 0 2p
 
 /* Why Us Interactive Popup Modal */
 .wy-backdrop{position:fixed;inset:0;z-index:40;background:rgba(10,10,10,.62);display:flex;align-items:center;justify-content:center;padding:20px;animation:fi .2s}
-.wy-modal{position:relative;width:min(660px,100%);max-height:calc(100vh - 40px);overflow-y:auto;background:#fff;color:var(--tx);border:1px solid var(--bd);border-radius:26px;padding:28px;box-shadow:0 20px 54px rgba(0,0,0,.32)}
+.wy-modal{position:relative;width:min(640px,100%);max-height:calc(100vh - 40px);overflow-y:auto;background:#fff;color:var(--tx);border:1px solid var(--bd);border-radius:26px;padding:28px;box-shadow:0 20px 54px rgba(0,0,0,.32)}
 .wy-close{position:absolute;top:16px;right:18px;width:36px;height:36px;border-radius:999px;border:1px solid var(--bd);background:#fff;color:var(--n);font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
 .wy-close:hover{background:var(--soft)}
 .wy-q{background:var(--soft);border-left:4px solid var(--n);border-radius:16px;padding:16px 18px;margin:12px 0}
-.wy-q b{display:block;color:var(--n);font-size:15px;margin-bottom:6px}
+.wy-q b{display:block;color:var(--n);font-size:16px;margin-bottom:6px}
 .wy-q p{margin:0;font-size:14px;color:var(--tx)}
-.wy-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin:10px 0 12px}
-.wy-opt{display:flex;align-items:center;gap:8px;border:1px solid var(--n);border-radius:14px;padding:10px 12px;font-size:14px;font-weight:700;color:var(--n);cursor:pointer;background:#fff}
-.wy-opt input[type="radio"]{width:auto;min-height:0;margin:0}
-.wy-opt.sel{background:var(--n);color:#fff}
-.wy-chk{display:flex;align-items:flex-start;gap:10px;margin:12px 0;font-size:14px;color:var(--tx);cursor:pointer}
-.wy-chk input[type="checkbox"]{width:auto;min-height:0;margin:3px 0 0}
-.wy-msg{background:#e8f5e9;border:1px solid #a5d6a7;color:#104d24;border-radius:16px;padding:14px 16px;margin-top:12px;font-size:14px}
-.wy-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.wy-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 
 /* Per-business User Login Card */
 .auth-card{max-width:460px;margin:0 auto;border:1px solid var(--bd);border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 10px 28px rgba(0,0,0,.07)}
@@ -222,7 +214,6 @@ body{background:radial-gradient(1000px 520px at 100% 0,var(--soft),transparent 6
 var CFG={googleClientId:window.ATIRIS_GOOGLE_CLIENT_ID||"",authApi:"/api/auth",apiBase:"/api"},GOK="";
 var STAGES=["Booked","Team call","Delivery scheduled","Delivered"];
 var AUTH_MODE="login";
-var WY_STATE={choice:"BOTH Statements",confirmed:true,nextHash:"#unit-truefoods-why"};
 var U=[
 {id:"consultancy",lb:"Consultancy",n:"Atiris Consultancy",sn:"Consultancy",i:"🧭",h:222,t:"Clarity for every decision",d:"A consulting and managed-services business with three distinct consulting models.",s:["Productized Consulting","Customized Consulting","Human Consulting"],k:"Part of Atiris Foundation"},
 {id:"education",lb:"Education",n:"Atiris Education",sn:"Education",i:"🎓",h:205,t:"Learning without limits",d:"Academic tuition for 90%+ outcomes and summer camps for experiential learning.",s:["90%+ Tuitions","Summer Camps"],k:"Part of Atiris Foundation"},
@@ -249,117 +240,31 @@ var app=document.getElementById("app"),nav=document.getElementById("nav");
 function setH(h){document.documentElement.style.setProperty("--h",h)}
 function find(id){return U.filter(function(u){return u.id===id})[0]}function fa(id){return ALL.filter(function(u){return u.id===id})[0]}
 
-var WY_OPTIONS=[
-  "ONLY Statement 1",
-  "Only statement 2",
-  "BOTH Statements",
-  "None"
-];
-
-function wyProjectMessage(choice){
-  var base="Atiris True Foods is built on a clear vision across Atiris Foundation: responsible sourcing, demand-led production without waste, once-a-month delivery that lowers pollution and supports fair human-resource utilisation, non-commercial food cultivation support, medical research backing, and 3-month Family Baskets.";
-  if(choice==="ONLY Statement 1"){
-    return "You acknowledged ONLY Statement 1 (Standardisation across Cultivating Unit, Processing Unit, and Consumers). "+base+" Even if you are still weighing the environmental & delivery model, our standardisation pillars show how each step keeps food fresh and traceable.";
-  }
-  if(choice==="Only statement 2"){
-    return "You acknowledged ONLY Statement 2 (Environment & once-a-month delivery vs. Q/E-commerce pollution and idle time). "+base+" Our cultivation and demand-driven processing work together so monthly delivery stays clean, predictable, and purposeful.";
-  }
-  if(choice==="BOTH Statements"){
-    return "You acknowledged BOTH Statements—Standardisation and Environment/Workforce! "+base+" Together, these pillars power our 3-month Family Baskets, QTR standards, and long-term health vision.";
-  }
-  return "You chose None for now—and that is completely welcome. "+base+" Explore our brand philosophy, 6 Knowledge Centre articles, and 3-month basket details at your own pace.";
-}
-
 function closeWhyPopup(){
   var h=document.getElementById("wy-popup-host");
   if(h)h.innerHTML="";
 }
-
-function refreshWhyPopupPreview(){
-  var selected=(document.querySelector('input[name="wy_opt"]:checked')||{}).value||WY_STATE.choice;
-  var chk=document.getElementById("wy-confirm-chk");
-  var btn=document.getElementById("wy-choose-continue");
-  var prev=document.getElementById("wy-live-msg");
-  document.querySelectorAll(".wy-opt").forEach(function(lbl){
-    var inp=lbl.querySelector("input");
-    lbl.classList.toggle("sel",!!(inp&&inp.checked));
-  });
-  if(prev)prev.innerHTML='<b>Atiris True Foods Project Note ('+esc(selected)+'):</b> '+esc(wyProjectMessage(selected));
-  if(btn)btn.disabled=!(chk&&chk.checked);
-}
-
-function openWhyPopup(nextHash){
+function openWhyPopup(){
   var h=document.getElementById("wy-popup-host");
   if(!h)return;
-  if(nextHash)WY_STATE.nextHash=nextHash;
-  var curOpt=WY_STATE.choice||"BOTH Statements";
   h.innerHTML='<div class="wy-backdrop" id="wy-bd" role="dialog" aria-modal="true" aria-labelledby="wy-m-title">'+
     '<div class="wy-modal">'+
       '<button type="button" class="wy-close" aria-label="Close popup" onclick="closeWhyPopup()">×</button>'+
       '<div class="eyebrow" style="color:var(--n)">Atiris True Foods · Why Us?</div>'+
       '<h2 id="wy-m-title" style="margin:0 0 10px;font-size:clamp(22px,3vw,30px)">Before You Explore Atiris, Ask Yourself Two Questions.</h2>'+
-      '<p style="margin:0 0 14px;color:var(--tx)">Every food choice we make shapes our daily kitchen staples, household wellbeing, and environmental footprint.</p>'+
-      '<div class="wy-q"><b>Statement 1 — Standardisation at Atiris True Foods</b><p>1. Cultivating Unit: Output food quantity / Area (w/o chemicals ~ close to organic).<br>2. Processing Unit: We know demand so we produce as per demand — Fresh In–Fresh Out.<br>3. Consumers: We know balanced diet (consumption / day &amp; month).</p></div>'+
-      '<div class="wy-q"><b>Statement 2 — Environment &amp; Human Resource Utilisation</b><p>1. Q/E-commerce generally has an issue of pollution; subscription helps solve it by once-in-a-month delivery.<br>2. These Q/E-commerce models often have high idle time and less pay; we solve this with once-in-a-month delivery and quality utilisation of human resources.</p></div>'+
-      '<div style="margin-top:14px"><b style="color:var(--n);font-size:15px">How many statements do you acknowledge?</b>'+
-      '<div class="wy-opts">'+WY_OPTIONS.map(function(opt){
-        var checked=opt===curOpt?' checked':'';
-        return'<label class="wy-opt'+(opt===curOpt?' sel':'')+'"><input type="radio" name="wy_opt" value="'+esc(opt)+'"'+checked+' onchange="refreshWhyPopupPreview()"><span>'+esc(opt)+'</span></label>';
-      }).join("")+'</div></div>'+
-      '<div class="wy-msg" id="wy-live-msg"><b>Atiris True Foods Project Note ('+esc(curOpt)+'):</b> '+esc(wyProjectMessage(curOpt))+'</div>'+
-      '<label class="wy-chk"><input type="checkbox" id="wy-confirm-chk"'+(WY_STATE.confirmed?' checked':'')+' onchange="refreshWhyPopupPreview()"><span>I have selected my opinion above and want to record my choice &amp; continue.</span></label>'+
+      '<p style="margin:0 0 14px;color:var(--tx)">Every food choice we make shapes what goes into our family’s daily routine, health, and long-term wellbeing—and connects us to the hands and land behind every pack.</p>'+
+      '<div class="wy-q"><b>1. Do I truly know where my daily kitchen staples come from and how they are handled?</b><p>Everyday oils, ghee, and honey are used repeatedly across meals. Traceability, responsible sourcing, and consistent standards matter long before a pack reaches your kitchen.</p></div>'+
+      '<div class="wy-q"><b>2. Does the food I bring home support real health, fair cultivation, and future generations?</b><p>Atiris True Foods stands for true quality, true trust, and true goodness—combining responsible sourcing with non-commercial food cultivation support, medical research backing, and a long-horizon vision for healthy families.</p></div>'+
       '<div class="wy-actions">'+
-        '<button type="button" class="btn p" id="wy-choose-continue" onclick="submitWhyChoiceAndContinue()">Choose and continue →</button>'+
-        '<button type="button" class="btn" onclick="closeWhyPopup()">Close</button>'+
+        '<a class="btn p" href="#unit-truefoods-why" onclick="closeWhyPopup()">Explore Why &amp; Philosophy</a>'+
+        '<a class="btn" href="#unit-truefoods-knowledge" onclick="closeWhyPopup()">Open Knowledge Centre</a>'+
+        '<button type="button" class="btn" onclick="closeWhyPopup()">Continue browsing</button>'+
       '</div>'+
     '</div>'+
   '</div>';
-  refreshWhyPopupPreview();
   var bd=document.getElementById("wy-bd");
   if(bd)bd.onclick=function(e){if(e.target===bd)closeWhyPopup()};
 }
-
-function submitWhyChoiceAndContinue(){
-  var chk=document.getElementById("wy-confirm-chk");
-  if(!chk||!chk.checked)return;
-  var selected=(document.querySelector('input[name="wy_opt"]:checked')||{}).value||WY_STATE.choice||"None";
-  WY_STATE.choice=selected;
-  WY_STATE.confirmed=true;
-  var opinionRecord={
-    t:new Date().toLocaleString(),
-    choice:selected,
-    page:location.hash||"#unit-truefoods"
-  };
-  ss("tf-why-opinion",JSON.stringify(opinionRecord));
-  var opinions=[];
-  try{opinions=JSON.parse(sg("tf-why-opinions")||"[]")}catch(e){opinions=[]}
-  opinions.unshift(opinionRecord);
-  ss("tf-why-opinions",JSON.stringify(opinions));
-  var l=getLog("truefoods");
-  var m=me();
-  l.unshift({
-    t:opinionRecord.t,
-    type:"Why Us opinion",
-    name:m?m.name:"Visitor",
-    email:m?m.email:"",
-    phone:m?(m.phone||""):"",
-    msg:"Acknowledged: "+selected+" ("+opinionRecord.page+")"
-  });
-  ss("apex-log-truefoods",JSON.stringify(l));
-  fetch(CFG.apiBase+"/why-opinion",{
-    method:"POST",
-    headers:{"Content-Type":"application/json"},
-    body:JSON.stringify(opinionRecord)
-  }).catch(function(){});
-  var target=WY_STATE.nextHash||"#unit-truefoods-why";
-  closeWhyPopup();
-  if(location.hash===target){
-    route();
-  }else{
-    location.hash=target;
-  }
-}
-
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeWhyPopup()});
 
 function navbar(){var o="",ca=curAuth();
@@ -370,6 +275,7 @@ function navbar(){var o="",ca=curAuth();
     var items=[["","Home"]];
     if(sh){
       items.push(["why","Why Us"]);
+      items.push(["knowledge","Knowledge"]);
       items.push(["products","Products"]);
     }else{
       items.push(["why","Why Us"]);
@@ -381,7 +287,7 @@ function navbar(){var o="",ca=curAuth();
     items.forEach(function(x){
       var h=LU.id+(x[0]?"-"+x[0]:"");
       if(sh&&x[0]==="why"){
-        o+='<button type="button" class="btn'+(R==="unit-"+h?" on":"")+'" onclick="openWhyPopup(\'#unit-truefoods-why\')">'+x[1]+'</button>';
+        o+='<button type="button" class="btn'+(R==="unit-"+h?" on":"")+'" onclick="openWhyPopup()">'+x[1]+'</button>';
       }else{
         o+='<a class="btn'+(R==="unit-"+h?" on":"")+'" href="#unit-'+h+'">'+x[1]+'</a>';
       }
@@ -401,7 +307,7 @@ function dg(){var el=document.getElementById("dg");if(!el)return;if(PR||!LU){el.
   var ac="#unit-"+LU.id+"-account";
   if(DG.s)h+='<div class="dgp r" role="dialog" aria-label="Account"><button class="x" aria-label="Close" onclick="dgT(\'s\')">×</button>'+(m?'<h3>Hello, '+esc(m.name)+'</h3><p>'+(tf?(m.coupon&&m.coupon.used?"Your ₹500 welcome coupon has been used.":"🎟️ Your ₹500 welcome coupon <b>"+esc(m.coupon?m.coupon.code:"")+"</b> is ready and applies automatically when you book a basket."):"You are signed in to "+esc(LU.n)+".")+'</p><a class="btn p" href="'+ac+'">My account</a><button class="btn" onclick="dgOut()">Sign out</button>':'<h3>Sign in / Register</h3><p>'+(tf?"🎁 Create a free account and get a <b>₹500 welcome coupon</b> for your first True Foods basket.":"Sign in or create your free "+esc(LU.n)+" account.")+'</p><a class="btn p" href="'+ac+'" onclick="AUTH_MODE=\'register\'">Create account</a><a class="btn" href="'+ac+'" onclick="AUTH_MODE=\'login\'">Sign in</a>')+'</div>';
   if(tf){h+='<button class="dg l" id="dgq" aria-expanded="'+(DG.q?"true":"false")+'" onclick="dgT(\'q\')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>QTR</span></button>';
-    if(DG.q)h+='<div class="dgp l" role="dialog" aria-label="QTR"><button class="x" aria-label="Close" onclick="dgT(\'q\')">×</button><h3>QTR · Quality, Traceability &amp; Research</h3><div class="it"><i>✅</i><div><b>Quality</b>Uncompromised quality through responsible sourcing and consistent standards.</div></div><div class="it"><i>🔎</i><div><b>Traceability</b>Trusted, traceable and consistent food products, brought directly to households.</div></div><div class="it"><i>🔬</i><div><b>Research Work</b>We support medical research and promote conscious consumption for a healthier generation.</div></div><a class="btn p" href="#unit-truefoods-why">Why True Foods</a></div>'}
+    if(DG.q)h+='<div class="dgp l" role="dialog" aria-label="QTR"><button class="x" aria-label="Close" onclick="dgT(\'q\')">×</button><h3>QTR · Quality, Traceability &amp; Research</h3><div class="it"><i>✅</i><div><b>Quality</b>Uncompromised quality through responsible sourcing and consistent standards.</div></div><div class="it"><i>🔎</i><div><b>Traceability</b>Trusted, traceable and consistent food products, brought directly to households.</div></div><div class="it"><i>🔬</i><div><b>Research Work</b>We support medical research and promote conscious consumption for a healthier generation.</div></div><a class="btn p" href="#unit-truefoods-why">Why True Foods</a> <a class="btn" href="#unit-truefoods-knowledge">Knowledge Centre</a></div>'}
   el.innerHTML=h;dgC()}
 window.addEventListener("scroll",dgC,{passive:true});
 function gl(i){var o='<svg viewBox="0 0 54 54" aria-hidden="true">';for(var r=0;r<3;r++)for(var c=0;c<3;c++){var a=(r*2+c*3+i)%4===0,m=(r+c+i)%3===0;o+='<rect x="'+(c*19)+'" y="'+(r*19)+'" width="16" height="16" fill="'+'currentColor'+'" opacity="'+(a||m?1:.14)+'"/>'}return o+'</svg>'}
@@ -436,33 +342,32 @@ education:[["Results-focused","Programmes built around 90% and above outcomes."]
 truefoods:[["True quality","Uncompromised quality through responsible sourcing and consistent standards."],["True trust","Trusted, traceable and consistent food products brought directly to households."],["True goodness","Cultivator- and customer-centric, environment-centric business initiatives."],["Giving back","We promote non-commercial food cultivation and consumption, and support medical research."]]};
 var TFD=["Safflower, sunflower and groundnut oils in 1 L and 5 L packs.","Pure cow and buffalo ghee.","Multiflower and single flower honey."];
 
-var TF_ARTICLES=[
-  {no:"01",tag:"Standardisation · Cultivating Unit",title:"Output Food Quantity / Area (w/o Chemicals ~ Close to Organic)",body:"Focusing on food output per unit area without chemical dependency—moving close to organic cultivation while protecting soil health and cultivator sustainability."},
-  {no:"02",tag:"Standardisation · Processing Unit",title:"Fresh In–Fresh Out: Producing as Per Known Demand",body:"Because we know demand in advance, our processing unit produces to match actual requirements—keeping stock fresh, reducing waste, and avoiding stale inventory."},
-  {no:"03",tag:"Standardisation · Consumers",title:"Balanced Diet: Consumption Per Day & Per Month",body:"Mapping household consumption per day and per month so daily kitchen staples (T-Oil, T-Ghee, T-Honey) align with a steady, balanced diet rather than impulse buying."},
-  {no:"04",tag:"Environment & Workforce",title:"Once-a-Month Delivery: Less Pollution & Quality Utilisation",body:"Q/E-commerce models often bring high delivery pollution, idle time, and lower pay. Once-a-month subscription delivery cuts transit emissions and supports quality utilisation of human resources."},
-  {no:"05",tag:"Recent",title:"Recent: 3-Month Family Basket Launch & Live Order Tracking",body:"Our recent rollout features the 3-month Family Basket for 4 members (15 L oil across 3 × 5 L packs, 500 ml ghee, and 500 g honey), optional add-ons, ₹500 welcome coupon support, and 4-stage booking status tracking."},
-  {no:"06",tag:"All Our Previous Research Work",title:"All Our Previous Research Work: Cultivation, Demand & Delivery Studies",body:"A consolidated look at our earlier research work across non-commercial food cultivation, chemical-free yield per area, demand-driven processing cycles, medical research backing, and monthly vs. on-demand delivery impact."}
-];
-
-function tfwhy(){
-  var ms=["To standardize high-volume daily consumption in Indian kitchens (grains, edible oils, dairy and cooking solids) with analytics-enabled technology and subscription-based supply.","To promote the health, wealth and happiness of all our customers and stakeholders.","To integrate all 17 Sustainable Development Goals (SDGs) throughout our journey.","To envision and foster a healthy generation 800 years into the future, supported by conscious consumption."].map(function(x,k){return'<div class="row"><b>0'+(k+1)+'</b><div><p style="margin:0">'+esc(x)+'</p></div></div>'}).join("");
-  var li=function(a){return a.map(function(x){return'<span class="chip c2">'+esc(x)+'</span>'}).join("")};
-  var artCards=TF_ARTICLES.map(function(a){
-    return'<div class="box"><span class="bd">'+esc(a.no)+'</span><div class="note" style="font-weight:700;margin-bottom:4px">'+esc(a.tag)+'</div><h3>'+esc(a.title)+'</h3><p style="margin:0">'+esc(a.body)+'</p></div>';
-  }).join("");
-  return'<h2>Acknowledgement</h2><div class="box"><p style="margin:0 0 10px">We acknowledge every cultivator, producer, logistics partner, and household that places everyday trust in Atiris True Foods. Every staple on the table represents shared effort across the land, processing teams, and families.</p><p style="margin:0">Backed by <b>Atiris Foundation</b>, we remain accountable for honest sourcing, clear communication, and long-term wellbeing.</p></div>'+
+function tfAckAndPhilosophy(){
+  var ms=["To standardize high-volume daily consumption in Indian kitchens (grains, edible oils, dairy and cooking solids) with analytics-enabled technology and subscription-based supply.","To promote the health, wealth and happiness of all our customers and stakeholders.","To integrate all 17 Sustainable Development Goals (SDGs) throughout our journey.","To envision and foster a healthy generation 800 years into the future, supported by conscious consumption."].map(function(x,k){return'<div class="row"><b>0'+(k+1)+'</b><div><p style="margin:0">'+x+'</p></div></div>'}).join("");
+  var li=function(a){return a.map(function(x){return'<span class="chip c2">'+x+'</span>'}).join("")};
+  return'<h2>Acknowledgement</h2><div class="box"><p style="margin:0 0 10px">We acknowledge every cultivator, producer, logistics partner, and household that places everyday trust in Atiris True Foods. Food is more than a transaction—it is a shared responsibility between the land that yields it and the families who depend on it every day.</p><p style="margin:0">Backed by the governance and standards of <b>Atiris Foundation</b>, we build with gratitude toward our growers and accountability toward every kitchen we serve.</p></div>'+
   '<h2>Brand philosophy</h2><div class="box"><p style="font-size:20px;margin:0">“To provide every household with high-quality food products through responsible sourcing, consistent quality, and reliable service.”</p></div>'+
-  '<h2>Standardisation &amp; environment pillars</h2><div class="two">'+
-    '<div class="box"><h3>Concept of Standardisation</h3><p><b>1. Cultivating Unit:</b> Output food quantity / area (w/o chemicals ~ close to organic).<br><b>2. Processing Unit:</b> We know demand so we produce as per demand — Fresh In–Fresh Out.<br><b>3. Consumers:</b> We know balanced diet (consumption / day &amp; month).</p></div>'+
-    '<div class="box"><h3>Environment &amp; Human Resource Utilisation</h3><p><b>1. Pollution Reduction:</b> Q/E-commerce generally has an issue of pollution; subscription helps solve it by once-in-a-month delivery.<br><b>2. Quality Utilisation:</b> Q/E-commerce models often have high idle time and less pay; once-a-month delivery supports quality utilisation of human resources.</p></div>'+
-  '</div>'+
-  '<h2>Knowledge Centre · 6 Articles</h2><p class="sub">Includes our 4 core &amp; environment pillars, Article 5 (Recent), and Article 6 (All Our Previous Research Work).</p><div class="two">'+artCards+'</div>'+
   '<h2>Our mission</h2>'+ms+
   '<h2>Brand promise and direction</h2><div class="two"><div class="box"><h3>Brand promise</h3><p>We promise uncompromised quality, genuine trust, and true goodness.</p></div><div class="box"><h3>Brand direction</h3><p>To be a trusted Telangana brand and a national network for cultivating, processing and supplying high-volume food products for Indian kitchens.</p></div></div>'+
   '<h2>How we work</h2><div class="two"><div class="box"><h3>Supply side</h3><p>'+li(["Supplier development","Category development","Quality and consistency","Logistics and delivery planning"])+'</p></div><div class="box"><h3>Demand side</h3><p>'+li(["Demand generation (healthy standards)","Customer engagement and trust","Distribution and channel expansion"])+'</p></div></div>'+
   '<h2>Our belief</h2><div class="box"><p>We strive to bring purity back to the food products that millions of households consume every day. Through continuous innovation and responsible sourcing, we work tirelessly to make wholesome, naturally pure food affordable and accessible to all.</p><p>We believe no family should have to compromise their health due to the unconscious consumption of food.</p><p style="margin:0">One stone at a time can build a mountain, where that mountain represents health, wealth and happiness, rather than sickness.</p></div>'
 }
+
+function tfKnowledgeCentre(){
+  var topics=[
+    ["01","QTR Framework: Quality, Traceability & Research","How we evaluate sourcing, maintain batch consistency, and support medical research and conscious consumption.",["Quality standards","Batch traceability","Research support"]],
+    ["02","Cultivator & Supply Chain Stewardship","Working closely with producers, standardising processing, and mapping local logistics so households get dependable supply.",["Verified producers","SOP-led processing","Local stock-holders"]],
+    ["03","Kitchen Staples & Non-Commercial Food","Why we focus on high-volume daily staples (T-Oil, T-Ghee, T-Honey) while encouraging non-commercial food cultivation and environment-first practices.",["Everyday staples","No single-item clutter","17 SDGs alignment"]],
+    ["04","How the 3-Month Family Basket Works","Understanding our 3-month basket model (15 L oil across 3 × 5 L packs, 500 ml ghee, 500 g honey, optional add-ons, and welcome coupon).",["3-month cycle","Optional add-ons","Order stage tracking"]]
+  ];
+  return'<h2 style="margin-top:0">Knowledge Centre</h2><p class="sub">Practical guides on how Atiris True Foods approaches quality, traceability, kitchen staples, and subscription supply.</p>'+
+  '<div class="two">'+topics.map(function(t){
+    return'<div class="box"><span class="bd">'+t[0]+'</span><h3>'+t[1]+'</h3><p>'+t[2]+'</p><p>'+t[3].map(function(c){return'<span class="chip c2">'+c+'</span>'}).join("")+'</p></div>';
+  }).join("")+'</div>'+
+  '<div class="box" style="margin-top:24px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between"><div><h3>Ready to explore our products or book a basket?</h3><p style="margin:0">Review pack MRPs or configure your 3-month Family Basket.</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#unit-truefoods-products">View products</a><a class="btn p" href="#unit-truefoods-svc">Book a basket</a></div></div>'
+}
+
+function tfwhy(){return tfAckAndPhilosophy()}
 function tfhome(){var fd=[["Cultivator- and customer-centric","Business initiatives built around the people who grow our food and the families who eat it."],["Non-commercial food","We promote non-commercial food cultivation and consumption."],["Environment-centric","Business initiatives that put the environment first."],["Medical research","We support medical research."]].map(function(x,k){return'<div class="box"><span class="bd">0'+(k+1)+'</span><h3>'+x[0]+'</h3><p>'+x[1]+'</p></div>'}).join("");
   var cats=["Grains (cereals and pulses)","Edible oil","Dairy","Egg, meat and vegetables","Spices and seasonings","Fruits","Sugars and sweeteners"].map(function(x){return'<span class="chip c2">'+x+'</span>'}).join("");
   var jr=[["Research and discovery","Tell us why you want to subscribe and schedule a call with our team."],["Persona development","We build your basket of choice for the first subscription cycle."],["Logistics mapping","We map delivery details and our stock holder in your area."],["Team review and input","After every delivery, share reviews and feedback."],["Prioritize improvements","We identify the highest-impact gaps and fix them."],["Launch and iterate","New categories launch for the next subscription cycle, with milestones shared."]].map(function(x,k){return'<div class="box"><span class="bd">0'+(k+1)+'</span><h3>'+x[0]+'</h3><p>'+x[1]+'</p></div>'}).join("");
@@ -901,7 +806,8 @@ function unit(u,pg){
   document.title=u.n+" — Atiris Foundation";
   var chips=U.filter(function(x){return x.id!==id}).map(function(x){return'<a href="#unit-'+x.id+'">'+(x.sn||x.n)+'</a>'}).join("");
   function hd(h,p,bt,c){return'<section class="band uhero'+(c?' sm':'')+'"><div class="w"><div><div class="eyebrow">0'+(i+1)+' · Atiris Foundation</div><h1>'+h+'</h1><p>'+p+'</p>'+bt+'</div>'+(c?'':art(id))+'</div></section>'}
-  if(pg==="why")body=hd("Why "+u.n,u.t+".",(sh?'<button type="button" class="btn a" onclick="openWhyPopup(\'#unit-truefoods-why\')">Ask About Statements &amp; Projects</button>':""),1)+'<div class="w pg">'+(WY[id]||WY.d).map(function(x,k){return'<div class="row"><b>0'+(k+1)+'</b><div><h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p></div></div>'}).join("")+(sh?tfwhy():"")+'</div>';
+  if(pg==="why")body=hd("Why "+u.n,u.t+".",(sh?'<button type="button" class="btn a" onclick="openWhyPopup()">Ask the Two Questions</button> <a class="btn o" href="'+b+'-knowledge">Knowledge Centre</a>':""),1)+'<div class="w pg">'+(WY[id]||WY.d).map(function(x,k){return'<div class="row"><b>0'+(k+1)+'</b><div><h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p></div></div>'}).join("")+(sh?tfwhy():"")+'</div>';
+  else if(pg==="knowledge"&&sh)body=hd("Knowledge Centre","Acknowledgement, brand philosophy, QTR standards, and practical guides for Atiris True Foods.",'<button type="button" class="btn a" onclick="openWhyPopup()">Why Us? Popup</button> <a class="btn o" href="'+b+'-why">Why &amp; Philosophy</a>',1)+'<div class="w pg">'+tfKnowledgeCentre()+'</div>';
   else if(pg==="contact")body=hd("Contact us","We would love to hear from you.","",1)+'<div class="w pg"><div class="two"><div class="box">'+fm(id,["General enquiry","Feedback","Partnership"],"Send to "+u.n)+'</div><div class="box"><h3>Reach '+esc(u.n)+'</h3><p>hello@atirisfoundation.example<br>+91 40 0000 0000<br>Hyderabad, India</p><p class="note">Every message is logged in this business’s own data record.</p></div></div></div>';
   else if(pg==="account")body=hd("My account",sh?"Create an account to receive your ₹500 coupon and track your basket status.":"Sign in or create your "+u.n+" account.","",1)+'<div class="w pg">'+acctBody(u)+'</div>';
   else if(pg==="partners")body=hd("Partners",u.n+": partner programmes launching soon. Mail us to get the details.",'<a class="btn a" href="mailto:hello@atirisfoundation.example?subject='+encodeURIComponent("Partnership enquiry - "+u.n)+'">Mail us</a>',1)+'<div class="w pg">'+partBody(u)+'</div>';
@@ -914,7 +820,7 @@ function unit(u,pg){
   else if(pg==="svc"){
     var cards=sv?sv.map(function(x,k){return'<div class="box"><span class="bd">0'+(k+1)+'</span><h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p><p>'+x[2].map(function(c){return'<span class="chip c2">'+esc(c)+'</span>'}).join("")+'</p><button class="btn p" data-svc="'+esc(x[0])+'" onclick="pick(this.dataset.svc)">'+(id==="education"?"Register / Enquire":"Enquire")+'</button></div>'}).join(""):u.s.map(function(x,k){return'<div class="box"><span class="bd">0'+(k+1)+'</span><h3>'+esc(x)+'</h3><p>Delivered by '+esc(u.n)+' to the standards of Atiris Foundation.</p></div>'}).join("");
     body=hd("Services",u.d,"",1)+'<div class="w pg"><div class="two">'+cards+'</div><h2 id="enq">'+(id==="education"?"Register or enquire":"Submit an enquiry")+'</h2><div class="two"><div class="box">'+fm(id,sv?sv.map(function(x){return x[0]}):["General enquiry"],id==="education"?"Submit registration":"Send enquiry",id==="education"?'<input name="grade" placeholder="Student grade / class">':"")+'</div><div class="box"><h3>What happens next</h3><p>The '+esc(u.n)+' team reviews your request and responds shortly. Every submission is logged in this business’s own data record.</p></div></div></div>'}
-  else body=hd(u.n,'<b>'+u.t+'.</b> '+u.d,(sh?'<button type="button" class="btn a" onclick="openWhyPopup(\'#unit-truefoods-svc\')">Why Us?</button> <a class="btn o" href="'+b+'-svc">Book a basket</a>':'<a class="btn a" href="'+b+'-svc">Explore services</a> <a class="btn o" href="'+b+'-contact">Contact us</a>'))+'<div class="w"><h2>'+(sh?"What goes in our baskets":"What we do")+'</h2><div class="two">'+u.s.map(function(x,k){return'<a class="box" href="'+b+'-svc"><span class="bd">0'+(k+1)+'</span><h3>'+esc(x)+'</h3><p>'+(sv?esc(sv[k][1]):sh?esc(TFD[k]):"Delivered by "+esc(u.n)+" to the standards of Atiris Foundation.")+'</p></a>'}).join("")+'</div>'+(sh?tfhome():"")+'<div class="box" style="margin-top:24px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between"><div><h3>Ready to get started?</h3><p style="margin:0">Talk to the '+esc(u.n)+' team.</p></div><a class="btn p" href="'+b+'-contact">Contact us</a></div></div>';
+  else body=hd(u.n,'<b>'+u.t+'.</b> '+u.d,(sh?'<button type="button" class="btn a" onclick="openWhyPopup()">Why Us?</button> <a class="btn o" href="'+b+'-svc">Book a basket</a> <a class="btn o" href="'+b+'-knowledge">Knowledge Centre</a>':'<a class="btn a" href="'+b+'-svc">Explore services</a> <a class="btn o" href="'+b+'-contact">Contact us</a>'))+'<div class="w"><h2>'+(sh?"What goes in our baskets":"What we do")+'</h2><div class="two">'+u.s.map(function(x,k){return'<a class="box" href="'+b+'-svc"><span class="bd">0'+(k+1)+'</span><h3>'+esc(x)+'</h3><p>'+(sv?esc(sv[k][1]):sh?esc(TFD[k]):"Delivered by "+esc(u.n)+" to the standards of Atiris Foundation.")+'</p></a>'}).join("")+'</div>'+(sh?tfhome():"")+'<div class="box" style="margin-top:24px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between"><div><h3>Ready to get started?</h3><p style="margin:0">Talk to the '+esc(u.n)+' team.</p></div><a class="btn p" href="'+b+'-contact">Contact us</a></div></div>';
   app.innerHTML='<div class="ubar"><div class="w"><a class="back" href="#home">← Atiris Foundation</a><div class="chips">'+chips+'</div></div></div>'+body+ft(u.n+", an Atiris Foundation company",id);
   bind();
   if(pg==="account")acctBind(u);
@@ -924,7 +830,7 @@ var MARK='<svg viewBox="152 437 241 252" aria-hidden="true"><g fill="currentColo
 function logo(l){return MARK+'<span class="tx"><b>ATIRIS</b><em class="sl">'+l+'</em></span>'}
 function route(){
   closeWhyPopup();
-  var h=(location.hash||"#home").slice(1),m=h.match(/^unit-([a-z]+)(?:-(why|svc|contact|cart|products|partners|careers|account))?$/),lu=m?find(m[1]):null;
+  var h=(location.hash||"#home").slice(1),m=h.match(/^unit-([a-z]+)(?:-(why|knowledge|svc|contact|cart|products|partners|careers|account))?$/),lu=m?find(m[1]):null;
   if(m&&!lu){location.hash="home";return}
   var am=h.match(/^aff-([A-Za-z0-9]+)-(\d{1,2})$/);
   if(am){var cd=am[1].toUpperCase(),ax=affs(),pc=Math.min(50,+am[2]);if(ax[cd]){ax[cd].k=(ax[cd].k||0)+1;ss("tf-affs",JSON.stringify(ax))}ss("tf-aff",JSON.stringify({c:cd,p:pc,l:ax[cd]?ax[cd].l:cd}));location.hash="unit-truefoods-svc";return}
@@ -959,21 +865,4 @@ new MutationObserver(paintBg).observe(app,{childList:true});
 window.addEventListener("hashchange",route);route();
 </script>
 </body>
-</html> of standrization at atiris true foods
-Environment:
-1. Q,E-Commerce generally has issue of pollution. Subscription  help us to solve it by once in a month delivery
-2. These Q,E Commeres don't have good utiliszation rate: High idle time and less pay. we solve by delivering once a month and quality utilization of human resourse
-include this
-
-In the popup, they can choose,
-How many statedments you acknowledge
-ONLY Statement 1
-Only stateent 2
-BOTH Statememts
-None
-
-
-Whatevery they choose, Give a great msg about atiris projects
-i have discussed it before.6 articles, 
-5- Recent
-6- All our Previous research worlremove remove knowledge from the side menu after conveting the headder in a side menu like thus
+</html>
