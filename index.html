@@ -1,775 +1,151 @@
-"""Atiris True Foods - simple backend (Flask + JSON file store)."""
-import base64, hashlib, hmac, json, math, os, re, secrets, sys, threading, time
-from datetime import datetime, timedelta, timezone
-from functools import wraps
-#import tempfile
-#import logging
-import importlib
-import bcrypt
-from flask import Flask, g, jsonify, request
-import bcrypt
-from flask_limiter import Limiter
-from flask_limiter.util import get_remote_address
-from werkzeug.middleware.proxy_fix import ProxyFix
-
-
-def load_dotenv():
-    """Load basic KEY=value entries from the project's .env without dependencies."""
-    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env")
-    try:
-        with open(path, encoding="utf-8") as env_file:
-            for line in env_file:
-                line = line.strip()
-                if not line or line.startswith("#"):
-                    continue
-                if line.startswith("export "):
-                    line = line[7:].lstrip()
-                key, sep, value = line.partition("=")
-                key = key.strip()
-                if not sep or not key or key in os.environ:
-                    continue
-                value = value.strip()
-                if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
-                    value = value[1:-1]
-                os.environ[key] = value
-    except FileNotFoundError:
-        pass
-
-
-load_dotenv()
-PORT = int(os.getenv("PORT", "3000"))
-PROD = os.getenv("APP_ENV") == "production"
-JWT_SECRET = os.getenv("JWT_SECRET", "")
-GOOGLE_ID = os.getenv("GOOGLE_CLIENT_ID", "")
-if not JWT_SECRET or JWT_SECRET == "change-me":
-    sys.exit("Set a real JWT_SECRET in .env")
-
-
-class _JWTError(Exception):
-    pass
-
-
-class _JWT:
-    """Minimal HS256 JWT implementation for this application's session tokens."""
-    PyJWTError = _JWTError
-
-    @staticmethod
-    def _b64(data):
-        return base64.urlsafe_b64encode(data).rstrip(b"=").decode("ascii")
-
-    @staticmethod
-    def encode(payload, key, algorithm="HS256"):
-        if algorithm != "HS256":
-            raise _JWTError("Unsupported algorithm")
-        claims = dict(payload)
-        if isinstance(claims.get("exp"), datetime):
-            claims["exp"] = claims["exp"].timestamp()
-        header = _JWT._b64(json.dumps({"typ": "JWT", "alg": algorithm}, separators=(",", ":")).encode())
-        body = _JWT._b64(json.dumps(claims, separators=(",", ":")).encode())
-        message = f"{header}.{body}"
-        signature = hmac.new(key.encode(), message.encode("ascii"), hashlib.sha256).digest()
-        return f"{message}.{_JWT._b64(signature)}"
-
-    @staticmethod
-    def decode(token, key, algorithms):
-        try:
-            header, body, signature = token.split(".")
-            pad = lambda value: value + "=" * (-len(value) % 4)
-            header_data = json.loads(base64.urlsafe_b64decode(pad(header)))
-            claims = json.loads(base64.urlsafe_b64decode(pad(body)))
-            if header_data.get("alg") != "HS256" or "HS256" not in algorithms:
-                raise _JWTError("Unsupported algorithm")
-            if not isinstance(claims, dict):
-                raise _JWTError("Invalid claims")
-            expected = hmac.new(key.encode(), f"{header}.{body}".encode("ascii"), hashlib.sha256).digest()
-            actual = base64.urlsafe_b64decode(pad(signature))
-            if not hmac.compare_digest(expected, actual):
-                raise _JWTError("Invalid signature")
-            if "exp" in claims and float(claims["exp"]) <= time.time():
-                raise _JWTError("Token expired")
-            return claims
-        except _JWTError:
-            raise
-        except Exception as exc:
-            raise _JWTError("Invalid token") from exc
-
-
-jwt = _JWT
-
-# ---------------------------------------------------------------- storage
-BASE = os.path.dirname(os.path.abspath(__file__))
-DB_FILE = os.path.abspath(os.getenv("DB_FILE", os.path.join(BASE, "data", "db.json")))
-os.makedirs(os.path.dirname(DB_FILE), exist_ok=True)
-LOCK = threading.RLock()
-
-# Prices (MRP, INR) and pack sizes. Edit here when products change.
-PRODUCTS = {
-    "sun": {"n": "Sunflower Oil",       "group": "oil",   "v": [["1 L", 573.48], ["5 L", 2867.4]]},
-    "saf": {"n": "Safflower Oil",       "group": "oil",   "v": [["1 L", 509.76], ["5 L", 2548.8]]},
-    "gnd": {"n": "Groundnut Oil",       "group": "oil",   "v": [["1 L", 509.76], ["5 L", 2548.8]]},
-    "cow": {"n": "Cow Ghee",            "group": "ghee",  "v": [["500 ml", 1656.72]]},
-    "buf": {"n": "Buffalo Ghee",        "group": "ghee",  "v": [["500 ml", 1656.72]]},
-    "mfl": {"n": "Multiflower Honey",   "group": "honey", "v": [["500 g", 369.58]]},
-    "sfl": {"n": "Single Flower Honey", "group": "honey", "v": [["500 g", 369.58]]},
-}
-DEFAULT_CATALOG = {
-    "version": 1,
-    "categories": [
-        {"id": "oils", "name": "Edible Oils", "icon": "🌻", "order": 10, "desc": "Everyday cooking oils in 1 L and 5 L packs."},
-        {"id": "oil-sunflower", "name": "Sunflower Oil", "parent": "oils", "order": 1},
-        {"id": "oil-safflower", "name": "Safflower Oil", "parent": "oils", "order": 2},
-        {"id": "oil-groundnut", "name": "Groundnut Oil", "parent": "oils", "order": 3},
-        {"id": "ghee", "name": "Ghee", "icon": "🧈", "order": 20, "desc": "Cow and buffalo ghee in a 500 ml jar."},
-        {"id": "ghee-cow", "name": "Cow Ghee", "parent": "ghee", "order": 1},
-        {"id": "ghee-buffalo", "name": "Buffalo Ghee", "parent": "ghee", "order": 2},
-        {"id": "honey", "name": "Honey", "icon": "🍯", "order": 30, "desc": "Multiflower and single flower honey in a 500 g bottle."},
-        {"id": "honey-multiflower", "name": "Multiflower Honey", "parent": "honey", "order": 1},
-        {"id": "honey-single", "name": "Single Flower Honey", "parent": "honey", "order": 2},
-        {"id": "new-arrivals", "name": "New Arrivals", "icon": "✨", "order": 900, "special": "new"},
-        {"id": "best-sellers", "name": "Best Sellers", "icon": "⭐", "order": 910, "special": "best"},
-    ],
-    "products": {
-        "sun": {"cat": "oil-sunflower", "available": True}, "saf": {"cat": "oil-safflower", "available": True},
-        "gnd": {"cat": "oil-groundnut", "available": True}, "cow": {"cat": "ghee-cow", "available": True},
-        "buf": {"cat": "ghee-buffalo", "available": True}, "mfl": {"cat": "honey-multiflower", "available": True},
-        "sfl": {"cat": "honey-single", "available": True},
-    },
-}
-db = {"seq": 0, "users": {}, "bookings": [], "enquiries": [], "affiliates": {}, "staff": {},
-      "serviceability": {"type": "FeatureCollection", "features": []}, "catalog": DEFAULT_CATALOG}
-try:
-    with open(DB_FILE, encoding="utf-8") as f:
-        db.update(json.load(f))
-except (FileNotFoundError, json.JSONDecodeError):
-    pass
-
-
-def save():
-    with LOCK:
-        tmp = DB_FILE + ".tmp"
-        with open(tmp, "w", encoding="utf-8") as f:
-            json.dump(db, f, indent=1, ensure_ascii=False)
-        os.replace(tmp, DB_FILE)
-
-
-def hash_pw(pw): return bcrypt.hashpw(pw.encode()[:72], bcrypt.gensalt()).decode()
-def check_pw(pw, h):
-    try: return bcrypt.checkpw(str(pw).encode()[:72], h.encode())
-    except Exception: return False
-
-
-if "admin" not in db["staff"]:
-    pw = os.getenv("ADMIN_PASSWORD", "")
-    if not pw or pw == "change-me-too":
-        sys.exit("Set ADMIN_PASSWORD in .env for the first start")
-    db["staff"]["admin"] = {"hash": hash_pw(pw), "role": "admin"}
-    save()
-
-# ---------------------------------------------------------------- helpers
-def now(): return datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
-def clean(s, n=200): return ("" if s is None else str(s)).strip()[:n]
-def rnd(x): return int(math.floor(x + 0.5))      # round half up, like the browser
-def ok_email(e): return bool(re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", e))
-def body():
-    d = request.get_json(silent=True)
-    return d if isinstance(d, dict) else {}
-
-
-def norm_ph(s):
-    d = re.sub(r"[\s\-()]", "", str(s or "")).lstrip("+")
-    if len(d) == 12 and d.startswith("91"): d = d[2:]
-    elif len(d) == 11 and d[0] == "0": d = d[1:]
-    return d if re.fullmatch(r"[6-9]\d{9}", d) else ""
-
-
-STATES = ["Andaman and Nicobar Islands", "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chandigarh",
-          "Chhattisgarh", "Dadra and Nagar Haveli and Daman and Diu", "Delhi", "Goa", "Gujarat", "Haryana",
-          "Himachal Pradesh", "Jammu and Kashmir", "Jharkhand", "Karnataka", "Kerala", "Ladakh", "Lakshadweep",
-          "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya", "Mizoram", "Nagaland", "Odisha", "Puducherry",
-          "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura", "Uttar Pradesh", "Uttarakhand",
-          "West Bengal"]
-
-
-def in_ring(x, y, ring):
-    c, j = False, len(ring) - 1
-    for i in range(len(ring)):
-        xi, yi, xj, yj = ring[i][0], ring[i][1], ring[j][0], ring[j][1]
-        if (yi > y) != (yj > y) and x < (xj - xi) * (y - yi) / (yj - yi) + xi:
-            c = not c
-        j = i
-    return c
-
-
-def in_geom(geom, x, y):
-    polys = [geom["coordinates"]] if geom["type"] == "Polygon" else geom["coordinates"]
-    return any(in_ring(x, y, p[0]) and not any(in_ring(x, y, h) for h in p[1:]) for p in polys)
-
-
-def check_service(lat, lng):
-    zones = [f for f in db["serviceability"].get("features", []) if (f.get("properties") or {}).get("active") is not False]
-    t = now()
-    if not zones:
-        return {"status": "pending", "checkedAt": t}
-    for f in zones:
-        if in_geom(f["geometry"], lng, lat):
-            p = f.get("properties") or {}
-            return {"status": "serviceable", "zoneId": p.get("id", ""), "zoneName": p.get("name", ""), "checkedAt": t}
-    return {"status": "not_serviceable", "checkedAt": t}
-
-
-def valid_geojson(o):
-    if not isinstance(o, dict) or o.get("type") != "FeatureCollection" or not isinstance(o.get("features"), list):
-        return "Expected a GeoJSON FeatureCollection."
-    for i, f in enumerate(o["features"], 1):
-        g = f.get("geometry") if isinstance(f, dict) else None
-        if not isinstance(g, dict) or g.get("type") not in ("Polygon", "MultiPolygon") or not isinstance(g.get("coordinates"), list):
-            return f"Feature {i}: geometry must be Polygon or MultiPolygon."
-        polys = [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]
-        for p in polys:
-            for r in p:
-                if not isinstance(r, list) or len(r) < 4:
-                    return f"Feature {i}: each ring needs 4+ positions."
-                for c in r:
-                    if (not isinstance(c, list) or len(c) < 2 or not all(isinstance(v, (int, float)) for v in c[:2])
-                            or abs(c[0]) > 180 or abs(c[1]) > 90):
-                        return f"Feature {i}: invalid coordinate."
-    return ""
-
-
-def parse_location(l):
-    """Validate a delivery location and re-check serviceability on the server."""
-    if not isinstance(l, dict):
-        return None, "Delivery location is required."
-    try:
-        lat, lng = float(l.get("lat")), float(l.get("lng"))
-    except (TypeError, ValueError):
-        lat = lng = float("nan")
-    o = {"address": clean(l.get("address"), 300), "city": clean(l.get("city"), 80),
-         "state": clean(l.get("state"), 60), "pin": clean(l.get("pin"), 6)}
-    if len(o["address"]) < 10: return None, "Enter your complete delivery address."
-    if len(o["city"]) < 2: return None, "Enter your city."
-    if o["state"] not in STATES: return None, "Select your state."
-    if not re.fullmatch(r"[1-9]\d{5}", o["pin"]): return None, "Enter a valid 6-digit PIN code."
-    if not (math.isfinite(lat) and math.isfinite(lng)) or not (6 <= lat <= 38 and 68 <= lng <= 98.5):
-        return None, "Coordinates are missing or not in India (latitude first, then longitude)."
-    try: acc = float(l.get("accuracy")) if l.get("accuracy") not in (None, "") else None
-    except (TypeError, ValueError): acc = None
-    o.update(lat=lat, lng=lng, geo={"type": "Point", "coordinates": [lng, lat]}, accuracy=acc,
-             source=l.get("source") if l.get("source") in ("gps", "map_pin", "manual_entry") else "manual_entry",
-             capturedAt=clean(l.get("capturedAt"), 40) or now(), serviceability=check_service(lat, lng))
-    return o, ""
-
-
-# simple in-memory rate limiter
-_hits = {}
-def limit(max_n, secs):
-    def deco(fn):
-        @wraps(fn)
-        def wrapper(*a, **kw):
-            k, t = (request.remote_addr, request.path), time.time()
-            hits = [x for x in _hits.get(k, []) if t - x < secs]
-            if len(hits) >= max_n:
-                return jsonify(error="Too many attempts. Please try again later."), 429
-            hits.append(t); _hits[k] = hits
-            return fn(*a, **kw)
-        return wrapper
-    return deco
-
-
-# ---------------------------------------------------------------- auth
-app = Flask(__name__, static_folder=os.path.join(BASE, "public"), static_url_path="")
-app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1)
-limiter = Limiter(get_remote_address, app=app,
-                  default_limits=["200 per hour"], storage_uri="memory://")
-app.config["MAX_CONTENT_LENGTH"] = 200 * 1024
-
-
-@app.errorhandler(429)
-def too_many(e):
-    return jsonify(error="Too many requests. Please wait a minute and try again."), 429
-@app.get("/")
-
-def index():
-    return app.send_static_file("index.html")
-
-
-def set_sess(resp, name, payload):
-    tok = jwt.encode({**payload, "exp": datetime.now(timezone.utc) + timedelta(days=7)}, JWT_SECRET, algorithm="HS256")
-    resp.set_cookie(name, tok, httponly=True, samesite="Lax", secure=PROD, max_age=7 * 86400)
-    return resp
-
-
-def read_tok(name):
-    try: return jwt.decode(request.cookies.get(name, ""), JWT_SECRET, algorithms=["HS256"])
-    except jwt.PyJWTError: return None
-
-
-def pub(email, u):
-    return {"email": email, "name": u["name"], "phone": u.get("phone", ""), "picture": u.get("picture", ""),
-            "coupon": u["coupon"], "addr": u.get("addr")}
-
-
-def load_user():
-    t = read_tok("tf_sess")
-    if t and t.get("email") in db["users"]:
-        g.email, g.user = t["email"], db["users"][t["email"]]
-    else:
-        g.email = g.user = None
-
-
-def user_auth(fn):
-    @wraps(fn)
-    def w(*a, **kw):
-        load_user()
-        if not g.user: return jsonify(error="Please sign in."), 401
-        return fn(*a, **kw)
-    return w
-
-
-def opt_user(fn):
-    @wraps(fn)
-    def w(*a, **kw):
-        load_user(); return fn(*a, **kw)
-    return w
-
-
-def staff_auth(role=None):
-    def deco(fn):
-        @wraps(fn)
-        def w(*a, **kw):
-            t = read_tok("tf_staff"); s = db["staff"].get(t["u"]) if t else None
-            if not s: return jsonify(error="Staff login required."), 401
-            if role == "admin" and s["role"] != "admin": return jsonify(error="Admin only."), 403
-            g.staff = {"u": t["u"], "role": s["role"]}
-            return fn(*a, **kw)
-        return w
-    return deco
-
-
-@app.after_request
-def headers(r):
-    r.headers["X-Content-Type-Options"] = "nosniff"; r.headers["Referrer-Policy"] = "same-origin"; return r
-
-
-@app.get("/config.js")
-def config_js():
-    return app.response_class(f"window.ATIRIS_GOOGLE_CLIENT_ID={json.dumps(GOOGLE_ID)};", mimetype="application/javascript")
-
-
-def new_user(name, phone, **extra):
-    return {"name": name, "phone": phone, "created": now(), "coupon": {"code": "WELCOME500", "used": False}, **extra}
-
-
-def log_enq(typ, **d):
-    db["seq"] += 1
-    db["enquiries"].insert(0, {"id": f"E{db['seq']}", "t": now(), "type": typ, **d})
-
-
-@app.post("/api/auth/register")
-@limit(10, 3600)
-def register():
-    b = body(); email = clean(b.get("email"), 120).lower(); name = clean(b.get("name"), 80)
-    pw = str(b.get("password") or b.get("pw") or ""); phone = norm_ph(b.get("phone")) if b.get("phone") else ""
-    if not name or not ok_email(email): return jsonify(error="Enter your name and a valid email."), 400
-    if len(pw) < 6: return jsonify(error="Password must be at least 6 characters."), 400
-    if b.get("phone") and not phone: return jsonify(error="Enter a valid 10-digit mobile number."), 400
-    with LOCK:
-        if email in db["users"]: return jsonify(error="An account with this email already exists. Please sign in."), 409
-        db["users"][email] = new_user(name, phone, hash=hash_pw(pw))
-        log_enq("Account created", name=name, email=email, phone=phone, msg="₹500 welcome coupon issued"); save()
-    return set_sess(jsonify(user=pub(email, db["users"][email]), isNew=True), "tf_sess", {"email": email})
-
-
-@app.post("/api/auth/login")
-@limit(10, 900)
-def login():
-    b = body(); email = clean(b.get("email"), 120).lower(); u = db["users"].get(email)
-    if not u or not u.get("hash") or not check_pw(b.get("password") or b.get("pw") or "", u["hash"]):
-        return jsonify(error="Incorrect email or password."), 401
-    return set_sess(jsonify(user=pub(email, u)), "tf_sess", {"email": email})
-
-
-@app.post("/api/auth/google")
-@limit(20, 3600)
-def google_login():
-    if not GOOGLE_ID: return jsonify(error="Google sign-in is not configured."), 501
-    try:
-        import importlib
-        id_token = importlib.import_module("google.oauth2.id_token")
-        greq = importlib.import_module("google.auth.transport.requests")
-        p = id_token.verify_oauth2_token(str(body().get("credential") or ""), greq.Request(), GOOGLE_ID)
-        if not p.get("email") or not p.get("email_verified"):
-            return jsonify(error="Google email is not verified."), 401
-    except Exception:
-        return jsonify(error="Google sign-in failed. Please try again."), 401
-    email, is_new = p["email"].lower(), False
-    with LOCK:
-        if email not in db["users"]:
-            db["users"][email] = new_user(p.get("name") or email, "", picture=p.get("picture", ""), google=True); is_new = True
-            log_enq("Account created (Google)", name=p.get("name"), email=email, msg="₹500 welcome coupon issued"); save()
-    u = db["users"][email]
-    return set_sess(jsonify(isNew=is_new, user={"email": email, "name": u["name"], "picture": u.get("picture", ""),
-                                               "couponUsed": u["coupon"]["used"]}), "tf_sess", {"email": email})
-
-
-@app.post("/api/auth/logout")
-def logout():
-    r = jsonify(ok=True); r.delete_cookie("tf_sess"); return r
-
-
-@app.get("/api/auth/me")
-@user_auth
-def me(): return jsonify(user=pub(g.email, g.user))
-
-
-@app.put("/api/me/address")
-@user_auth
-def put_address():
-    loc, er = parse_location(body())
-    if er: return jsonify(error=er), 400
-    loc.pop("serviceability", None); loc["savedAt"] = now()
-    with LOCK: g.user["addr"] = loc; save()
-    return jsonify(addr=loc)
-
-
-@app.delete("/api/me/address")
-@user_auth
-def del_address():
-    with LOCK: g.user.pop("addr", None); save()
-    return jsonify(ok=True)
-
-
-# ---------------------------------------------------------------- public shop data
-@app.get("/api/truefoods/catalog")
-def catalog():
-    return jsonify(catalog=db["catalog"], products=[{"id": k, "n": p["n"], "v": p["v"]} for k, p in PRODUCTS.items()])
-
-
-@app.get("/api/truefoods/serviceability")
-def serviceability(): return jsonify(db["serviceability"])
-
-
-@app.post("/api/truefoods/serviceability/check")
-def sv_check():
-    try: lat, lng = float(body().get("lat")), float(body().get("lng"))
-    except (TypeError, ValueError): return jsonify(error="lat and lng are required."), 400
-    return jsonify(check_service(lat, lng))
-
-
-@app.get("/api/truefoods/affiliates/<code>")
-def resolve_aff(code):
-    code = code.upper(); a = db["affiliates"].get(code)
-    if not a: return jsonify(error="Unknown affiliate link."), 404
-    with LOCK: a["opens"] = a.get("opens", 0) + 1; save()
-    return jsonify(code=code, label=a["label"], percent=a["percent"])
-
-
-# ---------------------------------------------------------------- pricing (server is the source of truth)
-def price(b, user):
-    oils = b.get("oils") if isinstance(b.get("oils"), list) else []
-    if len(oils) != 3 or any(i not in PRODUCTS or PRODUCTS[i]["group"] != "oil" for i in oils): return None, "Choose three 5 L oil packs."
-    if b.get("ghee") not in PRODUCTS or PRODUCTS[b["ghee"]]["group"] != "ghee": return None, "Choose a ghee."
-    if b.get("honey") not in PRODUCTS or PRODUCTS[b["honey"]]["group"] != "honey": return None, "Choose a honey."
-    sub, lines, adds = 0.0, [], []
-    for k, i in enumerate(oils):
-        v = PRODUCTS[i]["v"][1]; sub += v[1]; lines.append(f"{PRODUCTS[i]['n']} {v[0]} (month {k + 1})")
-    gh, ho = PRODUCTS[b["ghee"]]["v"][0], PRODUCTS[b["honey"]]["v"][0]
-    sub += gh[1] + ho[1]; lines += [f"{PRODUCTS[b['ghee']]['n']} {gh[0]}", f"{PRODUCTS[b['honey']]['n']} {ho[0]}"]
-    for a in (b.get("addons") if isinstance(b.get("addons"), list) else [])[:30]:
-        try: pid, vi, q = a.get("id"), int(a.get("v", 0)), int(a.get("q", 0))
-        except (AttributeError, TypeError, ValueError): return None, "An add-on is invalid."
-        p = PRODUCTS.get(pid)
-        if not p or not (0 <= vi < len(p["v"])) or not (1 <= q <= 20): return None, "An add-on is invalid."
-        if (db["catalog"].get("products", {}).get(pid) or {}).get("available") is False:
-            return None, f"{p['n']} is currently unavailable."
-        sub += p["v"][vi][1] * q; adds.append(f"{p['n']} {p['v'][vi][0]} ×{q}")
-    pct, code = 0, ""
-    if b.get("aff"):
-        code = str(b["aff"]).upper(); aff = db["affiliates"].get(code)
-        if not aff: return None, "That affiliate link is not valid."
-        pct = aff["percent"]
-    after, coupon = sub * (1 - pct / 100), 0.0
-    if b.get("coupon"):
-        if not user: return None, "Sign in to use your welcome coupon."
-        if user["coupon"]["used"]: return None, "Your welcome coupon was already used."
-        coupon = min(500, after)
-    return {"lines": lines, "adds": adds, "subtotal": rnd(sub), "discountPct": pct, "coupon": rnd(coupon),
-            "total": rnd(after - coupon), "aff": code}, ""
-
-
-@app.post("/api/truefoods/quote")
-@opt_user
-def quote():
-    p, er = price(body(), g.user)
-    return (jsonify(error=er), 400) if er else jsonify(p)
-
-
-@app.post("/api/truefoods/bookings")
-@limit(20, 3600)
-@opt_user
-def book():
-    b = body(); name = clean(b.get("name"), 100); phone = norm_ph(b.get("phone")); email = clean(b.get("email"), 120).lower()
-    if not name: return jsonify(error="Enter your name."), 400
-    if not phone: return jsonify(error="Enter a valid 10-digit mobile number."), 400
-    if email and not ok_email(email): return jsonify(error="Enter a valid email or leave it blank."), 400
-    pay = b.get("pay") if b.get("pay") in ("Pay in full at start", "Pay monthly on delivery") else "Pay in full at start"
-    loc, er = parse_location(b.get("location"))
-    if er: return jsonify(error=er), 400
-    if loc["serviceability"]["status"] == "not_serviceable":
-        return jsonify(error="We are not serving your location yet. We are working towards reaching your neighbourhood soon.",
-                       serviceability=loc["serviceability"]), 422
-    with LOCK:
-        p, er = price(b, g.user)
-        if er: return jsonify(error=er), 400
-        db["seq"] += 1; bid = f"TF{db['seq']:06d}"
-        rec = {"id": bid, "t": now(), "type": "Basket booking", "status": "New", "name": name, "phone": phone, "email": email,
-               "acct": g.email or "", "addr": f"{loc['address']}, {loc['city']}, {loc['state']} {loc['pin']}", "location": loc,
-               "basket": "; ".join(p["lines"]), "add": ", ".join(p["adds"]), "subtotal": p["subtotal"],
-               "discountPct": p["discountPct"], "coupon": p["coupon"], "amt": p["total"], "aff": p["aff"], "pay": pay}
-        db["bookings"].insert(0, rec)
-        if p["aff"]: db["affiliates"][p["aff"]]["bookings"] = db["affiliates"][p["aff"]].get("bookings", 0) + 1
-        saved = False
-        if g.user:
-            if p["coupon"]: g.user["coupon"]["used"] = True
-            if b.get("saveAddress"):
-                a = {k: v for k, v in loc.items() if k != "serviceability"}; a["savedAt"] = now(); g.user["addr"] = a; saved = True
-        save()
-    return jsonify(booking={"id": bid, "amt": p["total"], "serviceability": loc["serviceability"]}, savedAddress=saved), 201
-
-
-@app.post("/api/truefoods/enquiries")
-@limit(20, 3600)
-def enquiry():
-    b = body(); name = clean(b.get("name"), 100); email = clean(b.get("email"), 120).lower()
-    if not name or not ok_email(email): return jsonify(error="Enter your name and a valid email."), 400
-    phone, loc = clean(b.get("phone"), 20), None
-    if b.get("location"):
-        phone = norm_ph(b.get("phone"))
-        if not phone: return jsonify(error="Enter a valid 10-digit mobile number."), 400
-        loc, er = parse_location(b["location"])
-        if er: return jsonify(error=er), 400
-    with LOCK:
-        log_enq(clean(b.get("type"), 60) or "General enquiry", name=name, email=email, phone=phone,
-                msg=clean(b.get("msg"), 2000), link=clean(b.get("link"), 300), location=loc); save()
-    return jsonify(ok=True, serviceability=loc["serviceability"] if loc else None), 201
-
-
-# ---------------------------------------------------------------- staff
-@app.post("/api/staff/login")
-@limit(10, 900)
-def staff_login():
-    b = body(); u = clean(b.get("username"), 40); s = db["staff"].get(u)
-    if not s or not check_pw(b.get("password") or "", s["hash"]): return jsonify(error="Incorrect username or password."), 401
-    return set_sess(jsonify(username=u, role=s["role"]), "tf_staff", {"u": u})
-
-
-@app.post("/api/staff/logout")
-def staff_logout():
-    r = jsonify(ok=True); r.delete_cookie("tf_staff"); return r
-
-
-@app.get("/api/staff/me")
-@staff_auth()
-def staff_me(): return jsonify(g.staff)
-
-
-@app.get("/api/admin/overview")
-@staff_auth()
-def overview():
-    sv = {}
-    for x in db["bookings"]:
-        s = x["location"]["serviceability"]["status"]; sv[s] = sv.get(s, 0) + 1
-    return jsonify(bookings=len(db["bookings"]), revenue=sum(x.get("amt", 0) for x in db["bookings"]),
-                   enquiries=len(db["enquiries"]), accounts=len(db["users"]), serviceability=sv)
-
-
-@app.get("/api/admin/bookings")
-@staff_auth()
-def bookings(): return jsonify(db["bookings"])
-
-
-@app.patch("/api/admin/bookings/<bid>")
-@staff_auth()
-def booking_status(bid):
-    x = next((r for r in db["bookings"] if r["id"] == bid), None)
-    if not x: return jsonify(error="Not found."), 404
-    if body().get("status") not in ("New", "Confirmed", "Out for delivery", "Delivered", "Cancelled"):
-        return jsonify(error="Invalid status."), 400
-    with LOCK: x["status"] = body()["status"]; save()
-    return jsonify(x)
-
-
-@app.get("/api/admin/enquiries")
-@staff_auth()
-def enquiries(): return jsonify(db["enquiries"])
-
-
-@app.get("/api/admin/customers")
-@staff_auth()
-def customers():
-    return jsonify([{"email": e, "name": u["name"], "phone": u.get("phone", ""), "created": u.get("created"),
-                     "couponUsed": u["coupon"]["used"], "google": bool(u.get("google"))} for e, u in db["users"].items()])
-
-
-@app.get("/api/admin/affiliates")
-@staff_auth()
-def affiliates(): return jsonify(db["affiliates"])
-
-
-@app.post("/api/admin/affiliates")
-@staff_auth("admin")
-def aff_create():
-    b = body(); label = clean(b.get("label"), 60)
-    try: pct = max(1, min(50, rnd(float(b.get("percent")))))
-    except (TypeError, ValueError): pct = 0
-    if not label or not pct: return jsonify(error="Name and discount % (1–50) required."), 400
-    code = re.sub(r"[^A-Za-z0-9]", "", label).upper()[:12] or "AFF"
-    with LOCK:
-        while code in db["affiliates"]: code = code[:10] + str(secrets.randbelow(90) + 10)
-        db["affiliates"][code] = {"label": label, "percent": pct, "opens": 0, "bookings": 0, "created": now()}; save()
-    return jsonify(code=code, link=f"#aff-{code}-{pct}"), 201
-
-
-@app.delete("/api/admin/affiliates/<code>")
-@staff_auth("admin")
-def aff_delete(code):
-    with LOCK: db["affiliates"].pop(code.upper(), None); save()
-    return jsonify(ok=True)
-
-
-@app.get("/api/admin/staff")
-@staff_auth("admin")
-def staff_list(): return jsonify([{"username": u, "role": s["role"]} for u, s in db["staff"].items()])
-
-
-@app.post("/api/admin/staff")
-@staff_auth("admin")
-def staff_create():
-    b = body(); u = clean(b.get("username"), 40); pw = str(b.get("password") or ""); role = "staff" if b.get("role") == "staff" else "admin"
-    if not re.fullmatch(r"[A-Za-z0-9_.-]{3,40}", u) or len(pw) < 6:
-        return jsonify(error="Username (3+ chars) and password (6+) required."), 400
-    with LOCK: db["staff"][u] = {"hash": hash_pw(pw), "role": role}; save()
-    return jsonify(username=u, role=role), 201
-
-
-@app.delete("/api/admin/staff/<u>")
-@staff_auth("admin")
-def staff_delete(u):
-    if u == g.staff["u"]: return jsonify(error="You cannot delete your own login."), 400
-    with LOCK: db["staff"].pop(u, None); save()
-    return jsonify(ok=True)
-
-
-@app.put("/api/admin/serviceability")
-@staff_auth("admin")
-def set_serviceability():
-    o = request.get_json(silent=True); er = valid_geojson(o)
-    if er: return jsonify(error=er), 400
-    with LOCK: db["serviceability"] = o; save()
-    return jsonify(zones=len(o["features"]))
-
-
-@app.put("/api/admin/catalog")
-@staff_auth("admin")
-def set_catalog():
-    c = request.get_json(silent=True)
-    if not isinstance(c, dict) or not isinstance(c.get("categories"), list): return jsonify(error="Catalogue needs a categories list."), 400
-    ids = set()
-    for x in c["categories"]:
-        if not isinstance(x, dict) or not x.get("id") or not x.get("name") or x["id"] in ids:
-            return jsonify(error="Each category needs a unique id and a name."), 400
-        ids.add(x["id"])
-    for k, v in (c.get("products") or {}).items():
-        if k not in PRODUCTS: return jsonify(error=f"Unknown product “{k}”. Add it to PRODUCTS in app.py first."), 400
-        if v.get("cat") and v["cat"] not in ids: return jsonify(error=f"Product “{k}” uses unknown category."), 400
-    with LOCK: db["catalog"] = c; save()
-    return jsonify(ok=True)
-
-
-# ---------------------------------------------------------------- errors / run
-@app.errorhandler(404)
-def nf(e):
-    return (jsonify(error="Not found."), 404) if request.path.startswith("/api") else (e.get_response())
-
-
-@app.errorhandler(413)
-def too_big(e): return jsonify(error="Request too large."), 413
-
-
-@app.errorhandler(Exception)
-def boom(e):
-    if hasattr(e, "get_response") and hasattr(e, "code"): return e
-    app.logger.exception(e); return jsonify(error="Server error."), 500
-
-import re, secrets
-
-PRICES = {
-    "sun": [573.48, 2867.4], "saf": [509.76, 2548.8], "gnd": [509.76, 2548.8],
-    "cow": [1656.72], "buf": [1656.72], "mfl": [369.58], "sfl": [369.58],
-}
-OILS, GHEES, HONEYS = {"sun", "saf", "gnd"}, {"cow", "buf"}, {"mfl", "sfl"}
-
-def clip(v, n=300):
-    return str(v).strip()[:n] if v not in (None, "") else None
-
-def server_total(items):
-    oil = items["oil"]
-    if len(oil) != 3 or any(o not in OILS for o in oil):
-        raise ValueError("oil")
-    if items["ghee"] not in GHEES or items["honey"] not in HONEYS:
-        raise ValueError("ghee/honey")
-    t = sum(PRICES[o][1] for o in oil) + PRICES[items["ghee"]][0] + PRICES[items["honey"]][0]
-    for a in items.get("add", []):
-        q, v = int(a["q"]), int(a["v"])
-        if a["id"] not in PRICES or not 1 <= q <= 20 or not 0 <= v < len(PRICES[a["id"]]):
-            raise ValueError("add-on")
-        t += PRICES[a["id"]][v] * q
-    return round(t, 2)
-
-@app.post("/api/truefoods/orders")
-@limiter.limit("5 per minute; 30 per hour")
-def create_order():
-    r = request.get_json(silent=True) or {}
-    loc = r.get("location") or {}
-    phone = re.sub(r"\D", "", str(r.get("phone") or ""))[-10:]
-    if not re.fullmatch(r"[6-9]\d{9}", phone):
-        return jsonify(error="Enter a valid 10-digit mobile number."), 400
-    if not clip(r.get("name")) or len(clip(loc.get("address")) or "") < 5:
-        return jsonify(error="Name and address are required."), 400
-    if not re.fullmatch(r"[1-9]\d{5}", str(loc.get("pin") or "")):
-        return jsonify(error="Invalid PIN code."), 400
-    try:
-        total = server_total(r["items"])
-    except Exception:
-        return jsonify(error="Invalid basket."), 400
-
-    oid = str(r.get("id") or "")
-    if not re.fullmatch(r"TF\d{6}", oid):
-        oid = "TF" + str(secrets.randbelow(900000) + 100000)
-    claimed = r.get("amt")
-    row = {
-        "order_no": oid,
-        "customer_name": clip(r.get("name"), 120),
-        "phone": phone,
-        "email": clip(r.get("email"), 120),
-        "account_email": clip(r.get("acct"), 120),
-        "address": clip(r.get("addr") or loc.get("address")),
-        "city": clip(loc.get("city"), 80), "state": clip(loc.get("state"), 80),
-        "pin": clip(loc.get("pin"), 6),
-        "lat": loc.get("lat"), "lng": loc.get("lng"),
-        "location_source": clip(loc.get("source"), 30),
-        "gps_accuracy_m": loc.get("accuracy"),
-        "serviceability": (loc.get("serviceability") or {}).get("status", "pending"),
-        "items": r["items"], "basket_text": clip(r.get("basket"), 1000),
-        "addons_text": clip(r.get("add"), 500), "pay_method": clip(r.get("pay"), 60),
-        "affiliate_code": clip(r.get("aff"), 30),
-        "coupon_claimed": bool(r.get("coupon")),
-        "amount_claimed": claimed, "amount_server": total,
-        "amount_mismatch": claimed is None or abs(float(claimed) - total) > 1.5,
-        "ip": request.remote_addr, "user_agent": clip(request.headers.get("User-Agent"), 250),
-        "raw": r,
-    }
-    sb.table("orders").insert(row).execute()
-    return jsonify(ok=True, order_no=oid), 201
-if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=PORT, debug=not PROD)
+#!/usr/bin/env python3
+"""Usage: python3 apply_patch.py index.html
+Applies: Google-only login screen, mobile/email login, remember me, forgot password,
+auto-fill city/state/PIN from location, "not serviceable" message,
+4-step booking tracker (Booked > Team call > Delivery scheduled > Delivered)."""
+import sys, shutil
+
+path = sys.argv[1] if len(sys.argv) > 1 else "index.html"
+s = open(path, encoding="utf-8").read()
+
+def rep(old, new):
+    global s
+    n = s.count(old)
+    if n != 1:
+        sys.exit("STOP: expected 1 match, found %d for:\n%s" % (n, old[:120]))
+    s = s.replace(old, new)
+
+def cut(start, end, new):
+    global s
+    a = s.find(start)
+    if a < 0 or s.count(start) != 1:
+        sys.exit("STOP: start marker not unique/found: " + start)
+    b = s.find(end, a)
+    if b < 0:
+        sys.exit("STOP: end marker not found: " + end)
+    s = s[:a] + new + s[b:]
+
+CSS = r'''.lgc{max-width:480px;margin:0 auto;border:1px solid var(--bd);border-radius:26px;overflow:hidden;background:#fff}
+.lgc>h3{margin:0;padding:16px;background:var(--n);color:#fff;text-align:center;font-size:20px;letter-spacing:.04em;text-transform:uppercase}
+.lgc .bd2{padding:24px;display:grid;gap:12px}
+.lgc label.f2{font-weight:700;display:grid;gap:6px;font-size:15px}
+.orx{display:flex;align-items:center;gap:12px;color:var(--mu);font-size:13px;font-weight:700}
+.orx::before,.orx::after{content:"";flex:1;height:1px;background:var(--bd)}
+.lgc .rem{display:flex;gap:8px;align-items:center;justify-content:center;font-weight:700}
+.lgc .rem input{width:auto;min-height:0}
+.lgc .row2{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap}
+.lgc .lk{color:var(--n);text-decoration:underline;background:none;border:0;font:inherit;cursor:pointer;padding:0}
+.stp small{line-height:1.2}
+'''
+rep("</style>", CSS + "</style>")
+
+rep('not_serviceable:"We are not serving your location yet. We are working towards reaching your neighbourhood soon."',
+    'not_serviceable:"Not serviceable in your location yet."')
+rep('er.textContent=SVM.not_serviceable+" We cannot confirm this basket for the selected location. If your pin is wrong, correct it on the map and try again.";',
+    'er.textContent=SVM.not_serviceable+" If your pin is wrong, correct it on the map and try again.";')
+
+LOC = r'''function matchState(s){var n=function(x){return String(x).toLowerCase().replace(/&/g,"and").replace(/^nct of /,"").replace(/\s+/g," ").trim()},t=n(s);if(!t)return"";for(var i=0;i<INS.length;i++)if(n(INS[i])===t)return INS[i];return""}
+function revGeo(lat,lng,cb){if(!window.fetch)return cb(null);
+  fetch((CFG.geocodeApi||"https://nominatim.openstreetmap.org/reverse")+"?format=jsonv2&addressdetails=1&zoom=18&lat="+lat+"&lon="+lng,{headers:{Accept:"application/json"}})
+  .then(function(r){if(!r.ok)throw 0;return r.json()})
+  .then(function(j){var a=(j&&j.address)||{};cb({city:a.city||a.town||a.village||a.municipality||a.suburb||a.city_district||a.county||a.state_district||"",state:matchState(a.state||""),pin:String(a.postcode||"").replace(/\s/g,"")})})
+  .catch(function(){cb(null)})}
+function locBind(fs){if(!fs||fs._b)return;fs._b=1;
+  var q=function(n){return fs.querySelector('[name="'+n+'"]')},st=fs.querySelector(".lc-st"),sv=fs.querySelector(".lc-sv"),mpEl=fs.querySelector(".lc-map"),mpBtn=fs.querySelector(".lc-mp"),gps=fs.querySelector(".lc-gps"),er=fs.querySelector(".lc-er"),map=null,mk=null,idle=st.textContent,gt=0;
+  function say(t,c){st.className="note lc-st "+(c||"");st.textContent=t}
+  function cur(){var a=q("lat").value,b=q("lng").value;return a.trim()!==""&&b.trim()!==""&&!llErr(a,b)?[+a,+b]:null}
+  function chk(){er.style.display="none";var a=q("lat").value,b=q("lng").value;
+    if(!a.trim()||!b.trim()){sv.className="lc-sv";sv.textContent="";return}
+    var m=llErr(a,b);if(m){sv.className="lc-sv bad";sv.textContent=m;return}
+    if(SVC.ld){sv.className="lc-sv pending";sv.textContent="Checking delivery areas…";SVC.cb.push(chk);return}
+    var s=SVC.check(+a,+b).status;sv.className="lc-sv "+s;sv.textContent=({serviceable:"✅ ",not_serviceable:"⛔ ",pending:"⏳ "})[s]+SVM[s]}
+  function fill(a,b,acc){var k=++gt;say("Location captured. Fetching your city, state and PIN code…");
+    revGeo(a,b,function(r){if(k!==gt)return;
+      if(!r){say("Location captured, but we could not fill your city, state and PIN code automatically. Please enter them below.","warn");return}
+      if(r.city)q("city").value=r.city;if(r.state)q("state").value=r.state;if(/^[1-9]\d{5}$/.test(r.pin))q("pin").value=r.pin;
+      var miss=[];if(!q("city").value)miss.push("city");if(!q("state").value)miss.push("state");if(!/^[1-9]\d{5}$/.test(q("pin").value))miss.push("PIN code");
+      if(miss.length)say("Location captured. Please enter your "+miss.join(", ")+" and full address.","warn");
+      else if(acc!=null&&acc>100)say("City, state and PIN code were filled in, but GPS accuracy is low (about ±"+Math.round(acc)+" m). Drag the pin to correct it, then type your full address.","warn");
+      else say("City, state and PIN code were filled in automatically. Please type your full address (house or flat no., street, landmark).","ok")})}
+  function pin(ctr){if(!map)return;var c=cur();
+    if(!c){if(mk){map.removeLayer(mk);mk=null}return}
+    if(!mk){mk=L.marker(c,{draggable:true,keyboard:false,icon:L.divIcon({className:"lc-pinw",html:'<div class="lc-pin"></div>',iconSize:[28,28],iconAnchor:[14,30]})}).addTo(map);
+      mk.on("dragend",function(){var p=mk.getLatLng();put(p.lat,p.lng,"map_pin",null);fill(p.lat,p.lng)})}else mk.setLatLng(c);
+    if(ctr)map.setView(c,Math.max(map.getZoom(),16))}
+  function put(a,b,s,acc,ctr){q("lat").value=(+a).toFixed(6);q("lng").value=(+b).toFixed(6);q("src").value=s;q("acc").value=acc==null?"":Math.round(acc);q("ts").value=new Date().toISOString();pin(ctr);chk()}
+  function openMap(){mpEl.classList.add("on");mpBtn.textContent="🗺️ Hide map";
+    if(map){setTimeout(function(){map.invalidateSize();pin(1)},50);return}
+    loadLeaflet(function(ok){
+      if(!ok){mpEl.innerHTML='<div class="note" style="padding:16px">The map could not load (you may be offline). You can still type your latitude and longitude above.</div>';return}
+      mpEl.innerHTML="";map=L.map(mpEl,{scrollWheelZoom:false}).setView([20.5937,78.9629],4);
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap contributors"}).addTo(map);
+      map.on("click",function(e){put(e.latlng.lat,e.latlng.lng,"map_pin",null);fill(e.latlng.lat,e.latlng.lng)});
+      pin(1);setTimeout(function(){map.invalidateSize()},50);
+      if(!cur())say("Tap the map to drop a pin on your delivery location.")})}
+  gps.onclick=function(){
+    if(!window.isSecureContext||!navigator.geolocation){say("Live location is not available here (it needs a secure https page and a device that supports it). Type your address and drop a pin on the map instead.","err");return}
+    gps.disabled=true;say("Requesting your location… please allow access when your browser asks.");
+    navigator.geolocation.getCurrentPosition(function(p){gps.disabled=false;var c=p.coords;put(c.latitude,c.longitude,"gps",c.accuracy,1);openMap();fill(c.latitude,c.longitude,c.accuracy)},
+    function(e){gps.disabled=false;
+      say(e.code===1?"Location permission was denied. Allow location for this site in your browser settings, or type your address and drop a pin on the map instead.":e.code===3?"Getting your location timed out. Try again, or drop a pin on the map.":"Your device could not work out your location. Try again, or drop a pin on the map.","err")},
+    {enableHighAccuracy:true,timeout:15000,maximumAge:0})};
+  ["lat","lng"].forEach(function(n){q(n).addEventListener("change",function(){q("src").value="manual_entry";q("acc").value="";q("ts").value=new Date().toISOString();pin(1);chk();var c=cur();if(c)fill(c[0],c[1])})});
+  mpBtn.onclick=function(){if(mpEl.classList.contains("on")){mpEl.classList.remove("on");mpBtn.textContent="🗺️ Show map and adjust pin"}else openMap()};
+  var fm0=fs.closest("form");if(fm0)fm0.addEventListener("reset",function(){setTimeout(function(){q("src").value="";q("acc").value="";q("ts").value="";pin();chk();say(idle)},0)});
+  chk()}
+'''
+cut("function locBind(fs){", "function locRead(f){", LOC)
+
+STEPS = r'''var BS=[["📝","Booked"],["📞","Team call"],["🗓️","Delivery scheduled"],["📦","Delivered"]];
+function bkSteps(stage){return'<div class="stp" aria-label="Booking progress">'+BS.map(function(x,k){return'<div class="'+(k<stage?"dn":"")+'"><span>'+x[0]+'</span><small>'+x[1]+'</small></div>'}).join("")+'</div>'}
+function stSel(r){var s=r.stage||1;return'<select style="min-width:170px" aria-label="Booking status" onchange="setStage(\''+esc(r.id)+'\',this.value)">'+BS.map(function(x,k){return'<option value="'+(k+1)+'"'+(s===k+1?" selected":"")+'>'+x[1]+'</option>'}).join("")+'</select>'}
+function setStage(id,v){var l=getLog("truefoods");l.forEach(function(r){if(r.id===id)r.stage=+v});ss("apex-log-truefoods",JSON.stringify(l));backendP("truefoods","sales")}
+'''
+cut("function bkSteps(st){", "function bars(rows){", STEPS)
+
+rep('type:"Basket booking",id:oid,', 'type:"Basket booking",id:oid,stage:1,')
+rep('bkSteps(sv.status)', 'bkSteps(1)+\'<p class="note">Each step turns dark once our team confirms it.</p>\'')
+rep('"Affiliate","Payment"],bk.map', '"Affiliate","Payment","Status"],bk.map')
+rep('esc(r.aff||"—"),esc(r.pay||"")]})', 'esc(r.aff||"—"),esc(r.pay||""),stSel(r)]})')
+rep('if(CP.a)u.coupon.used=true;', 'if(CP.a)u.coupon.used=true;if(!u.phone)u.phone=ph;')
+
+rep('function me(){var e=sg(MK()),u=users()[e];return u?Object.assign({email:e},u):null}',
+    'function me(){var e=sg(MK());try{if(e&&sg(MK()+"-r")==="0"&&!sessionStorage.getItem(MK()+"-s"))e=""}catch(x){}var u=users()[e];return u?Object.assign({email:e},u):null}\nfunction keep(rem){ss(MK()+"-r",rem?"1":"0");try{sessionStorage.setItem(MK()+"-s","1")}catch(e){}}')
+rep('putU(p.email,rec);ss(MK(),p.email);', 'putU(p.email,rec);ss(MK(),p.email);keep(1);')
+
+BODY = r'''var AM="login";
+function acM(m){AM=m;if(LU)unit(LU,"account")}
+function lockI(){return'<svg viewBox="0 0 24 24" width="22" height="22" style="vertical-align:-4px;margin-right:8px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'}
+function findU(v){v=String(v||"").trim();var us=users(),em;if(v.indexOf("@")>0){em=v.toLowerCase();return us[em]?[em,us[em]]:null}var ph=normPh(v);if(!ph)return null;for(em in us)if(normPh(us[em].phone)===ph)return[em,us[em]];return null}
+function myBk(m){var l=getLog("truefoods").filter(function(r){return r.type==="Basket booking"&&(r.acct===m.email||(normPh(r.phone)&&normPh(r.phone)===normPh(m.phone)))});
+  return'<h2>My bookings</h2>'+(l.length?l.map(function(r){return'<div class="box" style="margin-bottom:12px"><h3>#'+esc(r.id)+' · '+inr(+r.amt||0)+'</h3><p class="note">'+esc(r.t)+'</p>'+bkSteps(r.stage||1)+'</div>'}).join(""):'<p class="note">No bookings yet.</p>')}
+function acctBody(u){var m=me(),tf=u.id==="truefoods",h;
+  if(m)h=(GOK?'<p class="ok" role="status">'+GOK+'</p>':"")+'<div class="two"><div class="box"><h3>Hello, '+esc(m.name)+'</h3><p class="note">'+esc(m.email)+(m.phone?' · '+esc(m.phone):"")+'</p><button class="btn" id="so">Sign out</button></div>'+(tf&&m.coupon?'<div class="box"><h3>🎟️ Welcome coupon</h3><p><b>'+m.coupon.code+'</b> · ₹500 off your first basket</p><p class="ok">'+(m.coupon.used?"Used":"Available — applied automatically at booking")+'</p>'+(m.coupon.used?"":'<a class="btn p" href="#unit-truefoods-svc">Book a basket</a>')+'</div>':'<div class="box"><h3>Your '+esc(u.n)+' account</h3><p>This account works on the '+esc(u.n)+' website only.</p><a class="btn p" href="#unit-'+u.id+'-contact">Contact us</a></div>')+(tf?savedBox(m):"")+'</div>'+(tf?myBk(m):"");
+  else if(AM==="reg")h='<div class="lgc"><h3>'+lockI()+'Create account</h3><div class="bd2">'+(tf?'<p style="margin:0">Register now and get a <b>₹500 welcome coupon</b>.</p>':'')+'<form id="rf" style="gap:12px"><input name="name" placeholder="Full name" required><input name="phone" inputmode="numeric" placeholder="Mobile number (10 digits)" required><input name="email" type="email" placeholder="Email" required><input name="pw" type="password" placeholder="Password (min 6 characters)" minlength="6" required><button class="btn p" style="justify-content:center">'+(tf?'Create account &amp; get ₹500':'Create account')+'</button><div class="note" id="re"></div></form><div class="row2">Already registered? <button type="button" class="lk" onclick="acM(\'login\')">Login</button></div></div></div>';
+  else if(AM==="forgot")h='<div class="lgc"><h3>'+lockI()+'Forgot password</h3><div class="bd2"><p style="margin:0">Enter your registered mobile number or email. We will send you a reset code.</p><form id="ff2" style="gap:12px"><input name="id" placeholder="Mobile Number / Email Id" required><button class="btn p" style="justify-content:center">Send reset code</button><div class="note" id="fe" role="status"></div></form><div class="row2"><button type="button" class="lk" onclick="acM(\'login\')">← Back to login</button></div></div></div>';
+  else h='<div class="lgc"><h3>'+lockI()+'User - Login</h3><div class="bd2"><div id="gbtn" style="min-height:44px;display:flex;justify-content:center"></div><div class="note" id="gmsg" role="status" aria-live="polite" style="text-align:center"></div><div class="orx">OR</div><form id="sf" style="gap:12px"><label class="f2">Mobile Number / Email Id:<input name="id" placeholder="Mobile Number / Email Id" autocomplete="username" required></label><label class="f2">Password:<input name="pw" type="password" placeholder="Password" autocomplete="current-password" required></label><label class="rem"><input type="checkbox" name="rem"> Remember me</label><div class="row2"><button class="btn p">Login</button><button type="button" class="lk" onclick="acM(\'forgot\')">Forgot Password</button></div><div class="note" id="se" style="text-align:center;color:#b00020"></div></form><div class="row2">New to '+esc(u.n)+'? <button type="button" class="lk" onclick="acM(\'reg\')">Register Now.</button></div></div></div><p class="note" style="text-align:center">Demo: accounts are stored in this browser only, separately for each business. Real accounts need a server.</p>';
+  GOK="";return h}
+'''
+cut("function acctBody(u){", "function gLoad(cb){", BODY)
+
+BIND = r'''function acctBind(u){var tf=u.id==="truefoods",rr=function(){navbar();unit(u,"account")};
+  var so=document.getElementById("so");if(so){so.onclick=function(){gOut();ss(MK(),"");rr()};var rm=document.getElementById("rma");if(rm)rm.onclick=function(){var x=me(),em=x.email;delete x.email;delete x.addr;putU(em,x);rr()};var mm=me();if(mm&&mm.google&&CFG.googleClientId)fetch(CFG.authApi+"/me?business="+u.id,{credentials:"include"}).then(function(x){if(x.status===401){ss(MK(),"");rr()}}).catch(function(){});return}
+  gInit(u,rr);
+  var rf=document.getElementById("rf");
+  if(rf)rf.onsubmit=function(e){e.preventDefault();var f=new FormData(e.target),em=String(f.get("email")).trim().toLowerCase(),ph=normPh(f.get("phone")),re=document.getElementById("re");re.style.color="#b00020";
+    if(!ph){re.textContent="Enter a valid 10-digit mobile number.";return}
+    if(users()[em]||findU(ph)){re.textContent="An account with this mobile number or email already exists. Please login.";return}
+    var nm=String(f.get("name")).trim(),rec={name:nm,phone:ph,pw:f.get("pw")};if(tf)rec.coupon={code:"WELCOME500",used:false};putU(em,rec);ss(MK(),em);keep(1);
+    var l=getLog(u.id);l.unshift({t:new Date().toLocaleString(),type:"Account created",name:nm,email:em,phone:ph,msg:tf?"₹500 welcome coupon issued":"Account created"});ss("apex-log-"+u.id,JSON.stringify(l));rr()};
+  var sf=document.getElementById("sf");
+  if(sf)sf.onsubmit=function(e){e.preventDefault();var f=new FormData(e.target),x=findU(f.get("id"));
+    if(x&&x[1].pw&&x[1].pw===f.get("pw")){ss(MK(),x[0]);keep(f.get("rem"));rr()}else document.getElementById("se").textContent="Incorrect mobile number / email or password."};
+  var fg=document.getElementById("ff2");
+  if(fg)fg.onsubmit=function(e){e.preventDefault();var v=String(new FormData(e.target).get("id")).trim(),fe=document.getElementById("fe");fe.style.color="";fe.textContent="Sending…";
+    fetch(CFG.authApi+"/forgot",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json"},body:JSON.stringify({identifier:v,business:u.id})}).then(function(x){if(!x.ok)throw 0;fe.textContent="If an account exists for this mobile number / email, a reset code has been sent."}).catch(function(){fe.style.color="#b00020";fe.textContent="Password reset needs the backend, which is not connected yet."})}}
+'''
+cut("function acctBind(u){", "var PI={sun:", BIND)
+
+shutil.copyfile(path, path.replace(".html", "") + ".backup.html")
+open(path, "w", encoding="utf-8").write(s)
+print("Done. Patched", path, "(backup saved).")
