@@ -153,6 +153,17 @@ body.unit .dg{background:var(--n);box-shadow:0 6px 20px rgba(0,0,0,.28),0 0 0 2p
 .dgp .it{display:grid;grid-template-columns:36px 1fr;gap:10px;margin:0 0 12px;font-size:14px}.dgp .it b{display:block;color:var(--n)}.dgp .it i{font-style:normal;font-size:24px}
 .dgp .btn{margin:0 6px 6px 0}
 
+/* Education Landing Showcase Card */
+.edu-badge-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.edu-pill{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.edu-card-panel{background:#fff;color:var(--tx);border-radius:24px;padding:24px;box-shadow:0 12px 30px rgba(0,0,0,.18)}
+.edu-card-hd{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--bd);color:var(--n)}
+.edu-card-hd svg{width:34px;height:34px;flex:none}
+.edu-meter{margin-top:14px}
+.edu-meter-top{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--n)}
+.edu-bar{height:8px;border-radius:999px;background:var(--soft);overflow:hidden;margin-top:6px}
+.edu-bar>i{display:block;height:100%;background:var(--n);border-radius:999px}
+
 /* Per-business User Login Card */
 .auth-card{max-width:460px;margin:0 auto;border:1px solid var(--bd);border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 10px 28px rgba(0,0,0,.07)}
 .auth-hd{background:var(--n);color:#fff;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:4px solid var(--hl)}
@@ -203,7 +214,7 @@ var STAGES=["Booked","Team call","Delivery scheduled","Delivered"];
 var AUTH_MODE="login";
 var U=[
 {id:"consultancy",lb:"Consultancy",n:"Atiris Consultancy",sn:"Consultancy",i:"🧭",h:222,t:"Clarity for every decision",d:"A consulting and managed-services business with three distinct consulting models.",s:["Productized Consulting","Customized Consulting","Human Consulting"],k:"Part of Atiris Foundation"},
-{id:"education",lb:"Education",n:"Atiris Education",sn:"Education",i:"🎓",h:205,t:"Learning without limits",d:"Academic tuition for 90%+ outcomes and summer camps for experiential learning.",s:["90%+ Tuitions","Summer Camps"],k:"Part of Atiris Foundation"},
+{id:"education",lb:"Education",n:"Atiris Education",sn:"Education",i:"🎓",h:205,t:"Learning without limits",d:"Academic tuition for 90%+ outcomes and summer camps for experiential learning across Grades 6–10.",s:["90%+ Tuitions (Grades 6–10)","Summer Camps (Grades 6–10)"],k:"Part of Atiris Foundation"},
 {id:"truefoods",lb:"True Foods",th:{n:"#104d24",hl:"#fbaa13",ac2:"#fbaa13",soft:"rgba(16,77,36,.08)",bd:"rgba(16,77,36,.2)"},n:"Atiris True Foods",sn:"True Foods",i:"🌿",h:100,t:"True quality, True trust, and True goodness",d:"Trusted, traceable and consistent food products, brought directly to households.",s:["Edible Oils (T-Oil)","Ghee (T-Ghee)","Honey (T-Honey)"],k:"Part of Atiris Foundation"},
 {id:"sales",lb:"Sales",n:"Atiris Sales",sn:"Sales",i:"📈",h:28,t:"Reach that delivers",d:"Sales and distribution that connect products with the customers who need them.",s:["Distribution","Channel partnerships","Customer outreach"],k:"Part of Atiris Foundation"},
 {id:"health",lb:"Infinite Health",n:"Atiris Infinite Health",sn:"Infinite Health",i:"🩺",h:350,t:"Care without limits",d:"Health and wellness services focused on long-term wellbeing.",s:["Healthcare services","Wellness programmes","Preventive care"],k:"Part of Atiris Foundation"},
@@ -271,12 +282,33 @@ function save(){ss("atiris-cart",JSON.stringify(cart));navbar()}
 function add(id,v){var x=cart.filter(function(c){return c.p===id&&c.v===v})[0];x?x.q++:cart.push({p:id,v:v,q:1});save()}
 function qty(i,d){cart[i].q+=d;if(cart[i].q<1)cart.splice(i,1);save();route()}
 function tot(){return cart.reduce(function(a,x){return a+x.q*PM[x.p].v[x.v][1]},0)}
+
+/* Education — Grades 6–10 only (Class 11 & 12 removed) */
 var SV={consultancy:[["Productized Consulting","Standardized, structured consulting solutions with clearly defined deliverables and packages.",["Fixed scope","Defined deliverables","Faster start"]],["Customized Consulting","Tailor-made consulting solutions designed around your individual requirements.",["Discovery workshop","Bespoke roadmap","Flexible engagement"]],["Human Consulting","Human-led professional expertise, strategic advice and execution support.",["Senior advisors","Strategic guidance","Hands-on execution"]]],
-education:[["90%+ Tuitions","Academic tuition programmes designed to help students achieve 90% and above.",["Structured curriculum","Regular tests","Focused batches"]],["Summer Camps","Educational activities, experiential learning and skill development beyond the classroom.",["Hands-on projects","Skill workshops","Guided activities"]]]};
+education:[["90%+ Tuitions (Grades 6–10)","Academic tuition programmes for Grades 6–10 designed to build strong fundamentals and 90%+ outcomes.",["Grades 6–10","Structured curriculum","Regular tests"]],["Summer Camps (Grades 6–10)","Experiential learning, hands-on projects and skill workshops for Grades 6–10 beyond the classroom.",["Grades 6–10","Hands-on projects","Skill workshops"]]]};
 var WY={d:[["Backed by Atiris Foundation","The governance, scale and standards of a trusted group."],["Dedicated team","Specialists focused on what you need."],["Transparent process","Clear steps and honest communication."],["Measured outcomes","Every interaction is tracked and reviewed."]],
 consultancy:[["Three ways to engage","Choose productized packages, customized solutions or human-led advisory."],["Clear deliverables","Know what you get, when you get it and what it costs."],["Experts who execute","Advice is backed by hands-on execution support."],["Managed services","Ongoing support after the project, not just a report."]],
-education:[["Results-focused","Programmes built around 90% and above outcomes."],["Learning beyond books","Summer camps that build skills and confidence."],["Caring mentors","Small groups and regular feedback for every student."],["Easy registration","Enquire or register online in minutes."]],
+education:[["Results-focused (Grades 6–10)","Programmes built around concept mastery and 90% and above outcomes for Grades 6–10."],["Learning beyond books","Summer camps and labs for Grades 6–10 that build practical skills and confidence."],["Caring mentors","Small groups and regular feedback for every student in Grades 6–10."],["Easy registration","Enquire or book a diagnostic session online in minutes."]],
 truefoods:[["True quality","Uncompromised quality through responsible sourcing and consistent standards."],["True trust","Trusted, traceable and consistent food products brought directly to households."],["True goodness","Cultivator- and customer-centric, environment-centric business initiatives."],["Giving back","We promote non-commercial food cultivation and consumption, and support medical research."]]};
+
+function eduLandingSections(){
+  var grades=["Grade 6","Grade 7","Grade 8","Grade 9","Grade 10"].map(function(g,idx){
+    return'<div class="box"><span class="bd">0'+(idx+1)+'</span><h3>'+g+'</h3><p>Concept mastery, guided practice sheets, and regular progress reviews tailored for '+g+'.</p><button type="button" class="btn p" onclick="pickEduGrade(\''+g+'\')">Enquire for '+g+'</button></div>';
+  }).join("");
+  var steps=[["01","Diagnostic & Goal Mapping","Assess current concept clarity across core subjects for Grades 6–10 and set clear learning milestones."],["02","Structured Weekly Sessions","Interactive concept teaching, doubt solving, and guided practice in small batches."],["03","Assessments & Parent Updates","Regular topic checks, actionable feedback, and transparent progress tracking."],["04","Experiential Camps & Labs","Hands-on projects and summer workshops that build curiosity and real-world confidence."]].map(function(s){
+    return'<div class="row"><b>'+s[0]+'</b><div><h3>'+s[1]+'</h3><p>'+s[2]+'</p></div></div>';
+  }).join("");
+  return'<h2>Grades 6 to 10 Focus</h2><p class="sub">Dedicated academic support exclusively for Grades 6–10.</p><div class="grid">'+grades+'</div>'+
+    '<h2>How Atiris Education Works</h2><div class="box">'+steps+'</div>'+
+    '<h2 id="enq">Book a Diagnostic / Enquire (Grades 6–10)</h2><div class="two"><div class="box">'+fm("education",["90%+ Tuitions (Grades 6–10)","Summer Camps (Grades 6–10)","Free Diagnostic Session"],"Submit enquiry",'<select name="grade" id="edu-grade-sel" required><option value="">Select Grade (6–10)</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option></select>')+'</div><div class="box"><div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;color:var(--n)">'+logo("Education")+'</div><h3>Atiris Education · Grades 6–10</h3><p>Our academic team reviews every Grade 6–10 enquiry and schedules a diagnostic or callback with clear next steps.</p><p class="note">Every submission is recorded directly in the Atiris Education backend log.</p></div></div>';
+}
+function pickEduGrade(g){
+  var selEl=document.getElementById("edu-grade-sel");
+  if(selEl)selEl.value=g;
+  var enq=document.getElementById("enq");
+  if(enq)enq.scrollIntoView({behavior:"smooth"});
+}
+
 var TFD=["Safflower, sunflower and groundnut oils in 1 L and 5 L packs.","Pure cow and buffalo ghee.","Multiflower and single flower honey."];
 function tfwhy(){var ms=["To standardize high-volume daily consumption in Indian kitchens (grains, edible oils, dairy and cooking solids) with analytics-enabled technology and subscription-based supply.","To promote the health, wealth and happiness of all our customers and stakeholders.","To integrate all 17 Sustainable Development Goals (SDGs) throughout our journey.","To envision and foster a healthy generation 800 years into the future, supported by conscious consumption."].map(function(x,k){return'<div class="row"><b>0'+(k+1)+'</b><div><p style="margin:0">'+x+'</p></div></div>'}).join("");
   var li=function(a){return a.map(function(x){return'<span class="chip c2">'+x+'</span>'}).join("")};
@@ -712,10 +744,10 @@ function bkInit(){
 function prodPage(){var sec=[["Edible Oils","T-Oil","Everyday cooking oils in 1 L and 5 L packs."],["Ghee","T-Ghee","Cow and buffalo ghee in a 500 ml jar."],["Honey","T-Honey","Multiflower and single flower honey in a 500 g bottle."]];
   return sec.map(function(s){return'<h2 style="margin-top:28px">'+s[1]+'</h2><p class="sub">'+s[2]+'</p><div class="grid">'+P.filter(function(p){return p.c===s[0]}).map(function(p){var q=PI[p.id];return'<div class="pc"><div class="pi">'+pimg(q[0],p.id)+'</div><h3>'+p.n+'</h3><span class="note">'+s[1]+' · '+p.c+'</span><p style="margin:0">'+q[3]+'</p>'+p.v.map(function(v){return'<div><b>'+v[0]+'</b> · MRP '+ps(v[1])+'</div>'}).join("")+'<p class="note" style="margin:4px 0 0">Store in a cool, dry place away from direct sunlight.</p><span class="chip c2">'+(p.c==="Edible Oils"?"5 L pack: choose in basket":"In every basket")+'</span></div>'}).join("")+'</div>'}).join("")}
 function unit(u,pg){
-  var id=u.id,i=U.indexOf(u),sh=id==="truefoods",b="#unit-"+id,sv=SV[id],body="",tail="";
+  var id=u.id,i=U.indexOf(u),sh=id==="truefoods",ed=id==="education",b="#unit-"+id,sv=SV[id],body="",tail="";
   document.title=u.n+" — Atiris Foundation";
   var chips=U.filter(function(x){return x.id!==id}).map(function(x){return'<a href="#unit-'+x.id+'">'+(x.sn||x.n)+'</a>'}).join("");
-  function hd(h,p,bt,c){return'<section class="band uhero'+(c?' sm':'')+'"><div class="w"><div><div class="eyebrow">0'+(i+1)+' · Atiris Foundation</div><h1>'+h+'</h1><p>'+p+'</p>'+bt+'</div>'+(c?'':art(id))+'</div></section>'}
+  function hd(h,p,bt,c,rightHtml){return'<section class="band uhero'+(c?' sm':'')+'"><div class="w"><div><div class="eyebrow">0'+(i+1)+' · Atiris Foundation</div><h1>'+h+'</h1><p>'+p+'</p>'+bt+'</div>'+(c?'':(rightHtml||art(id)))+'</div></section>'}
   if(pg==="why")body=hd("Why "+u.n,u.t+".","",1)+'<div class="w pg">'+(WY[id]||WY.d).map(function(x,k){return'<div class="row"><b>0'+(k+1)+'</b><div><h3>'+x[0]+'</h3><p>'+x[1]+'</p></div></div>'}).join("")+(sh?tfwhy():"")+'</div>';
   else if(pg==="contact")body=hd("Contact us","We would love to hear from you.","",1)+'<div class="w pg"><div class="two"><div class="box">'+fm(id,["General enquiry","Feedback","Partnership"],"Send to "+u.n)+'</div><div class="box"><h3>Reach '+u.n+'</h3><p>hello@atirisfoundation.example<br>+91 40 0000 0000<br>Hyderabad, India</p><p class="note">Every message is logged in this business’s own data record.</p></div></div></div>';
   else if(pg==="account")body=hd("My account",sh?"Create an account to receive your ₹500 coupon and track your basket status.":"Sign in or create your "+u.n+" account.","",1)+'<div class="w pg">'+acctBody(u)+'</div>';
@@ -728,8 +760,13 @@ function unit(u,pg){
     tail="bask"}
   else if(pg==="svc"){
     var cards=sv?sv.map(function(x,k){return'<div class="box"><span class="bd">0'+(k+1)+'</span><h3>'+x[0]+'</h3><p>'+x[1]+'</p><p>'+x[2].map(function(c){return'<span class="chip c2">'+c+'</span>'}).join("")+'</p><button class="btn p" onclick="pick(\''+x[0]+'\')">'+(id==="education"?"Register / Enquire":"Enquire")+'</button></div>'}).join(""):u.s.map(function(x,k){return'<div class="box"><span class="bd">0'+(k+1)+'</span><h3>'+x+'</h3><p>Delivered by '+u.n+' to the standards of Atiris Foundation.</p></div>'}).join("");
-    body=hd("Services",u.d,"",1)+'<div class="w pg"><div class="two">'+cards+'</div><h2 id="enq">'+(id==="education"?"Register or enquire":"Submit an enquiry")+'</h2><div class="two"><div class="box">'+fm(id,sv?sv.map(function(x){return x[0]}):["General enquiry"],id==="education"?"Submit registration":"Send enquiry",id==="education"?'<input name="grade" placeholder="Student grade / class">':"")+'</div><div class="box"><h3>What happens next</h3><p>The '+u.n+' team reviews your request and responds shortly. Every submission is logged in this business’s own data record.</p></div></div></div>'}
-  else body=hd(u.n,'<b>'+u.t+'.</b> '+u.d,'<a class="btn a" href="'+b+'-svc">'+(sh?"Book a basket":"Explore services")+'</a> <a class="btn o" href="'+b+'-contact">Contact us</a>')+'<div class="w"><h2>'+(sh?"What goes in our baskets":"What we do")+'</h2><div class="two">'+u.s.map(function(x,k){return'<a class="box" href="'+b+'-svc"><span class="bd">0'+(k+1)+'</span><h3>'+x+'</h3><p>'+(sv?sv[k][1]:sh?TFD[k]:"Delivered by "+u.n+" to the standards of Atiris Foundation.")+'</p></a>'}).join("")+'</div>'+(sh?tfhome():"")+'<div class="box" style="margin-top:24px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between"><div><h3>Ready to get started?</h3><p style="margin:0">Talk to the '+u.n+' team.</p></div><a class="btn p" href="'+b+'-contact">Contact us</a></div></div>';
+    var extraField=id==="education"?'<select name="grade" required><option value="">Select Grade (6–10)</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option></select>':"";
+    body=hd("Services",u.d,"",1)+'<div class="w pg"><div class="two">'+cards+'</div><h2 id="enq">'+(id==="education"?"Register or enquire":"Submit an enquiry")+'</h2><div class="two"><div class="box">'+fm(id,sv?sv.map(function(x){return x[0]}):["General enquiry"],id==="education"?"Submit registration":"Send enquiry",extraField)+'</div><div class="box"><h3>What happens next</h3><p>The '+u.n+' team reviews your request and responds shortly. Every submission is logged in this business’s own data record.</p></div></div></div>'}
+  else{
+    var eduRight=ed?'<div class="edu-card-panel"><div class="edu-card-hd">'+logo("Education")+'<div><div class="note" style="font-weight:700">GRADES 6–10</div><div style="font-weight:800;font-size:17px">Concept &amp; Camp Hub</div></div></div><p class="note" style="margin:12px 0 0">Structured academic coaching and summer camps built specifically for Grades 6 through 10.</p><div class="edu-meter"><div class="edu-meter-top"><span>Concept Mastery Focus</span><span>90%+</span></div><div class="edu-bar"><i style="width:92%"></i></div></div><div class="edu-meter"><div class="edu-meter-top"><span>Small-Batch Mentoring</span><span>Grades 6–10</span></div><div class="edu-bar"><i style="width:88%"></i></div></div></div>':"";
+    var eduBadges=ed?'<div class="edu-badge-row"><span class="edu-pill">Grades 6–10 Only</span><span class="edu-pill">90%+ Tuitions</span><span class="edu-pill">Summer Camps</span></div>':"";
+    body=hd(u.n,'<b>'+u.t+'.</b> '+u.d,eduBadges+'<a class="btn a" href="'+b+'-svc">'+(sh?"Book a basket":"Explore services")+'</a> <a class="btn o" href="'+b+'-contact">Contact us</a>',0,eduRight)+'<div class="w"><h2>'+(sh?"What goes in our baskets":"What we do")+'</h2><div class="two">'+u.s.map(function(x,k){return'<a class="box" href="'+b+'-svc"><span class="bd">0'+(k+1)+'</span><h3>'+x+'</h3><p>'+(sv?sv[k][1]:sh?TFD[k]:"Delivered by "+u.n+" to the standards of Atiris Foundation.")+'</p></a>'}).join("")+'</div>'+(sh?tfhome():"")+(ed?eduLandingSections():"")+'<div class="box" style="margin-top:24px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between"><div><h3>Ready to get started?</h3><p style="margin:0">Talk to the '+u.n+' team.</p></div><a class="btn p" href="'+b+'-contact">Contact us</a></div></div>';
+  }
   app.innerHTML='<div class="ubar"><div class="w"><a class="back" href="#home">← Atiris Foundation</a><div class="chips">'+chips+'</div></div></div>'+body+ft(u.n+", an Atiris Foundation company",id);
   bind();
   if(pg==="account")acctBind(u);
@@ -738,7 +775,9 @@ function unit(u,pg){
 var MARK='<svg viewBox="152 437 241 252" aria-hidden="true"><g fill="currentColor" stroke="currentColor" stroke-width="6" stroke-linejoin="round"><polygon points="210,445 322,445 293,553 183,553"/><polygon points="326,493 385,493 371,553 307,553"/><polygon points="176,572 238,572 222,633 160,633"/><polygon points="251,572 362,572 333,682 222,682"/></g></svg>';
 function logo(l){return MARK+'<span class="tx"><b>ATIRIS</b><em class="sl">'+l+'</em></span>'}
 function route(){
-  var h=(location.hash||"#home").slice(1),m=h.match(/^unit-([a-z]+)(?:-(why|svc|contact|cart|products|partners|careers|account))?$/),lu=m?find(m[1]):null;
+  var h=(location.hash||"#home").slice(1);
+  if(h==="education")h="unit-education";
+  var m=h.match(/^unit-([a-z]+)(?:-(why|svc|contact|cart|products|partners|careers|account))?$/),lu=m?find(m[1]):null;
   if(m&&!lu){location.hash="home";return}
   var am=h.match(/^aff-([A-Za-z0-9]+)-(\d{1,2})$/);
   if(am){var cd=am[1].toUpperCase(),ax=affs(),pc=Math.min(50,+am[2]);if(ax[cd]){ax[cd].k=(ax[cd].k||0)+1;ss("tf-affs",JSON.stringify(ax))}ss("tf-aff",JSON.stringify({c:cd,p:pc,l:ax[cd]?ax[cd].l:cd}));location.hash="unit-truefoods-svc";return}
