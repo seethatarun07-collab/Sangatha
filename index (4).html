@@ -17,7 +17,8 @@ header .w{display:flex;align-items:center;justify-content:space-between;min-heig
 .lg{display:flex;align-items:center;gap:12px;color:var(--n)}.lg svg{height:38px;width:auto;flex:none}.lg .tx{display:flex;flex-direction:column}.lg b{font:900 24px/1 "Arial Black","Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em}.lg .sl{font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-top:5px;white-space:nowrap}
 
 nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;min-height:42px;border:1px solid var(--n);background:#fff;color:var(--n);padding:0 20px;border-radius:2px;font:700 14px "Helvetica Neue",Arial,sans-serif;letter-spacing:.03em;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;border:1px solid var(--n);background:#fff;color:var(--n);padding:0 20px;border-radius:2px;font:700 14px "Helvetica Neue",Arial,sans-serif;letter-spacing:.03em;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:not-allowed}
 .btn.p{background:var(--n);color:#fff}
 .btn.a{background:var(--hl);border-color:var(--hl);color:var(--n)}
 .btn.o{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
@@ -46,6 +47,8 @@ h2{font-size:clamp(26px,3.5vw,38px);font-weight:300;letter-spacing:-.01em;color:
 .card small{margin-top:auto;padding-top:16px;font-weight:700;font-size:13px;letter-spacing:.06em;color:var(--n)}
 .card:hover small{color:var(--ac2)}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:640px){.three{grid-template-columns:1fr}}
 .box{background:var(--soft);padding:26px;border-radius:26px}
 .box h3{margin:0 0 6px;color:var(--n)}
 footer{margin-top:80px;background:var(--k);color:rgba(255,255,255,.65);padding:32px 0;font-size:14px}
@@ -61,12 +64,15 @@ footer{margin-top:80px;background:var(--k);color:rgba(255,255,255,.65);padding:3
 .row p{margin:4px 0 0;color:var(--mu)}
 form{display:grid;gap:10px}
 input,select,textarea{width:100%;min-height:44px;padding:11px 12px;border:1px solid var(--bd);border-radius:2px;background:#fff;color:var(--tx);font:16px "Helvetica Neue",Arial,sans-serif}
+input[readonly]{background:rgba(0,0,0,.04);color:var(--n);font-weight:600}
 .tw{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th{background:var(--soft);color:var(--n)}
 th,td{text-align:left;padding:10px;border-bottom:1px solid var(--bd);white-space:nowrap}
 .note{color:var(--mu);font-size:13px}
 .ok{color:var(--n);font-weight:700}
+.err-box{background:#fdecea;border:1px solid #f5c2c7;color:#842029;padding:12px 14px;border-radius:12px;font-weight:700;font-size:14px;margin:4px 0}
+.ok-box{background:#e8f5e9;border:1px solid #a5d6a7;color:#104d24;padding:10px 14px;border-radius:12px;font-weight:600;font-size:13px;margin:4px 0}
 .login{max-width:420px;margin:64px auto}
 .br{display:grid;grid-template-columns:minmax(110px,190px) 1fr 36px;gap:10px;align-items:center;margin:10px 0;font-size:14px}
 .br i{display:block;height:14px;background:var(--n);min-width:2px}.br:nth-child(odd) i{background:var(--ac)}
@@ -147,6 +153,33 @@ body.unit .dg{background:var(--n);box-shadow:0 6px 20px rgba(0,0,0,.28),0 0 0 2p
 .dgp .it{display:grid;grid-template-columns:36px 1fr;gap:10px;margin:0 0 12px;font-size:14px}.dgp .it b{display:block;color:var(--n)}.dgp .it i{font-style:normal;font-size:24px}
 .dgp .btn{margin:0 6px 6px 0}
 
+/* Per-business User Login Card */
+.auth-card{max-width:460px;margin:0 auto;border:1px solid var(--bd);border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 10px 28px rgba(0,0,0,.07)}
+.auth-hd{background:var(--n);color:#fff;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:4px solid var(--hl)}
+.auth-hd b{font-size:16px;letter-spacing:.04em;text-transform:uppercase}
+.auth-body{padding:24px}
+.g-btn-custom{width:100%;min-height:44px;border-radius:999px;border:1px solid var(--n);background:#fff;color:var(--n);font:700 14px "Helvetica Neue",Arial,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
+.g-btn-custom:hover{background:var(--soft)}
+.or-div{display:flex;align-items:center;gap:12px;margin:18px 0;color:var(--mu);font-size:13px;font-weight:700}
+.or-div::before,.or-div::after{content:"";flex:1;height:1px;background:var(--bd)}
+.auth-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;margin:4px 0}
+.auth-row label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--tx)}
+.auth-row input[type="checkbox"]{width:auto;min-height:0;margin:0}
+.auth-link{background:none;border:0;padding:0;color:var(--n);font-weight:700;font-size:13px;cursor:pointer;text-decoration:underline}
+.auth-foot{margin-top:18px;padding-top:14px;border-top:1px solid var(--bd);text-align:center;font-size:14px}
+
+/* Order Tracking Stepper (4 Stages — Darker when confirmed) */
+.trk-wrap{margin-top:18px;padding:18px;background:#fff;border-radius:18px;border:1px solid var(--bd)}
+.trk-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;position:relative;margin-top:14px}
+.trk-step{display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;z-index:1}
+.trk-step::before{content:"";position:absolute;top:17px;left:-50%;width:100%;height:4px;background:rgba(16,77,36,.15);z-index:-1}
+.trk-step:first-child::before{display:none}
+.trk-dot{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:#e9ecef;color:rgba(10,10,10,.45);border:2px solid rgba(10,10,10,.15);transition:all .25s}
+.trk-lbl{margin-top:8px;font-size:13px;font-weight:500;color:rgba(10,10,10,.45);line-height:1.25}
+.trk-step.done::before{background:#0b3619}
+.trk-step.done .trk-dot{background:#0b3619;color:#fff;border-color:#0b3619;box-shadow:0 3px 10px rgba(11,54,25,.35)}
+.trk-step.done .trk-lbl{color:#0b3619;font-weight:800}
+
 .band{position:relative;overflow:hidden;background:radial-gradient(900px 440px at 90% -15%,rgba(255,255,255,.22),transparent 62%),radial-gradient(760px 460px at -5% 115%,rgba(0,0,0,.42),transparent 66%),linear-gradient(135deg,rgba(255,255,255,.07),rgba(0,0,0,.2)),var(--n)}
 .band>.w{position:relative;z-index:1}
 .bgart{position:absolute;inset:0;z-index:0;pointer-events:none;color:var(--hl)}
@@ -165,7 +198,9 @@ body{background:radial-gradient(1000px 520px at 100% 0,var(--soft),transparent 6
 <div id="dg"></div>
 <script src="/config.js"></script>
 <script>
-var CFG={googleClientId:window.ATIRIS_GOOGLE_CLIENT_ID||"",authApi:"/api/auth"},GOK="";
+var CFG={googleClientId:window.ATIRIS_GOOGLE_CLIENT_ID||"",authApi:"/api/auth",apiBase:"/api"},GOK="";
+var STAGES=["Booked","Team call","Delivery scheduled","Delivered"];
+var AUTH_MODE="login";
 var U=[
 {id:"consultancy",lb:"Consultancy",n:"Atiris Consultancy",sn:"Consultancy",i:"🧭",h:222,t:"Clarity for every decision",d:"A consulting and managed-services business with three distinct consulting models.",s:["Productized Consulting","Customized Consulting","Human Consulting"],k:"Part of Atiris Foundation"},
 {id:"education",lb:"Education",n:"Atiris Education",sn:"Education",i:"🎓",h:205,t:"Learning without limits",d:"Academic tuition for 90%+ outcomes and summer camps for experiential learning.",s:["90%+ Tuitions","Summer Camps"],k:"Part of Atiris Foundation"},
@@ -207,7 +242,7 @@ function dg(){var el=document.getElementById("dg");if(!el)return;if(PR||!LU){el.
   var m=me(),tf=LU&&LU.id==="truefoods",h="";
   h+='<button class="dg r" id="dgs" aria-expanded="'+(DG.s?"true":"false")+'" onclick="dgT(\'s\')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>'+(m?"My account":"Sign in / Register")+'</span></button>';
   var ac="#unit-"+LU.id+"-account";
-  if(DG.s)h+='<div class="dgp r" role="dialog" aria-label="Account"><button class="x" aria-label="Close" onclick="dgT(\'s\')">×</button>'+(m?'<h3>Hello, '+esc(m.name)+'</h3><p>'+(tf?(m.coupon&&m.coupon.used?"Your ₹500 welcome coupon has been used.":"🎟️ Your ₹500 welcome coupon <b>"+(m.coupon?m.coupon.code:"")+"</b> is ready and applies automatically when you book a basket."):"You are signed in to "+esc(LU.n)+".")+'</p><a class="btn p" href="'+ac+'">My account</a><button class="btn" onclick="dgOut()">Sign out</button>':'<h3>Sign in / Register</h3><p>'+(tf?"🎁 Create a free account and get a <b>₹500 welcome coupon</b> for your first True Foods basket.":"Sign in or create your free "+esc(LU.n)+" account.")+'</p><a class="btn p" href="'+ac+'">Create account</a><a class="btn" href="'+ac+'">Sign in</a>')+'</div>';
+  if(DG.s)h+='<div class="dgp r" role="dialog" aria-label="Account"><button class="x" aria-label="Close" onclick="dgT(\'s\')">×</button>'+(m?'<h3>Hello, '+esc(m.name)+'</h3><p>'+(tf?(m.coupon&&m.coupon.used?"Your ₹500 welcome coupon has been used.":"🎟️ Your ₹500 welcome coupon <b>"+(m.coupon?m.coupon.code:"")+"</b> is ready and applies automatically when you book a basket."):"You are signed in to "+esc(LU.n)+".")+'</p><a class="btn p" href="'+ac+'">My account</a><button class="btn" onclick="dgOut()">Sign out</button>':'<h3>Sign in / Register</h3><p>'+(tf?"🎁 Create a free account and get a <b>₹500 welcome coupon</b> for your first True Foods basket.":"Sign in or create your free "+esc(LU.n)+" account.")+'</p><a class="btn p" href="'+ac+'" onclick="AUTH_MODE=\'register\'">Create account</a><a class="btn" href="'+ac+'" onclick="AUTH_MODE=\'login\'">Sign in</a>')+'</div>';
   if(tf){h+='<button class="dg l" id="dgq" aria-expanded="'+(DG.q?"true":"false")+'" onclick="dgT(\'q\')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>QTR</span></button>';
     if(DG.q)h+='<div class="dgp l" role="dialog" aria-label="QTR"><button class="x" aria-label="Close" onclick="dgT(\'q\')">×</button><h3>QTR · Quality, Traceability &amp; Research</h3><div class="it"><i>✅</i><div><b>Quality</b>Uncompromised quality through responsible sourcing and consistent standards.</div></div><div class="it"><i>🔎</i><div><b>Traceability</b>Trusted, traceable and consistent food products, brought directly to households.</div></div><div class="it"><i>🔬</i><div><b>Research Work</b>We support medical research and promote conscious consumption for a healthier generation.</div></div><a class="btn p" href="#unit-truefoods-why">Why True Foods</a></div>'}
   el.innerHTML=h;dgC()}
@@ -223,7 +258,7 @@ function tfArt(){var A="#fbaa13",N="#104d24",st=[[80,55,"Source","Verified produ
   '<path d="M-19 0L0 -18L19 0" fill="none" stroke="@W" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-13 -3V17H13V-3" fill="none" stroke="@W" stroke-width="3.2" stroke-linejoin="round"/><rect x="-4.5" y="5" width="9" height="12" rx="2" fill="@A"/>'],
   d="M80 55C240 55 220 140 380 140C220 140 240 225 80 225C240 225 220 310 380 310C220 310 240 395 80 395",
   o='<svg class="art tf" viewBox="0 0 460 480" role="img" aria-label="Atiris True Foods journey: Source, Quality and Traceability, Standardisation, Supply Network, Households"><circle cx="230" cy="240" r="226" fill="rgba(255,255,255,.06)"/><circle cx="230" cy="240" r="170" fill="none" stroke="rgba(255,255,255,.1)"/><path d="'+d+'" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="2"/><path class="fl" d="'+d+'" fill="none" stroke="'+A+'" stroke-width="3.5" stroke-linecap="round"/>';
-  st.forEach(function(p,k){var last=k===4,x=p[0],y=p[1],c=last?N:"";o+='<g transform="translate('+x+' '+y+')"><circle r="'+(last?42:36)+'" style="fill:'+(last?A:"rgba(255,255,255,.14)")+';stroke:'+A+';stroke-width:2.5"/><g transform="scale('+(last?1.15:1)+')">'+ic[k].replace(/@A/g,last?N:A).replace(/@W/g,last?N:"#fff")+'</g><circle cx="-30" cy="-30" r="12" fill="'+A+'" stroke="'+N+'" stroke-width="3"/><text x="-30" y="-25.5" text-anchor="middle" font-family="Arial" font-weight="700" font-size="13" fill="'+N+'">'+(k+1)+'</text></g><text x="'+x+'" y="'+(y+(last?66:58))+'" text-anchor="middle" font-family="Arial" font-weight="700" font-size="16" fill="#fff">'+p[2]+'</text><text x="'+x+'" y="'+(y+(last?85:76))+'" text-anchor="middle" font-family="Arial" font-size="12.5" fill="rgba(255,255,255,.78)">'+p[3]+'</text>'});
+  st.forEach(function(p,k){var last=k===4,x=p[0],y=p[1];o+='<g transform="translate('+x+' '+y+')"><circle r="'+(last?42:36)+'" style="fill:'+(last?A:"rgba(255,255,255,.14)")+';stroke:'+A+';stroke-width:2.5"/><g transform="scale('+(last?1.15:1)+')">'+ic[k].replace(/@A/g,last?N:A).replace(/@W/g,last?N:"#fff")+'</g><circle cx="-30" cy="-30" r="12" fill="'+A+'" stroke="'+N+'" stroke-width="3"/><text x="-30" y="-25.5" text-anchor="middle" font-family="Arial" font-weight="700" font-size="13" fill="'+N+'">'+(k+1)+'</text></g><text x="'+x+'" y="'+(y+(last?66:58))+'" text-anchor="middle" font-family="Arial" font-weight="700" font-size="16" fill="#fff">'+p[2]+'</text><text x="'+x+'" y="'+(y+(last?85:76))+'" text-anchor="middle" font-family="Arial" font-size="12.5" fill="rgba(255,255,255,.78)">'+p[3]+'</text>'});
   return o+'</svg>'}
 function art(id){if(id==="truefoods")return tfArt();return'<svg class="art" viewBox="0 0 240 240" aria-hidden="true">'+(AR[id]||"")+'</svg>'}
 var cur=0;
@@ -306,6 +341,13 @@ function carBody(u){var tf=u.id==="truefoods",jb=tf?[["📣","Social Media Execu
 function cpy(t){try{navigator.clipboard.writeText(t)}catch(e){prompt("Copy link",t)}}
 function tb(h,rows,em){return'<div class="box tw"><table><tr>'+h.map(function(x){return'<th>'+x+'</th>'}).join("")+'</tr>'+(rows.length?rows.map(function(r){return'<tr>'+r.map(function(c){return'<td>'+c+'</td>'}).join("")+'</tr>'}).join(""):'<tr><td colspan="'+h.length+'">'+em+'</td></tr>')+'</table></div>'}
 function affDel(c){var a=affs();delete a[c];ss("tf-affs",JSON.stringify(a));backendP("truefoods","admin")}
+function updStage(oid,st){
+  var l=getLog("truefoods");
+  l.forEach(function(r){if(r.id===oid)r.stage=st});
+  ss("apex-log-truefoods",JSON.stringify(l));
+  fetch(CFG.apiBase+"/orders/"+encodeURIComponent(oid)+"/status",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({status:st})}).catch(function(){});
+  backendP("truefoods","sales");
+}
 function loginPick(){document.title="Staff login — Atiris Foundation";
   app.innerHTML='<section class="band hx"><div class="w"><div class="eyebrow">Backend</div><h1>Staff <em>login</em></h1><p>Each business and the Foundation Membership has its own separate login and backend.</p></div></section><div class="w pg"><div class="grid">'+ALL.map(function(u,i){return'<a class="card" href="#login-'+u.id+'"><span class="no">0'+(i+1)+'</span>'+gl(i)+'<h3>'+u.n+'</h3><p>Backend login</p><small>LOG IN →</small></a>'}).join("")+'</div></div>'+ft("Atiris Foundation")}
 function loginP(id){var u=fa(id);if(!u){location.hash="login";return}document.title="Staff login — "+u.n;
@@ -317,16 +359,20 @@ function backendP(id,t){var u=fa(id);if(!u){location.hash="login";return}
   if(t==="admin"&&role()!=="admin"){location.hash="backend-"+id;return}
   document.title=u.n+" backend — Atiris Foundation";
   var l=getLog(id),h="",tf=id==="truefoods",mb=id==="membership",base=location.href.split("#")[0],H='<h2 style="margin-top:16px">'+u.n+' · ';
-  if(t===""){h=H+'Overview</h2><div class="stats"><div class="stat"><b>'+l.length+'</b><span>Total records</span></div></div><p class="note">Latest: '+(l[0]?esc(l[0].t):"—")+'. Records are stored in this browser.</p><p><button class="btn" id="cp">Copy CSV</button> <button class="btn" id="cl">Clear log</button></p>'+tb(["Time","Type","Name","Email","Phone","Details"],l.map(function(r){return[esc(r.t),esc(r.type||""),esc(r.name||""),esc(r.email||""),esc(r.phone||""),'<span style="white-space:normal;display:inline-block;min-width:240px">'+esc(r.msg||"")+'</span>']}),"No records yet.")}
+  if(t===""){h=H+'Overview</h2><div class="stats"><div class="stat"><b>'+l.length+'</b><span>Total records</span></div></div><p class="note">Latest: '+(l[0]?esc(l[0].t):"—")+'. Records are stored in this browser &amp; synced with backend API.</p><p><button class="btn" id="cp">Copy CSV</button> <button class="btn" id="cl">Clear log</button></p>'+tb(["Time","Type","Name","Email","Phone","Details"],l.map(function(r){return[esc(r.t),esc(r.type||""),esc(r.name||""),esc(r.email||""),esc(r.phone||""),'<span style="white-space:normal;display:inline-block;min-width:240px">'+esc(r.msg||"")+'</span>']}),"No records yet.")}
   else if(t==="customers"){
     var cm={},ks=[];l.forEach(function(r){var k=String(r.email||r.phone||"").toLowerCase();if(!k)return;if(!cm[k]){cm[k]={n:r.name,e:r.email,p:r.phone,c:0,ty:r.type};ks.push(k)}cm[k].c++});
     h=H+'Customers</h2>';
-    if(tf){var us=users();h+='<h3>Accounts</h3>'+tb(["Name","Email","Phone","Welcome coupon"],Object.keys(us).map(function(k){return[esc(us[k].name),esc(k),esc(us[k].phone||""),us[k].coupon.used?"Used":"Unused"]}),"No accounts yet.")+'<h3 style="margin-top:28px">Contacts &amp; bookers</h3>'}
+    if(tf){var us=users();h+='<h3>Accounts</h3>'+tb(["Name","Email","Phone","Welcome coupon"],Object.keys(us).map(function(k){return[esc(us[k].name),esc(k),esc(us[k].phone||""),us[k].coupon&&us[k].coupon.used?"Used":"Unused"]}),"No accounts yet.")+'<h3 style="margin-top:28px">Contacts &amp; bookers</h3>'}
     if(mb)h+='<div class="stats"><div class="stat"><b>'+l.length+'</b><span>Members</span></div></div>'+tb(["Time","ID","Name","Phone","Email","Location","Pin","Status"],l.map(function(r){return[esc(r.t),esc(r.id||""),esc(r.name),esc(r.phone||""),esc(r.email),esc(r.loc||""),esc(r.pin||""),esc(r.status||"")]}),"No members yet.");
     else h+=tb(["Name","Email","Phone","Records","Latest type"],ks.map(function(k){var c=cm[k];return[esc(c.n||""),esc(c.e||""),esc(c.p||""),c.c,esc(c.ty||"")]}),"No customers yet.")}
   else if(t==="sales"){h=H+'Sales</h2>';
     if(tf){var bk=l.filter(function(r){return r.type==="Basket booking"}),rev=bk.reduce(function(a,r){return a+(+r.amt||0)},0),ag={};bk.forEach(function(r){if(r.aff){ag[r.aff]=ag[r.aff]||[0,0];ag[r.aff][0]++;ag[r.aff][1]+=+r.amt||0}});
-      h+='<div class="stats"><div class="stat"><b>'+bk.length+'</b><span>Basket bookings</span></div><div class="stat"><b>'+inr(rev)+'</b><span>Basket sales</span></div></div><h3>Basket bookings</h3>'+tb(["Time","Booking","Customer","Phone","Basket","Add-ons","Amount","Affiliate","Payment"],bk.map(function(r){return[esc(r.t),esc(r.id||""),esc(r.name),esc(r.phone||""),'<span style="white-space:normal;display:inline-block;min-width:260px">'+esc(r.basket||r.msg||"")+'</span>',esc(r.add||"—"),inr(+r.amt||0),esc(r.aff||"—"),esc(r.pay||"")]}),"No bookings yet.")+'<h3 style="margin-top:28px">By affiliate</h3>'+tb(["Affiliate","Bookings","Sales"],Object.keys(ag).map(function(k){return[esc(k),ag[k][0],inr(ag[k][1])]}),"No affiliate sales yet.")}
+      h+='<div class="stats"><div class="stat"><b>'+bk.length+'</b><span>Basket bookings</span></div><div class="stat"><b>'+inr(rev)+'</b><span>Basket sales</span></div></div><h3>Basket bookings</h3>'+tb(["Time","Booking","Customer","Phone","Location","Basket","Amount","Status"],bk.map(function(r){
+        var curSt=r.stage||"Booked";
+        var selSt='<select style="min-height:34px;padding:4px 8px;font-size:13px" onchange="updStage(\''+esc(r.id)+'\',this.value)">'+STAGES.map(function(s){return'<option'+(s===curSt?' selected':'')+'>'+s+'</option>'}).join("")+'</select>';
+        return[esc(r.t),esc(r.id||""),esc(r.name),esc(r.phone||""),esc((r.city||"")+" "+(r.pincode||"")),'<span style="white-space:normal;display:inline-block;min-width:220px">'+esc(r.basket||r.msg||"")+'</span>',inr(+r.amt||0),selSt]
+      }),"No bookings yet.")+'<h3 style="margin-top:28px">By affiliate</h3>'+tb(["Affiliate","Bookings","Sales"],Object.keys(ag).map(function(k){return[esc(k),ag[k][0],inr(ag[k][1])]}),"No affiliate sales yet.")}
     else if(mb)h+='<div class="stats"><div class="stat"><b>'+l.length+'</b><span>Memberships</span></div><div class="stat"><b>'+inr(l.length*500)+'</b><span>Fees (₹500 each, COD)</span></div></div>'+tb(["Time","Member ID","Name","Amount","Payment"],l.map(function(r){return[esc(r.t),esc(r.id||""),esc(r.name),inr(+r.amt||500),esc(r.pay||"")]}),"No memberships yet.");
     else{var tc={};l.forEach(function(r){tc[r.type||"Other"]=(tc[r.type||"Other"]||0)+1});h+='<div class="stats"><div class="stat"><b>'+l.length+'</b><span>Enquiries &amp; applications</span></div></div>'+tb(["Type","Count"],Object.keys(tc).map(function(k){return[esc(k),tc[k]]}),"Nothing yet.")+'<p class="note">Sales tracking for '+u.n+' can be added once its pricing is set.</p>'}}
   else{var st=staff(id),af=affs();
@@ -347,39 +393,189 @@ function me(){var e=sg(MK()),u=users()[e];return u?Object.assign({email:e},u):nu
 function putU(e,u){var a=users();a[e]=u;ss(UK(),JSON.stringify(a))}
 function nfs(){var m=me(),a=[];
   if(!m)a.push({t:"🎁 Get ₹500 off",b:"Create a free account and receive a ₹500 welcome coupon for your first Atiris True Foods basket.",c:"Create account",h:"#unit-truefoods-account"});
-  else if(!m.coupon.used)a.push({t:"🎟️ Your ₹500 coupon is ready",b:"Code "+m.coupon.code+" is in your account. It is applied automatically when you book a basket.",c:"Book a basket",h:"#unit-truefoods-svc"});
+  else if(m.coupon&&!m.coupon.used)a.push({t:"🎟️ Your ₹500 coupon is ready",b:"Code "+m.coupon.code+" is in your account. It is applied automatically when you book a basket.",c:"Book a basket",h:"#unit-truefoods-svc"});
   else a.push({t:"✅ Welcome coupon used",b:"Your ₹500 welcome coupon has been applied to a booking. Thank you!",c:"My account",h:"#unit-truefoods-account"});
   a.push({t:"🌿 November launch: 3-month baskets",b:"Family Basket for 4 members: 15 L oil, 500 ml ghee and 500 g honey over three months. Add any extra products as add-ons. Baskets only, no single-product orders.",c:"Book a basket",h:"#unit-truefoods-svc"});
   a.push({t:"📦 Know your products",b:"See T-Oil, T-Ghee and T-Honey with pack sizes and MRP before you book.",c:"View products",h:"#unit-truefoods-products"});
   return a}
 function notif(){document.title="Notifications — Atiris Foundation";
   app.innerHTML='<section class="band hx"><div class="w"><div class="eyebrow">Atiris Foundation</div><h1><em>Notifications</em></h1><p>Offers and updates from across the Atiris businesses.</p></div></section><div class="w pg"><div class="two">'+nfs().map(function(n){return'<div class="box"><h3>'+n.t+'</h3><p>'+n.b+'</p><a class="btn p" href="'+n.h+'">'+n.c+'</a></div>'}).join("")+'</div></div>'+ft("Atiris Foundation")}
-function acctBody(u){var m=me(),tf=u.id==="truefoods",h;
-  if(m)h=(GOK?'<p class="ok" role="status">'+GOK+'</p>':"")+'<div class="two"><div class="box"><h3>Hello, '+esc(m.name)+'</h3><p class="note">'+esc(m.email)+(m.phone?' · '+esc(m.phone):"")+'</p><button class="btn" id="so">Sign out</button></div>'+(tf&&m.coupon?'<div class="box"><h3>🎟️ Welcome coupon</h3><p><b>'+m.coupon.code+'</b> · ₹500 off your first basket</p><p class="ok">'+(m.coupon.used?"Used":"Available — applied automatically at booking")+'</p>'+(m.coupon.used?"":'<a class="btn p" href="#unit-truefoods-svc">Book a basket</a>')+'</div>':'<div class="box"><h3>Your '+esc(u.n)+' account</h3><p>This account works on the '+esc(u.n)+' website only.</p><a class="btn p" href="#unit-'+u.id+'-contact">Contact us</a></div>')+'</div>';
-  else h='<div class="box" style="margin-bottom:16px"><h3>Continue with Google</h3><p class="note">New here? Signing in with Google creates your '+esc(u.n)+' account automatically.</p><div id="gbtn" style="min-height:44px"></div><div class="note" id="gmsg" role="status" aria-live="polite"></div></div><div class="two"><div class="box"><h3>Create account</h3><p>'+(tf?'Register now and get a <b>₹500 welcome coupon</b>.':'Register with '+esc(u.n)+'.')+'</p><form id="rf"><input name="name" placeholder="Full name" required><input name="email" type="email" placeholder="Email" required><input name="phone" placeholder="Phone"><input name="pw" type="password" placeholder="Password (min 6 characters)" minlength="6" required><button class="btn p">'+(tf?'Create account &amp; get ₹500':'Create account')+'</button><div class="ok" id="re"></div></form></div><div class="box"><h3>Sign in</h3><form id="sf"><input name="email" type="email" placeholder="Email" required><input name="pw" type="password" placeholder="Password" required><button class="btn p">Sign in</button><div class="note" id="se"></div></form></div></div><p class="note">Demo: accounts are stored in this browser only, separately for each business. Real accounts need a server.</p>';
-  GOK="";return h}
+
+function renderTracker(currentStage){
+  var idx=STAGES.indexOf(currentStage);
+  if(idx<0)idx=0;
+  return '<div class="trk-wrap"><div style="display:flex;justify-content:space-between;align-items:center"><b style="color:var(--n);font-size:15px">Order Progress</b><span class="chip c2" style="margin:0;font-weight:700">'+esc(STAGES[idx])+'</span></div><div class="trk-steps">'+STAGES.map(function(s,i){
+    var done=i<=idx;
+    return '<div class="trk-step'+(done?' done':'')+'"><div class="trk-dot">'+(done?'✓':(i+1))+'</div><div class="trk-lbl">'+esc(s)+'</div></div>';
+  }).join("")+'</div></div>';
+}
+
+function acctBody(u){
+  var m=me(),tf=u.id==="truefoods";
+  if(m){
+    var myOrders=tf?getLog("truefoods").filter(function(r){
+      return r.type==="Basket booking"&&(r.email===m.email||(m.phone&&r.phone===m.phone));
+    }):[];
+    var ordHtml=myOrders.length?'<div style="margin-top:24px"><h3>My Basket Bookings</h3>'+myOrders.map(function(o){
+      return '<div class="box" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><b>Booking #'+esc(o.id)+'</b><span class="note">'+esc(o.t)+' · <b>'+inr(+o.amt||0)+'</b></span></div><p style="margin:6px 0 0;font-size:14px">'+esc(o.basket||"")+'</p>'+renderTracker(o.stage||"Booked")+'</div>';
+    }).join("")+'</div>':"";
+    var h=(GOK?'<p class="ok" role="status">'+GOK+'</p>':"")+
+      '<div class="two"><div class="box"><h3>Hello, '+esc(m.name)+'</h3><p class="note">'+esc(m.email)+(m.phone?' · '+esc(m.phone):"")+'</p><button class="btn" id="so">Sign out</button></div>'+
+      (tf&&m.coupon?'<div class="box"><h3>🎟️ Welcome coupon</h3><p><b>'+m.coupon.code+'</b> · ₹500 off your first basket</p><p class="ok">'+(m.coupon.used?"Used":"Available — applied automatically at booking")+'</p>'+(m.coupon.used?"":'<a class="btn p" href="#unit-truefoods-svc">Book a basket</a>')+'</div>':
+      '<div class="box"><h3>Your '+esc(u.n)+' account</h3><p>This account is separate for '+esc(u.n)+'.</p><a class="btn p" href="#unit-'+u.id+'-contact">Contact us</a></div>')+
+      '</div>'+ordHtml;
+    GOK="";
+    return h;
+  }
+
+  var isReg=AUTH_MODE==="register";
+  var formHtml=isReg
+    ? '<form id="rf">'+
+        '<label class="note">Full Name<input name="name" placeholder="Full name" required></label>'+
+        '<label class="note">Email Id<input name="email" type="email" placeholder="Email Id" required></label>'+
+        '<label class="note">Mobile Number (10 digits)<input name="phone" inputmode="numeric" placeholder="Mobile Number" required></label>'+
+        '<label class="note">Password<input name="pw" type="password" placeholder="Password (min 6 characters)" minlength="6" required></label>'+
+        (tf?'<div class="note">Register now and get a <b>₹500 welcome coupon</b>.</div>':"")+
+        '<button class="btn p" type="submit">'+(tf?"Register &amp; Get ₹500":"Register Now")+'</button>'+
+        '<div class="ok" id="re"></div>'+
+      '</form>'+
+      '<div class="auth-foot">Already have an account? <button type="button" class="auth-link" id="toLogin">Login Here</button></div>'
+    : '<form id="sf">'+
+        '<label class="note">Mobile Number / Email Id:<input name="idv" placeholder="Mobile Number / Email Id" required></label>'+
+        '<label class="note">Password:<input name="pw" type="password" placeholder="Password" required></label>'+
+        '<div class="auth-row">'+
+          '<label><input type="checkbox" name="rem" checked> Remember me</label>'+
+          '<button type="button" class="auth-link" id="fgp">Forgot Password</button>'+
+        '</div>'+
+        '<button class="btn p" type="submit">Login</button>'+
+        '<div class="note" id="se"></div>'+
+      '</form>'+
+      '<div class="auth-foot">New to '+esc(u.n)+' ? <button type="button" class="auth-link" id="toReg">Register Now.</button></div>';
+
+  return '<div class="auth-card">'+
+    '<div class="auth-hd"><b>🔒 '+esc(u.sn||u.lb)+' - User Login</b><span>'+(isReg?"Register":"Login")+'</span></div>'+
+    '<div class="auth-body">'+
+      '<div id="gbtn" style="min-height:44px"></div>'+
+      '<div class="note" id="gmsg" role="status" aria-live="polite"></div>'+
+      '<div class="or-div"><span>OR</span></div>'+
+      formHtml+
+    '</div>'+
+  '</div>';
+}
+
 function gLoad(cb){if(window.google&&google.accounts&&google.accounts.id)return cb();var t=document.createElement("script");t.src="https://accounts.google.com/gsi/client";t.async=true;t.onload=function(){cb()};t.onerror=function(){cb(1)};document.head.appendChild(t)}
 function gInit(u,rr){var m=document.getElementById("gmsg"),b=document.getElementById("gbtn");if(!b)return;
-  if(!CFG.googleClientId){m.innerHTML="Google sign-in is not configured yet. Set GOOGLE_CLIENT_ID in the server .env and run the auth server (see README-google-login.md).";return}
+  if(!CFG.googleClientId){
+    b.innerHTML='<button type="button" class="g-btn-custom" id="gfallback">G · Google Login</button>';
+    document.getElementById("gfallback").onclick=function(){m.textContent="Set GOOGLE_CLIENT_ID in your server environment variables to enable Google Login."};
+    return;
+  }
   m.textContent="Loading Google…";
   gLoad(function(err){if(err||!window.google){m.textContent="Could not load Google sign-in. Check your connection and try again.";return}
     google.accounts.id.initialize({client_id:CFG.googleClientId,ux_mode:"popup",callback:function(r){m.textContent="Signing you in…";b.style.pointerEvents="none";b.style.opacity=.5;
       fetch(CFG.authApi+"/google",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json"},body:JSON.stringify({credential:r.credential,business:u.id})})
       .then(function(x){return x.json().catch(function(){return{}}).then(function(j){if(!x.ok)throw new Error(j.error||"Sign-in failed. Please try again.");return j})})
-      .then(function(j){var p=j.user,tf=u.id==="truefoods",ex=users()[p.email]||{},rec={name:p.name,picture:p.picture,google:true,phone:ex.phone||"",pw:ex.pw||""};if(tf)rec.coupon=ex.coupon||{code:"WELCOME500",used:!!p.couponUsed};putU(p.email,rec);ss(MK(),p.email);
-        if(j.isNew){var l=getLog(u.id);l.unshift({t:new Date().toLocaleString(),type:"Account created (Google)",name:p.name,email:p.email,msg:tf?"₹500 welcome coupon issued":"Account created"});ss("apex-log-"+u.id,JSON.stringify(l))}
+      .then(function(j){var p=j.user,tf=u.id==="truefoods",ex=users()[p.email]||{},rec={name:p.name,picture:p.picture,google:true,phone:p.phone||ex.phone||"",pw:ex.pw||""};if(tf)rec.coupon=ex.coupon||{code:"WELCOME500",used:!!p.couponUsed};putU(p.email,rec);ss(MK(),p.email);
+        if(j.isNew){var l=getLog(u.id);l.unshift({t:new Date().toLocaleString(),type:"Account created (Google)",name:p.name,email:p.email,phone:rec.phone,msg:tf?"₹500 welcome coupon issued":"Account created"});ss("apex-log-"+u.id,JSON.stringify(l))}
         GOK=(j.isNew?"Welcome, "+esc(p.name)+"! Your account has been created.":"Welcome back, "+esc(p.name)+".");rr()})
       .catch(function(e){m.textContent=e.message||"Sign-in failed.";b.style.pointerEvents="";b.style.opacity=1})}});
-    m.textContent="";google.accounts.id.renderButton(b,{type:"standard",theme:"outline",size:"large",text:"continue_with",shape:"pill",logo_alignment:"left",width:Math.min(320,b.clientWidth||320)})})}
-function acctBind(u){var tf=u.id==="truefoods",rr=function(){navbar();unit(u,"account")};
-  var so=document.getElementById("so");if(so){so.onclick=function(){gOut();ss(MK(),"");rr()};var mm=me();if(mm&&mm.google&&CFG.googleClientId)fetch(CFG.authApi+"/me?business="+u.id,{credentials:"include"}).then(function(x){if(x.status===401){ss(MK(),"");rr()}}).catch(function(){});return}
+    m.textContent="";google.accounts.id.renderButton(b,{type:"standard",theme:"outline",size:"large",text:"continue_with",shape:"pill",logo_alignment:"left",width:Math.min(410,b.clientWidth||360)})})}
+
+function acctBind(u){
+  var tf=u.id==="truefoods",rr=function(){navbar();unit(u,"account")};
+  var so=document.getElementById("so");
+  if(so){
+    so.onclick=function(){gOut();ss(MK(),"");rr()};
+    var mm=me();
+    if(mm&&mm.google&&CFG.googleClientId){
+      fetch(CFG.authApi+"/me?business="+u.id,{credentials:"include"})
+        .then(function(x){if(x.status===401){ss(MK(),"");rr()}})
+        .catch(function(){});
+    }
+    return;
+  }
+
   gInit(u,rr);
-  document.getElementById("rf").onsubmit=function(e){e.preventDefault();var f=new FormData(e.target),em=String(f.get("email")).trim().toLowerCase();
-    if(users()[em]){document.getElementById("re").textContent="An account with this email already exists. Please sign in.";return}
-    var rec={name:f.get("name"),phone:f.get("phone"),pw:f.get("pw")};if(tf)rec.coupon={code:"WELCOME500",used:false};putU(em,rec);ss(MK(),em);
-    var l=getLog(u.id);l.unshift({t:new Date().toLocaleString(),type:"Account created",name:f.get("name"),email:em,phone:f.get("phone"),msg:tf?"₹500 welcome coupon issued":"Account created"});ss("apex-log-"+u.id,JSON.stringify(l));rr()};
-  document.getElementById("sf").onsubmit=function(e){e.preventDefault();var f=new FormData(e.target),em=String(f.get("email")).trim().toLowerCase(),x=users()[em];
-    if(x&&x.pw===f.get("pw")){ss(MK(),em);rr()}else document.getElementById("se").textContent="Incorrect email or password."}}
+
+  var toReg=document.getElementById("toReg");
+  if(toReg)toReg.onclick=function(){AUTH_MODE="register";unit(u,"account")};
+
+  var toLogin=document.getElementById("toLogin");
+  if(toLogin)toLogin.onclick=function(){AUTH_MODE="login";unit(u,"account")};
+
+  var fgp=document.getElementById("fgp");
+  if(fgp){
+    fgp.onclick=function(){
+      var idv=prompt("Enter your registered Email Id or Mobile Number to reset password:");
+      if(!idv)return;
+      var q=idv.trim().toLowerCase(),us=users(),foundKey=null;
+      Object.keys(us).forEach(function(k){
+        if(k.toLowerCase()===q||String(us[k].phone||"").trim()===q)foundKey=k;
+      });
+      var se=document.getElementById("se");
+      if(!foundKey){if(se)se.textContent="No account found with that Mobile Number or Email Id.";return}
+      var np=prompt("Enter a new password (min 6 characters):");
+      if(!np||np.length<6){if(se)se.textContent="Password must be at least 6 characters.";return}
+      us[foundKey].pw=np;
+      putU(foundKey,us[foundKey]);
+      if(se)se.innerHTML='<span class="ok">Password updated. Please log in with your new password.</span>';
+    };
+  }
+
+  var rf=document.getElementById("rf");
+  if(rf){
+    rf.onsubmit=function(e){
+      e.preventDefault();
+      var f=new FormData(e.target);
+      var em=String(f.get("email")).trim().toLowerCase();
+      var ph=String(f.get("phone")).trim();
+      var nm=String(f.get("name")).trim();
+      var pw=String(f.get("pw"));
+      if(users()[em]){
+        document.getElementById("re").textContent="An account with this email already exists. Please log in.";
+        return;
+      }
+      var rec={name:nm,phone:ph,pw:pw};
+      if(tf)rec.coupon={code:"WELCOME500",used:false};
+      putU(em,rec);
+      ss(MK(),em);
+      fetch(CFG.apiBase+"/users/register",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({business:u.id,name:nm,email:em,phone:ph,password:pw})
+      }).catch(function(){});
+      var l=getLog(u.id);
+      l.unshift({t:new Date().toLocaleString(),type:"Account created",name:nm,email:em,phone:ph,msg:tf?"₹500 welcome coupon issued":"Account created"});
+      ss("apex-log-"+u.id,JSON.stringify(l));
+      AUTH_MODE="login";
+      rr();
+    };
+  }
+
+  var sf=document.getElementById("sf");
+  if(sf){
+    sf.onsubmit=function(e){
+      e.preventDefault();
+      var f=new FormData(e.target);
+      var idv=String(f.get("idv")||"").trim().toLowerCase();
+      var pw=String(f.get("pw")||"");
+      var us=users(),matchedEmail=null;
+      Object.keys(us).forEach(function(k){
+        var acc=us[k];
+        if((k.toLowerCase()===idv||String(acc.phone||"").trim().toLowerCase()===idv)&&acc.pw===pw){
+          matchedEmail=k;
+        }
+      });
+      if(matchedEmail){
+        ss(MK(),matchedEmail);
+        rr();
+      }else{
+        document.getElementById("se").textContent="Incorrect Mobile Number / Email Id or password.";
+      }
+    };
+  }
+}
+
 var PI={sun:["oil","#f4c20d","Sunflower","Light, mild-tasting oil for everyday frying, sautéing and cooking."],saf:["oil","#e8a317","Safflower","Neutral-flavour oil that keeps the taste of your recipe in front."],gnd:["oil","#d9822b","Groundnut","Traditional aroma and taste, a favourite for tadka and deep frying."],cow:["ghee","#f5d76e","Cow Ghee","Fragrant, golden ghee for rotis, dal, rice and sweets."],buf:["ghee","#f8e9a8","Buffalo Ghee","Rich, creamy ghee for festive cooking and everyday tadka."],mfl:["honey","#e0951a","Multiflower","Honey from a blend of floral nectars. Great with tea, warm water or on its own."],sfl:["honey","#c8741a","Single Flower","Honey gathered mainly from one flower variety, with a distinct taste."]},AV=[];
 P.forEach(function(p){p.v.forEach(function(v,i){AV.push({id:p.id,v:i,l:p.n+" · "+v[0]})})});
 function lbl(y,tag,nm){return'<rect x="20" y="'+y+'" width="80" height="62" rx="6" fill="#fff"/>'+MARK.replace('<svg ','<svg x="26" y="'+(y+6)+'" width="22" height="22" color="#104d24" ')+'<text x="52" y="'+(y+18)+'" font-family="Arial Black,Arial" font-weight="900" font-size="11" fill="#104d24">ATIRIS</text><text x="52" y="'+(y+26)+'" font-family="Arial" font-size="5.5" letter-spacing="1" font-weight="700" fill="#fbaa13">TRUE FOODS</text><rect x="20" y="'+(y+33)+'" width="80" height="13" fill="#104d24"/><text x="60" y="'+(y+43)+'" text-anchor="middle" font-family="Arial" font-weight="700" font-size="8" fill="#fff">'+tag+'</text><text x="60" y="'+(y+57)+'" text-anchor="middle" font-family="Arial" font-weight="700" font-size="7.5" fill="#104d24">'+nm+'</text>'}
@@ -407,13 +603,112 @@ function bkR(){
   var ad=BK.add.map(function(x,i){var cur=AV.map(function(a,n){return a.id===x.id&&a.v===x.v?n:-1}).filter(function(n){return n>=0})[0];return'<div class="cr"><select style="flex:2" onchange="bkAv('+i+',this.value)">'+AV.map(function(a,n){return'<option value="'+n+'"'+(n===cur?" selected":"")+'>'+a.l+'</option>'}).join("")+'</select><select style="flex:1" onchange="bkAq('+i+',this.value)">'+qo(x.q)+'</select><button class="btn" onclick="bkRm('+i+')">Remove</button></div>'}).join("");
   document.getElementById("bkc").innerHTML='<div class="two">'+oi+'</div><div class="two" style="margin-top:12px">'+L("Ghee · 500 ml","bkSet(\'gh\',this.value)")+ob(lst("Ghee"),BK.gh)+'</select></label>'+L("Honey · 500 g","bkSet(\'ho\',this.value)")+ob(lst("Honey"),BK.ho)+'</select></label></div><h3 style="margin:22px 0 4px;color:var(--n)">Add-ons <span class="note">(paid additionally)</span></h3>'+ad+'<button class="btn" onclick="bkAdd()">+ Add-on product</button>';
   var p=bkP(),m=me(),R2=function(n,q,pr){return'<tr><td>'+n+'</td><td>'+q+'</td><td>'+ps(pr)+'</td></tr>'};
-  var cp=m?(m.coupon.used?'<p class="note">Welcome coupon already used.</p>':'<label class="note"><input type="checkbox" style="width:auto;min-height:0" '+(CP.a?"checked":"")+' onchange="CP.a=this.checked;bkR()"> Apply ₹500 welcome coupon (WELCOME500)</label>'):'<p class="note">🎁 <a href="#unit-truefoods-account" style="text-decoration:underline">Create an account</a> to get a ₹500 welcome coupon.</p>';
+  var cp=m?(m.coupon&&m.coupon.used?'<p class="note">Welcome coupon already used.</p>':'<label class="note"><input type="checkbox" style="width:auto;min-height:0" '+(CP.a?"checked":"")+' onchange="CP.a=this.checked;bkR()"> Apply ₹500 welcome coupon (WELCOME500)</label>'):'<p class="note">🎁 <a href="#unit-truefoods-account" style="text-decoration:underline">Create an account</a> to get a ₹500 welcome coupon.</p>';
   document.getElementById("bks").innerHTML='<h3>Your 3-month basket</h3><div class="tw"><table><tr><th>Item</th><th>Qty</th><th>MRP</th></tr>'+BK.o.map(function(id,k){return R2(PM[id].n+" (month "+(k+1)+")","5 L",PM[id].v[1][1])}).join("")+R2(PM[BK.gh].n,"500 ml",p.g)+R2(PM[BK.ho].n,"500 g",p.h)+BK.add.map(function(x){return R2("Add-on: "+PM[x.id].n+" "+PM[x.id].v[x.v][0],"× "+x.q,PM[x.id].v[x.v][1]*x.q)}).join("")+(p.c?'<tr><td>Welcome coupon</td><td></td><td>−'+inr(p.c)+'</td></tr>':"")+'<tr><th>Total</th><th></th><th>'+inr(p.n)+'</th></tr></table></div>'+cp+'<p class="note"><b>Supply plan:</b> '+MO.map(function(x,k){return x+' — '+PM[BK.o[k]].n+' 5 L'+(k===0?" + ghee, honey"+(BK.add.length?" + add-ons":""):"")}).join(" · ")+'</p>'}
 function bkTxt(){var p=bkP(),a=AF();return"Family Basket: oil "+BK.o.map(function(i){return PM[i].n}).join(" + ")+" (3×5 L), "+PM[BK.gh].n+" 500 ml, "+PM[BK.ho].n+" 500 g"+(BK.add.length?" · Add-ons: "+BK.add.map(function(x){return PM[x.id].n+" "+PM[x.id].v[x.v][0]+" ×"+x.q}).join(", "):"")+(a?" · Affiliate "+a.c+" −"+a.p+"%":"")+(p.c?" · coupon −"+inr(p.c):"")+" · Total "+inr(p.n)}
-function bkInit(){var m=me();CP.a=!!(m&&!m.coupon.used);bkR();var f=document.getElementById("bf");if(m){f.name.value=m.name;f.email.value=m.email;f.phone.value=m.phone||""}
-  f.onsubmit=function(e){e.preventDefault();var d=new FormData(e.target),oid="TF"+String(Date.now()).slice(-6),p=bkP(),a=AF(),r={t:new Date().toLocaleString(),type:"Basket booking",id:oid,name:d.get("name"),email:d.get("email"),phone:d.get("phone"),amt:Math.round(p.n),aff:a?a.c:"",add:BK.add.length?BK.add.map(function(x){return PM[x.id].n+" "+PM[x.id].v[x.v][0]+" ×"+x.q}).join(", "):"",pay:d.get("pay"),basket:bkTxt(),msg:"#"+oid+" · "+bkTxt()+" · "+d.get("addr")+" · "+d.get("pay")},l=getLog("truefoods");l.unshift(r);ss("apex-log-truefoods",JSON.stringify(l));
-    var u=me();if(CP.a&&u){u.coupon.used=true;var em=u.email;delete u.email;putU(em,u)}
-    e.target.outerHTML='<h3>Basket booked ✓</h3><p>Thank you! Booking number <b>'+oid+'</b>. Total <b>'+inr(p.n)+'</b>. Our team will call you to confirm your 3-month delivery schedule.</p>';navbar()}}
+
+function isServiceableLocal(pin){
+  if(!/^\d{6}$/.test(pin))return false;
+  var prefix=parseInt(pin.slice(0,3),10);
+  return prefix>=500 && prefix<=509;
+}
+function checkServiceability(pin,box,btn){
+  if(!/^\d{6}$/.test(pin)){box.innerHTML="";btn.disabled=false;return}
+  fetch(CFG.apiBase+"/serviceability?pincode="+encodeURIComponent(pin))
+    .then(function(r){if(!r.ok)throw new Error();return r.json()})
+    .then(function(d){applyServiceabilityUI(d.serviceable,box,btn)})
+    .catch(function(){applyServiceabilityUI(isServiceableLocal(pin),box,btn)});
+}
+function applyServiceabilityUI(ok,box,btn){
+  if(ok){
+    box.innerHTML='<div class="ok-box">✓ Deliverable to your location</div>';
+    btn.disabled=false;
+  }else{
+    box.innerHTML='<div class="err-box">not serviceable in your location yet</div>';
+    btn.disabled=true;
+  }
+}
+
+function bkInit(){
+  var m=me();CP.a=!!(m&&m.coupon&&!m.coupon.used);bkR();
+  var f=document.getElementById("bf"),locBtn=document.getElementById("bkloc"),locMsg=document.getElementById("bklocmsg"),srvBox=document.getElementById("bksrv"),subBtn=document.getElementById("bksub");
+  if(m){
+    f.name.value=m.name||"";
+    f.email.value=m.email||"";
+    if(m.phone){
+      f.phone.value=m.phone;
+      f.phone.readOnly=true;
+    }
+  }
+  f.pincode.addEventListener("input",function(){
+    var v=f.pincode.value.trim();
+    if(v.length===6)checkServiceability(v,srvBox,subBtn);
+    else{srvBox.innerHTML="";subBtn.disabled=false;}
+  });
+  locBtn.onclick=function(){
+    if(!navigator.geolocation){locMsg.textContent="Geolocation is not supported by your browser.";return}
+    locMsg.textContent="Detecting your location…";
+    navigator.geolocation.getCurrentPosition(function(pos){
+      var lat=pos.coords.latitude,lon=pos.coords.longitude;
+      fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat="+lat+"&lon="+lon)
+        .then(function(r){return r.json()})
+        .then(function(data){
+          var a=data.address||{};
+          var pin=(a.postcode||"").replace(/\D/g,"").slice(0,6);
+          var city=a.city||a.town||a.village||a.suburb||a.state_district||"";
+          var state=a.state||"";
+          if(pin)f.pincode.value=pin;
+          if(city)f.city.value=city;
+          if(state)f.state.value=state;
+          locMsg.textContent="Location detected ✓";
+          if(pin)checkServiceability(pin,srvBox,subBtn);
+        })
+        .catch(function(){locMsg.textContent="Could not resolve address automatically. Please enter Pincode, City & State."});
+    },function(){
+      locMsg.textContent="Location permission denied. Please enter Pincode, City & State manually.";
+    },{enableHighAccuracy:true,timeout:10000});
+  };
+
+  f.onsubmit=function(e){
+    e.preventDefault();
+    var d=new FormData(e.target),pin=String(d.get("pincode")||"").trim();
+    if(!isServiceableLocal(pin) && subBtn.disabled){
+      srvBox.innerHTML='<div class="err-box">not serviceable in your location yet</div>';
+      return;
+    }
+    var oid="TF"+String(Date.now()).slice(-6),p=bkP(),a=AF();
+    var fullAddr=d.get("addr")+", "+d.get("city")+", "+d.get("state")+" - "+pin;
+    var r={
+      t:new Date().toLocaleString(),
+      type:"Basket booking",
+      id:oid,
+      name:d.get("name"),
+      email:d.get("email"),
+      phone:d.get("phone"),
+      pincode:pin,
+      city:d.get("city"),
+      state:d.get("state"),
+      amt:Math.round(p.n),
+      aff:a?a.c:"",
+      add:BK.add.length?BK.add.map(function(x){return PM[x.id].n+" "+PM[x.id].v[x.v][0]+" ×"+x.q}).join(", "):"",
+      pay:d.get("pay"),
+      stage:"Booked",
+      basket:bkTxt(),
+      msg:"#"+oid+" · "+bkTxt()+" · "+fullAddr+" · "+d.get("pay")
+    };
+    var l=getLog("truefoods");l.unshift(r);ss("apex-log-truefoods",JSON.stringify(l));
+    fetch(CFG.apiBase+"/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(r)}).catch(function(){});
+    var u=me();
+    if(u){
+      if(!u.phone && d.get("phone"))u.phone=d.get("phone");
+      if(CP.a && u.coupon)u.coupon.used=true;
+      var em=u.email;delete u.email;putU(em,u);
+    }
+    e.target.outerHTML='<div><h3>Basket booked ✓</h3><p>Booking number <b>'+oid+'</b> · Total <b>'+inr(p.n)+'</b></p>'+renderTracker("Booked")+'<p class="note" style="margin-top:12px">You can view live status updates anytime in <b>My account</b>.</p></div>';
+    navbar();
+  };
+}
+
 function prodPage(){var sec=[["Edible Oils","T-Oil","Everyday cooking oils in 1 L and 5 L packs."],["Ghee","T-Ghee","Cow and buffalo ghee in a 500 ml jar."],["Honey","T-Honey","Multiflower and single flower honey in a 500 g bottle."]];
   return sec.map(function(s){return'<h2 style="margin-top:28px">'+s[1]+'</h2><p class="sub">'+s[2]+'</p><div class="grid">'+P.filter(function(p){return p.c===s[0]}).map(function(p){var q=PI[p.id];return'<div class="pc"><div class="pi">'+pimg(q[0],p.id)+'</div><h3>'+p.n+'</h3><span class="note">'+s[1]+' · '+p.c+'</span><p style="margin:0">'+q[3]+'</p>'+p.v.map(function(v){return'<div><b>'+v[0]+'</b> · MRP '+ps(v[1])+'</div>'}).join("")+'<p class="note" style="margin:4px 0 0">Store in a cool, dry place away from direct sunlight.</p><span class="chip c2">'+(p.c==="Edible Oils"?"5 L pack: choose in basket":"In every basket")+'</span></div>'}).join("")+'</div>'}).join("")}
 function unit(u,pg){
@@ -423,13 +718,13 @@ function unit(u,pg){
   function hd(h,p,bt,c){return'<section class="band uhero'+(c?' sm':'')+'"><div class="w"><div><div class="eyebrow">0'+(i+1)+' · Atiris Foundation</div><h1>'+h+'</h1><p>'+p+'</p>'+bt+'</div>'+(c?'':art(id))+'</div></section>'}
   if(pg==="why")body=hd("Why "+u.n,u.t+".","",1)+'<div class="w pg">'+(WY[id]||WY.d).map(function(x,k){return'<div class="row"><b>0'+(k+1)+'</b><div><h3>'+x[0]+'</h3><p>'+x[1]+'</p></div></div>'}).join("")+(sh?tfwhy():"")+'</div>';
   else if(pg==="contact")body=hd("Contact us","We would love to hear from you.","",1)+'<div class="w pg"><div class="two"><div class="box">'+fm(id,["General enquiry","Feedback","Partnership"],"Send to "+u.n)+'</div><div class="box"><h3>Reach '+u.n+'</h3><p>hello@atirisfoundation.example<br>+91 40 0000 0000<br>Hyderabad, India</p><p class="note">Every message is logged in this business’s own data record.</p></div></div></div>';
-  else if(pg==="account")body=hd("My account",sh?"Create an account to receive your ₹500 coupon and book baskets faster.":"Sign in or create your "+u.n+" account.","",1)+'<div class="w pg">'+acctBody(u)+'</div>';
+  else if(pg==="account")body=hd("My account",sh?"Create an account to receive your ₹500 coupon and track your basket status.":"Sign in or create your "+u.n+" account.","",1)+'<div class="w pg">'+acctBody(u)+'</div>';
   else if(pg==="partners")body=hd("Partners",u.n+": partner programmes launching soon. Mail us to get the details.",'<a class="btn a" href="mailto:hello@atirisfoundation.example?subject='+encodeURIComponent("Partnership enquiry - "+u.n)+'">Mail us</a>',1)+'<div class="w pg">'+partBody(u)+'</div>';
   else if(pg==="careers")body=hd("Careers",u.n+(sh?": we are hiring a Social Media Executive, a Category Manager and a Sales Consultant.":": join the team."),"",1)+'<div class="w pg">'+carBody(u)+'</div>';
   else if(pg==="products"&&sh){
     body=hd("Our products","T-Oil, T-Ghee and T-Honey: pack sizes and MRP. Available only through 3-month baskets.",'<a class="btn a" href="'+b+'-svc">Book a basket</a>',1)+'<div class="w pg">'+afBanner()+prodPage()+'<p class="note">All prices are MRP. Products are supplied through the Family Basket, with add-ons for extra quantity. Product details are sample text; send final copy to replace it.</p></div>'}
   else if((pg==="svc"||pg==="cart")&&sh){
-    body=hd("Book your Family Basket","November launch. Baskets only — no single-product orders. We supply for three months.","",1)+'<div class="w pg">'+afBanner()+'<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">'+[["oil","sun","T-Oil","15 L · 3 × 5 L packs"],["ghee","cow","T-Ghee","500 ml jar"],["honey","mfl","T-Honey","500 g bottle"]].map(function(x){return'<div class="pc"><div class="pi">'+pimg(x[0],x[1])+'</div><h3>'+x[2]+'</h3><span class="note">'+x[3]+'</span></div>'}).join("")+'</div><h2 style="margin-top:36px">Family Basket · 4 members</h2><p class="sub">15 L oil (choose each 5 L pack), 500 ml ghee and 500 g honey, supplied over three months. Need more? Add any product as an add-on.</p><div id="bkc"></div><div class="two" style="margin-top:20px"><div class="box" id="bks"></div><div class="box"><h3>Book this basket</h3><form id="bf"><input name="name" placeholder="Full name" required><input name="phone" placeholder="Phone" required><input name="email" type="email" placeholder="Email"><textarea name="addr" rows="3" placeholder="Delivery address" required></textarea><select name="pay"><option>Pay in full at start</option><option>Pay monthly on delivery</option></select><button class="btn p">Book basket</button></form><p class="note">All prices are MRP. Add-ons are charged in addition to the basket. Create an account to get a ₹500 welcome coupon.</p></div></div></div>';
+    body=hd("Book your Family Basket","November launch. Baskets only — no single-product orders. We supply for three months.","",1)+'<div class="w pg">'+afBanner()+'<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">'+[["oil","sun","T-Oil","15 L · 3 × 5 L packs"],["ghee","cow","T-Ghee","500 ml jar"],["honey","mfl","T-Honey","500 g bottle"]].map(function(x){return'<div class="pc"><div class="pi">'+pimg(x[0],x[1])+'</div><h3>'+x[2]+'</h3><span class="note">'+x[3]+'</span></div>'}).join("")+'</div><h2 style="margin-top:36px">Family Basket · 4 members</h2><p class="sub">15 L oil (choose each 5 L pack), 500 ml ghee and 500 g honey, supplied over three months. Need more? Add any product as an add-on.</p><div id="bkc"></div><div class="two" style="margin-top:20px"><div class="box" id="bks"></div><div class="box"><h3>Book this basket</h3><form id="bf"><input name="name" placeholder="Full name" required><input name="phone" inputmode="numeric" placeholder="Mobile number (10 digits)" required><input name="email" type="email" placeholder="Email"><button type="button" class="btn" id="bkloc">📍 Use my live location</button><div class="note" id="bklocmsg"></div><div class="three"><input name="pincode" inputmode="numeric" maxlength="6" placeholder="Pincode" required><input name="city" placeholder="City" required><input name="state" placeholder="State" required></div><div id="bksrv"></div><textarea name="addr" rows="2" placeholder="House / Flat no., Street / Area" required></textarea><select name="pay"><option>Pay in full at start</option><option>Pay monthly on delivery</option></select><button class="btn p" id="bksub">Book basket</button></form><p class="note">All prices are MRP. Add-ons are charged in addition to the basket. Create an account to get a ₹500 welcome coupon.</p></div></div></div>';
     tail="bask"}
   else if(pg==="svc"){
     var cards=sv?sv.map(function(x,k){return'<div class="box"><span class="bd">0'+(k+1)+'</span><h3>'+x[0]+'</h3><p>'+x[1]+'</p><p>'+x[2].map(function(c){return'<span class="chip c2">'+c+'</span>'}).join("")+'</p><button class="btn p" onclick="pick(\''+x[0]+'\')">'+(id==="education"?"Register / Enquire":"Enquire")+'</button></div>'}).join(""):u.s.map(function(x,k){return'<div class="box"><span class="bd">0'+(k+1)+'</span><h3>'+x+'</h3><p>Delivered by '+u.n+' to the standards of Atiris Foundation.</p></div>'}).join("");
