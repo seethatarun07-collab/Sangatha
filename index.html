@@ -5,64 +5,168 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Atiris Foundation — 7 businesses, one vision</title>
 <style>
-:root{--n:#03215D;--w:#fff;--k:#0a0a0a;--hl:#fff;--ac:#0a0a0a;--ac2:rgba(255,255,255,.7);--tx:#0a0a0a;--mu:rgba(10,10,10,.62);--bd:rgba(3,33,93,.16);--soft:rgba(3,33,93,.06);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+:root{
+  --n:#03215D;
+  --w:#fff;
+  --k:#0a0a0a;
+  --hl:#fff;
+  --ac:#0a0a0a;
+  --ac2:rgba(255,255,255,.72);
+  --tx:#0a0a0a;
+  --mu:rgba(10,10,10,.64);
+  --bd:rgba(3,33,93,.16);
+  --soft:rgba(3,33,93,.06);
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px)
+}
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px)
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--w);color:var(--tx);font:16px/1.6 "Helvetica Neue",Arial,system-ui,sans-serif}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#fff;z-index:10}
+body{
+  margin:0;
+  background:radial-gradient(1000px 520px at 100% 0,var(--soft),transparent 62%),radial-gradient(800px 520px at 0 100%,var(--soft),transparent 62%),var(--w) fixed;
+  color:var(--tx);
+  font:16px/1.6 "Helvetica Neue",Arial,system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0 0 auto;
+  height:env(safe-area-inset-top,0px);
+  background:#fff;
+  z-index:12
+}
 a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
 .w{max-width:1160px;margin:0 auto;padding:0 24px}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:#fff;border-bottom:1px solid var(--bd)}
-header .w{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:8px 12px;flex-wrap:wrap}
-.lg{display:flex;align-items:center;gap:12px;color:var(--n)}.lg svg{height:38px;width:auto;flex:none}.lg .tx{display:flex;flex-direction:column}.lg b{font:900 24px/1 "Arial Black","Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em}.lg .sl{font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-top:5px;white-space:nowrap}
 
-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-left:auto}
-body.unit header .w{justify-content:space-between}
-body.unit nav.internal-right-menu{margin-left:auto;justify-content:flex-end}
+/* Header & Navigation */
+header{
+  position:sticky;
+  top:env(safe-area-inset-top,0px);
+  z-index:11;
+  background:#fff;
+  border-bottom:1px solid var(--bd)
+}
+header .w{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  min-height:66px;
+  gap:10px 14px
+}
+.lg{display:flex;align-items:center;gap:12px;color:var(--n);flex:none}
+.lg svg{height:38px;width:auto;flex:none}
+.lg .tx{display:flex;flex-direction:column}
+.lg b{font:900 24px/1 "Arial Black","Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em}
+.lg .sl{font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-top:5px;white-space:nowrap}
 
-/* Non-laptop (<= 1024px) sidebar toggle & drawer (inspired by last pic) */
-.mob-menu-btn{display:none;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;border:1px solid var(--bd);background:transparent;color:var(--n);cursor:pointer;flex:none}
+nav.desktop-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-left:auto}
+body.unit nav.desktop-nav{margin-left:auto;justify-content:flex-end}
+
+/* Two-bar menu icon strictly for non-laptop screens (< 1024px) */
+.mob-menu-btn{
+  display:none;
+  align-items:center;
+  justify-content:center;
+  width:42px;
+  height:42px;
+  padding:0;
+  border:1px solid var(--bd);
+  border-radius:10px;
+  background:#fff;
+  color:var(--n);
+  cursor:pointer;
+  flex:none;
+  transition:background .2s,color .2s,border-color .2s
+}
 .mob-menu-btn:hover{background:var(--soft)}
-body.unit .mob-menu-btn{color:#fff;border-color:rgba(255,255,255,.35)}
-body.unit .mob-menu-btn:hover{background:rgba(255,255,255,.12)}
-.mob-menu-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mob-menu-btn svg{width:22px;height:22px;display:block}
+body.unit .mob-menu-btn{
+  background:rgba(255,255,255,.1);
+  color:#fff;
+  border-color:rgba(255,255,255,.32)
+}
+body.unit .mob-menu-btn:hover{background:rgba(255,255,255,.2)}
 
-.drawer-backdrop{position:fixed;inset:0;z-index:45;background:rgba(10,10,10,.55);display:none;opacity:0;transition:opacity .2s}
-.drawer-backdrop.open{display:block;opacity:1}
-.side-drawer{position:fixed;top:0;right:-320px;width:min(300px,85vw);height:100vh;z-index:50;background:#fff;color:var(--tx);box-shadow:-12px 0 36px rgba(0,0,0,.25);display:flex;flex-direction:column;transition:right .25s ease;padding:20px}
-.side-drawer.open{right:0}
-.side-drawer-hd{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--bd);margin-bottom:14px}
-.side-drawer-hd b{color:var(--n);font-size:16px}
-.side-drawer-close{width:34px;height:34px;border-radius:999px;border:1px solid var(--bd);background:#fff;color:var(--n);font-size:20px;cursor:pointer;display:grid;place-items:center}
-.side-drawer-links{display:flex;flex-direction:column;gap:8px;overflow-y:auto}
-.side-drawer-links a,.side-drawer-links button{width:100%;justify-content:flex-start;text-align:left}
+.mob-drawer{
+  display:none;
+  border-top:1px solid var(--bd);
+  background:#fff;
+  padding:14px 24px 20px
+}
+.mob-drawer.open{display:block}
+body.unit .mob-drawer{
+  background:var(--n);
+  color:#fff;
+  border-top-color:rgba(255,255,255,.18)
+}
+.mob-drawer-list{display:flex;flex-direction:column;gap:8px}
+.mob-drawer-list .btn,.mob-drawer-list a{width:100%;justify-content:flex-start}
 
-@media(max-width:1024px){
-  header nav{display:none !important}
+@media(max-width:1023px){
+  nav.desktop-nav{display:none}
   .mob-menu-btn{display:inline-flex}
 }
-@media(min-width:1025px){
-  .drawer-backdrop,.side-drawer{display:none !important}
+@media(min-width:1024px){
+  .mob-menu-btn,.mob-drawer{display:none!important}
 }
 
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;border:1px solid var(--n);background:#fff;color:var(--n);padding:0 20px;border-radius:2px;font:700 14px "Helvetica Neue",Arial,sans-serif;letter-spacing:.03em;cursor:pointer}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:42px;
+  border:1px solid var(--n);
+  background:#fff;
+  color:var(--n);
+  padding:0 18px;
+  border-radius:2px;
+  font:700 14px/1.2 "Helvetica Neue",Arial,sans-serif;
+  letter-spacing:.03em;
+  cursor:pointer;
+  transition:background .2s,color .2s,border-color .2s
+}
+.btn:hover{background:var(--soft)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .btn.p{background:var(--n);color:#fff}
+.btn.p:hover{opacity:.94}
 .btn.a{background:var(--hl);border-color:var(--hl);color:var(--n)}
 .btn.o{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
-.band{background:var(--n);color:#fff}
+.btn.o:hover{background:rgba(255,255,255,.12)}
+.btn.on{background:var(--n);color:#fff}
+body.unit nav .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.55);border-radius:999px}
+body.unit nav .btn:hover{background:rgba(255,255,255,.14)}
+body.unit nav .btn.p{background:var(--hl);color:var(--n);border-color:var(--hl)}
+body.unit nav .btn.on{background:#fff;color:var(--n);border-color:#fff}
+body.unit .btn,body.unit .chips a{border-radius:999px}
+body.unit input,body.unit select,body.unit textarea{border-radius:14px}
+
+.band{
+  position:relative;
+  overflow:hidden;
+  background:radial-gradient(900px 440px at 90% -15%,rgba(255,255,255,.22),transparent 62%),radial-gradient(760px 460px at -5% 115%,rgba(0,0,0,.42),transparent 66%),linear-gradient(135deg,rgba(255,255,255,.07),rgba(0,0,0,.2)),var(--n);
+  color:#fff
+}
+.band>.w{position:relative;z-index:1}
 .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ac2);font-weight:700;margin-bottom:14px}
 .hero .w,.uhero .w{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding-top:72px;padding-bottom:72px}
 h1{font-size:clamp(36px,5.4vw,64px);line-height:1.05;font-weight:300;letter-spacing:-.02em;margin:0 0 18px}
 h1 em{font-style:normal;font-weight:800;border-bottom:4px solid var(--hl)}
-.band p{color:rgba(255,255,255,.78);font-size:18px;max-width:54ch;margin:0 0 26px}
+.band p{color:rgba(255,255,255,.8);font-size:18px;max-width:56ch;margin:0 0 26px}
 .hero svg,.uhero svg{width:100%;max-width:440px;justify-self:center}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:28px;margin:48px 0 8px}
 .stat{border-top:3px solid var(--n);padding-top:12px}
 .stat b{display:block;font-size:44px;font-weight:300;color:var(--n);line-height:1.1}
 .stat span{color:var(--mu);font-size:14px}
-h2{font-size:clamp(26px,3.5vw,38px);font-weight:300;letter-spacing:-.01em;color:var(--n);margin:72px 0 8px}
-.sub{color:var(--mu);margin:0 0 24px}
+h2{font-size:clamp(26px,3.5vw,38px);font-weight:300;letter-spacing:-.01em;color:var(--n);margin:64px 0 8px}
+.sub{color:var(--mu);margin:0 0 24px;max-width:66ch}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
 .card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--bd);padding:22px;min-height:240px;transition:background .2s,color .2s}
 .card:hover{background:var(--n);color:#fff;border-color:var(--n)}
@@ -79,7 +183,7 @@ h2{font-size:clamp(26px,3.5vw,38px);font-weight:300;letter-spacing:-.01em;color:
 @media(max-width:640px){.three{grid-template-columns:1fr}}
 .box{background:var(--soft);padding:26px;border-radius:26px}
 .box h3{margin:0 0 6px;color:var(--n)}
-footer{margin-top:80px;background:var(--k);color:rgba(255,255,255,.65);padding:32px 0;font-size:14px}
+footer{margin-top:80px;background:var(--k);color:rgba(255,255,255,.68);padding:32px 0;font-size:14px}
 .ubar{border-bottom:1px solid var(--bd);background:#fff}
 .ubar .w{display:flex;gap:12px;align-items:center;padding-top:10px;padding-bottom:10px}
 .ubar .back{font-weight:700;color:var(--n);white-space:nowrap}
@@ -102,8 +206,6 @@ th,td{text-align:left;padding:10px;border-bottom:1px solid var(--bd);white-space
 .err-box{background:#fdecea;border:1px solid #f5c2c7;color:#842029;padding:12px 14px;border-radius:12px;font-weight:700;font-size:14px;margin:4px 0}
 .ok-box{background:#e8f5e9;border:1px solid #a5d6a7;color:#104d24;padding:10px 14px;border-radius:12px;font-weight:600;font-size:13px;margin:4px 0}
 .login{max-width:420px;margin:64px auto}
-.br{display:grid;grid-template-columns:minmax(110px,190px) 1fr 36px;gap:10px;align-items:center;margin:10px 0;font-size:14px}
-.br i{display:block;height:14px;background:var(--n);min-width:2px}.br:nth-child(odd) i{background:var(--ac)}
 .hx .w{padding-top:64px;padding-bottom:56px}
 .hx h1{max-width:16ch}
 .ex{display:grid;grid-template-columns:minmax(250px,.8fr) 1.4fr;margin-top:48px;border:1px solid rgba(255,255,255,.22)}
@@ -137,13 +239,7 @@ th,td{text-align:left;padding:10px;border-bottom:1px solid var(--bd);white-space
 body.unit::before{background:var(--n)}
 body.unit header{background:var(--n);border-bottom:0}
 body.unit .lg{color:#fff}
-body.unit nav .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.6);border-radius:999px}
-body.unit nav .btn.p{background:var(--hl);color:var(--n);border-color:var(--hl)}
 body.unit footer{background:var(--n)}
-body.unit .btn,body.unit .chips a{border-radius:999px}
-body.unit input,body.unit select,body.unit textarea{border-radius:14px}
-.btn.on{background:var(--n);color:#fff}
-body.unit nav .btn.on{background:#fff;color:var(--n)}
 .pg{padding-top:40px;padding-bottom:8px}
 .uhero.sm .w{grid-template-columns:1fr;padding-top:44px;padding-bottom:44px}
 .uhero.sm h1{font-size:clamp(30px,4.5vw,48px)}
@@ -152,87 +248,114 @@ a.box{display:block;color:var(--tx)}
 .c2{border-color:var(--n);color:var(--n)}
 .pc{border:1px solid var(--bd);border-radius:26px;padding:20px;display:flex;flex-direction:column;gap:8px;background:#fff}
 .pi{background:var(--soft);border-radius:22px;padding:18px;display:grid;place-items:center}.pi svg{height:170px}
-.pc h3{margin:6px 0 0;color:var(--n)}.vs{margin:6px 0}.pr{font-size:24px;color:var(--n)}
-.vp{position:relative;margin-right:6px}.vp input{position:absolute;opacity:0}
-.vp span{display:inline-block;border:1px solid var(--n);padding:6px 14px;border-radius:999px;cursor:pointer;font-size:14px}
-.vp input:checked+span{background:var(--n);color:#fff}
-.cr{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--bd)}.cr h3{margin:0}
-.qt{display:flex;gap:8px;align-items:center}.qt .btn{min-height:34px;padding:0 12px}
+.pc h3{margin:6px 0 0;color:var(--n)}
+.cr{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--bd)}
 .ck{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
 @media(max-width:860px){.ck{grid-template-columns:1fr}}
 
-/* Blinkit-inspired Left Side Category Menu in Products */
-.prod-layout{display:grid;grid-template-columns:250px 1fr;gap:24px;align-items:start;margin-top:20px}
-.cat-sidebar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 76px);background:#fff;border:1px solid var(--bd);border-radius:22px;padding:12px 8px;box-shadow:0 6px 20px rgba(0,0,0,.04)}
-.cat-side-hd{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);padding:4px 12px 10px}
-.cat-side-btn{position:relative;width:100%;display:flex;align-items:center;gap:12px;padding:10px 12px;border:0;background:transparent;border-radius:14px;cursor:pointer;text-align:left;color:var(--tx);font:600 14px/1.25 "Helvetica Neue",Arial,sans-serif;transition:background .18s,color .18s}
-.cat-side-btn:hover{background:var(--soft)}
-.cat-side-btn.active{background:var(--soft);color:var(--n);font-weight:800}
-.cat-side-btn.active::before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:4px;border-radius:0 6px 6px 0;background:var(--n)}
-.cat-thumb{width:42px;height:42px;border-radius:12px;background:#fff;border:1px solid var(--bd);display:grid;place-items:center;flex:none;overflow:hidden}
-.cat-thumb svg{width:30px;height:36px}
-.cat-meta{display:flex;flex-direction:column;min-width:0;flex:1}
-.cat-cnt{font-size:11px;color:var(--mu);font-weight:600;margin-top:2px}
+/* Improved Subscription Journey UI (#2) */
+.sj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.sj-card{background:#fff;border:1px solid var(--bd);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:10px;position:relative;box-shadow:0 4px 16px rgba(16,77,36,.04)}
+.sj-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sj-step{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:999px;background:var(--n);color:#fff;font-weight:800;font-size:14px}
+.sj-tag{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--n);background:var(--soft);padding:4px 10px;border-radius:999px}
+.sj-card h3{margin:0;color:var(--n);font-size:18px}
+.sj-card p{margin:0;color:var(--mu);font-size:14px}
+
+/* Second Reference Pic Inspired Stand-For UI (#3) */
+.sf-board{background:linear-gradient(180deg,#f6f9fc 0%,#eef3f8 100%);border:1px solid var(--bd);border-radius:28px;padding:28px 22px}
+.sf-grid{display:grid;grid-template-columns:repeat(5,minmax(170px,1fr));gap:14px;position:relative;align-items:stretch}
+@media(max-width:1024px){.sf-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
+.sf-col{display:flex;flex-direction:column;align-items:center;text-align:center}
+.sf-badge{width:44px;height:44px;border-radius:50%;background:#fff;border:3px solid var(--n);color:var(--n);display:grid;place-items:center;font-weight:800;font-size:15px;margin-bottom:10px;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.sf-cap{width:100%;height:14px;border-radius:10px 10px 0 0;background:var(--n)}
+.sf-col:nth-child(2) .sf-cap{background:#157347}
+.sf-col:nth-child(3) .sf-cap{background:#0f766e}
+.sf-col:nth-child(4) .sf-cap{background:#164e63}
+.sf-col:nth-child(5) .sf-cap{background:#03215d}
+.sf-body{flex:1;width:100%;background:#fff;border:1px solid var(--bd);border-top:0;border-radius:0 0 18px 18px;padding:16px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;box-shadow:0 6px 18px rgba(0,0,0,.05)}
+.sf-body h3{margin:0;font-size:16px;color:var(--n);line-height:1.25}
+.sf-body p{margin:0;font-size:13px;color:var(--mu);line-height:1.45}
+.sf-num{font-weight:800;font-size:18px;color:var(--n);letter-spacing:.04em}
+
+/* Blinkit-Style Left Side Menu in Products */
+.prod-layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.prod-layout{grid-template-columns:1fr}}
+.blink-sidebar{position:sticky;top:84px;background:#fff;border:1px solid var(--bd);border-radius:20px;padding:12px;box-shadow:0 4px 16px rgba(0,0,0,.04)}
+@media(max-width:860px){.blink-sidebar{position:static;display:flex;overflow-x:auto;gap:8px;padding:10px}}
+.blink-sb-title{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);padding:6px 12px 10px}
+@media(max-width:860px){.blink-sb-title{display:none}}
+.blink-cat-btn{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:11px 12px;
+  margin-bottom:4px;
+  border:0;
+  border-radius:14px;
+  background:transparent;
+  color:var(--tx);
+  text-align:left;
+  font-weight:600;
+  font-size:14px;
+  cursor:pointer;
+  position:relative;
+  transition:background .18s,color .18s
+}
 @media(max-width:860px){
-  .prod-layout{grid-template-columns:1fr;gap:16px}
-  .cat-sidebar{position:static;display:flex;flex-direction:row;overflow-x:auto;gap:8px;padding:10px;border-radius:18px}
-  .cat-side-hd{display:none}
-  .cat-side-btn{width:auto;flex:none;padding:8px 12px;border:1px solid var(--bd);border-radius:999px;background:#fff}
-  .cat-side-btn.active{background:var(--n);color:#fff;border-color:var(--n)}
-  .cat-side-btn.active::before{display:none}
-  .cat-side-btn.active .cat-cnt{color:rgba(255,255,255,.8)}
-  .cat-thumb{width:30px;height:30px;border-radius:999px}
-  .cat-thumb svg{width:20px;height:24px}
+  .blink-cat-btn{width:auto;white-space:nowrap;margin-bottom:0;border:1px solid var(--bd);border-radius:999px;padding:8px 14px}
 }
-
-/* Improved Subscription Journey UI */
-.sub-journey-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin-top:16px}
-.sub-step-card{position:relative;background:#fff;border:1px solid var(--bd);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:8px;box-shadow:0 4px 16px rgba(0,0,0,.03)}
-.sub-step-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.sub-step-badge{display:inline-flex;align-items:center;gap:6px;background:var(--n);color:#fff;font-size:12px;font-weight:800;letter-spacing:.06em;padding:4px 12px;border-radius:999px}
-.sub-step-tag{font-size:12px;font-weight:700;color:var(--n);background:var(--soft);padding:3px 10px;border-radius:999px}
-.sub-step-card h3{margin:4px 0 0;color:var(--n);font-size:18px}
-.sub-step-card p{margin:0;color:var(--mu);font-size:14px}
-
-/* "Why Us / What We Stand For" inspired by 2nd image (image_913f78.png) */
-.stand-track{position:relative;margin-top:24px;padding-top:14px}
-.stand-conn{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;position:relative}
-.stand-col{display:flex;flex-direction:column;align-items:center;position:relative}
-.stand-node{width:46px;height:46px;border-radius:50%;background:#fff;border:3px solid var(--n);color:var(--n);display:grid;place-items:center;font-weight:800;font-size:16px;z-index:2;box-shadow:0 4px 12px rgba(0,0,0,.08)}
-.stand-card{margin-top:14px;width:100%;flex:1;background:#fff;border:1px solid var(--bd);border-radius:20px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.05);display:flex;flex-direction:column;text-align:center}
-.stand-bar{height:10px;background:var(--n)}
-.stand-col:nth-child(2) .stand-bar{background:#1b6b38}
-.stand-col:nth-child(3) .stand-bar{background:#0f5c6e}
-.stand-col:nth-child(4) .stand-bar{background:#d48806}
-.stand-col:nth-child(5) .stand-bar{background:#03215D}
-.stand-body{padding:18px 14px;display:flex;flex-direction:column;flex:1}
-.stand-body h3{margin:0 0 8px;font-size:16px;color:var(--n);line-height:1.3}
-.stand-body p{margin:0 0 14px;font-size:13.5px;color:var(--mu);flex:1}
-.stand-num{font-weight:900;font-size:20px;color:var(--n);letter-spacing:.04em}
-@media(max-width:960px){
-  .stand-conn{grid-template-columns:1fr 1fr}
+.blink-cat-btn:hover{background:var(--soft)}
+.blink-cat-btn.active{background:var(--soft);color:var(--n);font-weight:800}
+.blink-cat-btn.active::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:8px;
+  bottom:8px;
+  width:4px;
+  border-radius:0 4px 4px 0;
+  background:#157347
 }
-@media(max-width:600px){
-  .stand-conn{grid-template-columns:1fr}
-}
+@media(max-width:860px){.blink-cat-btn.active::before{display:none}.blink-cat-btn.active{background:var(--n);color:#fff;border-color:var(--n)}}
+.blink-cat-left{display:flex;align-items:center;gap:10px}
+.blink-cat-ico{width:34px;height:34px;border-radius:10px;background:var(--soft);display:grid;place-items:center;font-size:17px;flex:none}
+.blink-cat-cnt{font-size:12px;font-weight:700;opacity:.72}
 
-/* Articles Section on Landing Page */
-.art-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:18px}
-.art-card{background:#fff;border:1px solid var(--bd);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:transform .2s,box-shadow .2s}
-.art-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.06)}
-.art-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;color:var(--n)}
-.art-card h3{margin:0;font-size:18px;color:var(--n);line-height:1.3}
-.art-card p{margin:0;color:var(--mu);font-size:14px;flex:1}
-.art-link{align-self:flex-start;margin-top:4px;font-weight:700;font-size:13px;color:var(--n);text-decoration:underline;background:none;border:0;padding:0;cursor:pointer}
+/* Articles Strip on True Foods Landing Page (#6) */
+.art-card{background:#fff;border:1px solid var(--bd);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.art-meta{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--n)}
+.art-card h3{margin:0;color:var(--n);font-size:18px;line-height:1.3}
+.art-card p{margin:0;color:var(--mu);font-size:14px}
+.art-full{display:none;margin-top:8px;padding-top:10px;border-top:1px solid var(--bd);font-size:14px;color:var(--tx)}
+.art-card.open .art-full{display:block}
+
+/* Atiris Education Centralized Landing Styling (#9) */
+.edu-hero-card{background:#fff;color:var(--tx);border:1px solid var(--bd);border-radius:24px;padding:24px;box-shadow:0 12px 32px rgba(3,33,93,.18)}
+.edu-bar-track{height:8px;border-radius:999px;background:#eaf2ff;overflow:hidden;margin-top:6px}
+.edu-bar-fill{height:100%;background:#08275f;border-radius:999px}
+.edu-prog-card{background:#fff;border:1px solid var(--bd);border-radius:24px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.edu-badge{display:inline-flex;align-items:center;padding:4px 12px;border-radius:999px;background:#eaf2ff;color:#08275f;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.edu-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px;font-size:14px;color:var(--tx)}
+.edu-list li::before{content:"✓ ";color:#14845b;font-weight:800}
+.edu-faq-item{background:#fff;border:1px solid var(--bd);border-radius:16px;overflow:hidden;margin-bottom:10px}
+.edu-faq-btn{width:100%;padding:16px 20px;background:#fff;border:0;color:#08275f;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;cursor:pointer}
+.edu-faq-ans{display:none;padding:0 20px 16px;color:var(--mu);font-size:14px}
+.edu-faq-item.open .edu-faq-ans{display:block}
+.edu-ok-banner{background:#e8f5e9;border:1px solid #a5d6a7;color:#14845b;border-radius:18px;padding:20px;margin-top:8px}
 
 @media(max-width:860px){.ex{grid-template-columns:1fr}.ex ul{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid rgba(255,255,255,.22)}.ex li{white-space:nowrap;border-bottom:0;border-right:1px solid rgba(255,255,255,.12);padding:12px 16px}#xp{grid-template-columns:1fr;padding:20px}#xp svg{max-width:130px;order:-1}.hx .w{padding-top:44px}}
 @media(max-width:860px){.hero .w,.uhero .w{grid-template-columns:1fr;padding-top:44px;padding-bottom:44px}.hero svg,.uhero svg{max-width:360px}}
-@media(max-width:640px){.w{padding:0 16px}nav .btn{padding:0 12px;font-size:13px;min-height:40px}.lg svg{height:32px}.lg b{font-size:20px}.lg .sl{font-size:9px}.band p{font-size:16px}.grid{grid-template-columns:1fr}.card{min-height:0}.stats{grid-template-columns:1fr 1fr;gap:20px}.stat b{font-size:34px}h2{margin-top:52px}.ubar .w{flex-wrap:wrap}.chips{flex-basis:100%;order:3}.row{grid-template-columns:44px 1fr}.login{margin:28px auto}td:last-child{white-space:normal;min-width:160px}.br{grid-template-columns:100px 1fr 30px}}
+@media(max-width:640px){.w{padding:0 16px}nav .btn{padding:0 12px;font-size:13px;min-height:40px}.lg svg{height:32px}.lg b{font-size:20px}.lg .sl{font-size:9px}.band p{font-size:16px}.grid{grid-template-columns:1fr}.card{min-height:0}.stats{grid-template-columns:1fr 1fr;gap:20px}.stat b{font-size:34px}h2{margin-top:52px}.ubar .w{flex-wrap:wrap}.chips{flex-basis:100%;order:3}.row{grid-template-columns:44px 1fr}.login{margin:28px auto}}
 @media(hover:none){.card:hover{background:#fff;color:var(--tx);border-color:var(--bd)}.card:hover p{color:var(--mu)}.card:hover svg{color:var(--n)}.card:hover small{color:var(--n)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
 .pb{display:grid;place-items:center;width:168px;height:168px;border-radius:50%;background:#fff;color:var(--n);text-align:center;line-height:1.1;box-shadow:0 0 0 10px rgba(255,255,255,.18)}.pb b{font-size:44px}.pb small{font-size:13px;font-weight:700;letter-spacing:.1em}.bf{font-size:34px;margin-bottom:6px}.mh{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center}@media(max-width:700px){.mh{grid-template-columns:1fr}}.step{display:inline-block;background:var(--n);color:#fff;border-radius:999px;padding:2px 12px;font-size:12px;font-weight:700;letter-spacing:.08em;margin-bottom:8px}
 .bell{position:relative;padding:0 14px}.bell svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.bdg{position:absolute;top:-7px;right:-7px;background:#fbaa13;color:#03215D;font-size:11px;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;font-weight:800}
 .rm{background:linear-gradient(180deg,#0d4f99,#04193f);color:#fff}.rm .sc{overflow-x:auto}.rm svg{display:block;width:100%;min-width:860px;height:auto}.rm .pill{display:inline-flex;align-items:center;min-height:52px;padding:0 40px;border-radius:999px;background:#2366b8;color:#fff;font-weight:600;font-size:18px;margin:4px 0 36px}.rm .pill:hover{background:#2f78d4}
+
 .dg{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:20;display:inline-flex;align-items:center;height:54px;padding:0 24px 0 18px;border:0;border-radius:999px;background:#2366b8;color:#fff;font:600 17px "Helvetica Neue",Arial,sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.28);transition:padding .25s}
 body.unit .dg{background:var(--n);box-shadow:0 6px 20px rgba(0,0,0,.28),0 0 0 2px var(--hl)}
 .dg svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -246,7 +369,7 @@ body.unit .dg{background:var(--n);box-shadow:0 6px 20px rgba(0,0,0,.28),0 0 0 2p
 .dgp .btn{margin:0 6px 6px 0}
 
 /* Why Us Interactive Popup Modal */
-.wy-backdrop{position:fixed;inset:0;z-index:60;background:rgba(10,10,10,.62);display:flex;align-items:center;justify-content:center;padding:20px;animation:fi .2s}
+.wy-backdrop{position:fixed;inset:0;z-index:40;background:rgba(10,10,10,.62);display:flex;align-items:center;justify-content:center;padding:20px;animation:fi .2s}
 .wy-modal{position:relative;width:min(640px,100%);max-height:calc(100vh - 40px);overflow-y:auto;background:#fff;color:var(--tx);border:1px solid var(--bd);border-radius:26px;padding:28px;box-shadow:0 20px 54px rgba(0,0,0,.32)}
 .wy-close{position:absolute;top:16px;right:18px;width:36px;height:36px;border-radius:999px;border:1px solid var(--bd);background:#fff;color:var(--n);font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
 .wy-close:hover{background:var(--soft)}
@@ -282,15 +405,12 @@ body.unit .dg{background:var(--n);box-shadow:0 6px 20px rgba(0,0,0,.28),0 0 0 2p
 .trk-step.done .trk-dot{background:#0b3619;color:#fff;border-color:#0b3619;box-shadow:0 3px 10px rgba(11,54,25,.35)}
 .trk-step.done .trk-lbl{color:#0b3619;font-weight:800}
 
-.band{position:relative;overflow:hidden;background:radial-gradient(900px 440px at 90% -15%,rgba(255,255,255,.22),transparent 62%),radial-gradient(760px 460px at -5% 115%,rgba(0,0,0,.42),transparent 66%),linear-gradient(135deg,rgba(255,255,255,.07),rgba(0,0,0,.2)),var(--n)}
-.band>.w{position:relative;z-index:1}
 .bgart{position:absolute;inset:0;z-index:0;pointer-events:none;color:var(--hl)}
 .band .bgart svg{display:block;width:100%;height:100%;max-width:none}
 .bgart .l{fill:none;stroke:currentColor;stroke-width:1.3;opacity:.17}
 .bgart .g{fill:currentColor;opacity:.06}
 .bgart .d{fill:currentColor;opacity:.55}
 .bgart .m{opacity:.09}.bgart .m *{fill:currentColor;stroke:currentColor}
-body{background:radial-gradient(1000px 520px at 100% 0,var(--soft),transparent 62%),radial-gradient(800px 520px at 0 100%,var(--soft),transparent 62%),var(--w) fixed}
 .uhero svg.art.tf{max-width:460px}.art.tf .fl{stroke-dasharray:1 14;animation:fl 1.6s linear infinite}@keyframes fl{to{stroke-dashoffset:-15}}@media(prefers-reduced-motion:reduce){.art.tf .fl{animation:none}}
 </style>
 </head>
@@ -298,23 +418,20 @@ body{background:radial-gradient(1000px 520px at 100% 0,var(--soft),transparent 6
 <header>
   <div class="w">
     <a class="lg" id="lg" href="#home" aria-label="Atiris Foundation home"></a>
-    <nav id="nav"></nav>
-    <button type="button" class="mob-menu-btn" id="mobMenuBtn" aria-label="Open menu" aria-expanded="false" onclick="toggleDrawer(true)">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <rect x="3" y="4" width="18" height="16" rx="3"/>
-        <line x1="9" y1="4" x2="9" y2="20"/>
+    <nav class="desktop-nav" id="nav"></nav>
+    <button type="button" class="mob-menu-btn" id="mob-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mob-drawer" onclick="toggleMobMenu()">
+      <svg id="mob-ico-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+        <line x1="3" y1="8.5" x2="21" y2="8.5"></line>
+        <line x1="3" y1="15.5" x2="21" y2="15.5"></line>
+      </svg>
+      <svg id="mob-ico-close" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+        <line x1="5" y1="5" x2="19" y2="19"></line>
+        <line x1="19" y1="5" x2="5" y2="19"></line>
       </svg>
     </button>
   </div>
+  <div class="mob-drawer" id="mob-drawer" aria-label="Mobile menu"></div>
 </header>
-<div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
-<aside class="side-drawer" id="sideDrawer" aria-label="Navigation menu">
-  <div class="side-drawer-hd">
-    <b id="drawerTitle">Menu</b>
-    <button type="button" class="side-drawer-close" aria-label="Close menu" onclick="toggleDrawer(false)">×</button>
-  </div>
-  <div class="side-drawer-links" id="drawerLinks"></div>
-</aside>
 <main id="app"></main>
 <div id="dg"></div>
 <div id="wy-popup-host"></div>
@@ -323,16 +440,12 @@ body{background:radial-gradient(1000px 520px at 100% 0,var(--soft),transparent 6
 var CFG={googleClientId:window.ATIRIS_GOOGLE_CLIENT_ID||"",authApi:"/api/auth",apiBase:"/api"},GOK="";
 var STAGES=["Booked","Team call","Delivery scheduled","Delivered"];
 var AUTH_MODE="login";
+var MOB_OPEN=false;
 var PROD_CAT="All";
-var ARTICLES=[
-  {id:"a1",tag:"True Foods · Staples",read:"4 min read",title:"Why Everyday Kitchen Staples Deserve Traceability",summary:"Cooking oils, ghee, and honey appear in almost every meal. Here is why consistent sourcing and batch accountability matter for Indian households.",body:"Daily staples form the quiet foundation of family nutrition. Because they are consumed across breakfast, lunch, and dinner, small compromises in sourcing or storage compound over time.\n\nAt Atiris True Foods, we focus on high-volume essentials—T-Oil, T-Ghee, and T-Honey—supplied through structured 3-month family baskets so households get dependable quality without single-item clutter."},
-  {id:"a2",tag:"Foundation · Vision",read:"5 min read",title:"Building Multi-Business Trust Across Seven Ventures",summary:"How independent operational focus and shared governance help Atiris units grow while staying accountable to customers and communities.",summaryShort:"How independent operational focus and shared governance help Atiris units grow.",body:"Running seven distinct businesses—from consulting and education to true foods, sales, health, sports & entertainment, and AMC—requires clarity.\n\nEach Atiris business operates with its own focus and customer journey while sharing core standards of transparency, stewardship, and long-term value creation."},
-  {id:"a3",tag:"Subscriptions · Supply",read:"3 min read",title:"How 3-Month Family Baskets Reduce Reorder Friction",summary:"Planning quarterly kitchen essentials helps families lock in predictable supply and gives local fulfillment teams clearer logistics.",body:"Constantly reordering everyday staples can interrupt busy routines. A 3-month basket model plans your oil packs, ghee, and honey ahead of time with optional add-ons when needed.\n\nThis cadence supports cleaner local stock-holding, clearer delivery schedules, and steady feedback loops after every cycle."}
-];
-
+var EDU_AUD="parents";
 var U=[
 {id:"consultancy",lb:"Consultancy",n:"Atiris Consultancy",sn:"Consultancy",i:"🧭",h:222,t:"Clarity for every decision",d:"A consulting and managed-services business with three distinct consulting models.",s:["Productized Consulting","Customized Consulting","Human Consulting"],k:"Part of Atiris Foundation"},
-{id:"education",lb:"Education",n:"Atiris Education",sn:"Education",i:"🎓",h:205,t:"Learning without limits",d:"Academic tuition for 90%+ outcomes and summer camps for experiential learning.",s:["90%+ Tuitions","Summer Camps"],k:"Part of Atiris Foundation"},
+{id:"education",lb:"Education",n:"Atiris Education",sn:"Education",i:"🎓",h:205,t:"Learn with Purpose. Achieve with Confidence.",d:"Structured, concept-driven academic coaching and personalised mentorship for Grades 6–12.",s:["Foundation & Concept Mastery (Grades 6–10)","Senior Academic & Board / Competitive Excellence (Grades 11–12)"],k:"Part of Atiris Foundation"},
 {id:"truefoods",lb:"True Foods",th:{n:"#104d24",hl:"#fbaa13",ac2:"#fbaa13",soft:"rgba(16,77,36,.08)",bd:"rgba(16,77,36,.2)"},n:"Atiris True Foods",sn:"True Foods",i:"🌿",h:100,t:"True quality, True trust, and True goodness",d:"Trusted, traceable and consistent food products, brought directly to households.",s:["Edible Oils (T-Oil)","Ghee (T-Ghee)","Honey (T-Honey)"],k:"Part of Atiris Foundation"},
 {id:"sales",lb:"Sales",n:"Atiris Sales",sn:"Sales",i:"📈",h:28,t:"Reach that delivers",d:"Sales and distribution that connect products with the customers who need them.",s:["Distribution","Channel partnerships","Customer outreach"],k:"Part of Atiris Foundation"},
 {id:"health",lb:"Infinite Health",n:"Atiris Infinite Health",sn:"Infinite Health",i:"🩺",h:350,t:"Care without limits",d:"Health and wellness services focused on long-term wellbeing.",s:["Healthcare services","Wellness programmes","Preventive care"],k:"Part of Atiris Foundation"},
@@ -353,35 +466,24 @@ function staff(id){var x={};try{x=JSON.parse(sg("staff-"+id)||"{}")}catch(e){}va
 function affs(){try{return JSON.parse(sg("tf-affs")||"{}")}catch(e){return{}}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 var app=document.getElementById("app"),nav=document.getElementById("nav");
+function find(id){return U.filter(function(u){return u.id===id})[0]}function fa(id){return ALL.filter(function(u){return u.id===id})[0]}
 
-function toggleDrawer(open){
-  var dr=document.getElementById("sideDrawer"),bd=document.getElementById("drawerBackdrop"),btn=document.getElementById("mobMenuBtn");
-  if(!dr||!bd)return;
-  dr.classList.toggle("open",!!open);
-  bd.classList.toggle("open",!!open);
-  if(btn)btn.setAttribute("aria-expanded",open?"true":"false");
+function setMobMenu(open){
+  MOB_OPEN=!!open;
+  var dr=document.getElementById("mob-drawer");
+  var btn=document.getElementById("mob-menu-btn");
+  var io=document.getElementById("mob-ico-open");
+  var ic=document.getElementById("mob-ico-close");
+  if(dr)dr.classList.toggle("open",MOB_OPEN);
+  if(btn)btn.setAttribute("aria-expanded",MOB_OPEN?"true":"false");
+  if(io)io.style.display=MOB_OPEN?"none":"block";
+  if(ic)ic.style.display=MOB_OPEN?"block":"none";
 }
+function toggleMobMenu(){setMobMenu(!MOB_OPEN)}
 
 function closeWhyPopup(){
   var h=document.getElementById("wy-popup-host");
   if(h)h.innerHTML="";
-}
-function openArticleModal(id){
-  var artItem=ARTICLES.filter(function(a){return a.id===id})[0];
-  if(!artItem)return;
-  var h=document.getElementById("wy-popup-host");
-  if(!h)return;
-  h.innerHTML='<div class="wy-backdrop" id="wy-bd" role="dialog" aria-modal="true" aria-labelledby="art-m-title">'+
-    '<div class="wy-modal">'+
-      '<button type="button" class="wy-close" aria-label="Close article" onclick="closeWhyPopup()">×</button>'+
-      '<div class="eyebrow" style="color:var(--n)">'+esc(artItem.tag)+' · '+esc(artItem.read)+'</div>'+
-      '<h2 id="art-m-title" style="margin:0 0 12px;font-size:clamp(22px,3vw,30px)">'+esc(artItem.title)+'</h2>'+
-      artItem.body.split("\n\n").map(function(para){return'<p style="margin:0 0 12px;color:var(--tx);font-size:15px">'+esc(para)+'</p>'}).join("")+
-      '<div class="wy-actions"><button type="button" class="btn p" onclick="closeWhyPopup()">Close article</button></div>'+
-    '</div>'+
-  '</div>';
-  var bd=document.getElementById("wy-bd");
-  if(bd)bd.onclick=function(e){if(e.target===bd)closeWhyPopup()};
 }
 function openWhyPopup(){
   var h=document.getElementById("wy-popup-host");
@@ -396,7 +498,6 @@ function openWhyPopup(){
       '<div class="wy-q"><b>2. Does the food I bring home support real health, fair cultivation, and future generations?</b><p>Atiris True Foods stands for true quality, true trust, and true goodness—combining responsible sourcing with non-commercial food cultivation support, medical research backing, and a long-horizon vision for healthy families.</p></div>'+
       '<div class="wy-actions">'+
         '<a class="btn p" href="#unit-truefoods-why" onclick="closeWhyPopup()">Explore Why &amp; Philosophy</a>'+
-        '<a class="btn" href="#unit-truefoods-products" onclick="closeWhyPopup()">View Products</a>'+
         '<button type="button" class="btn" onclick="closeWhyPopup()">Continue browsing</button>'+
       '</div>'+
     '</div>'+
@@ -404,16 +505,13 @@ function openWhyPopup(){
   var bd=document.getElementById("wy-bd");
   if(bd)bd.onclick=function(e){if(e.target===bd)closeWhyPopup()};
 }
-document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeWhyPopup();toggleDrawer(false)}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeWhyPopup();setMobMenu(false)}});
 
-function navbar(){var o="",mLinks="",ca=curAuth();
-  nav.className=LU?"internal-right-menu":"";
+function renderNavItems(isMobile){
+  var o="",ca=curAuth(),cls=isMobile?"btn":"btn";
   if(PR){
-    var backHref=PR==="membership"?"#membership":"#unit-"+PR;
-    o='<a class="btn" href="'+backHref+'">← Website</a>';
-    mLinks+='<a class="btn" href="'+backHref+'" onclick="toggleDrawer(false)">← Website</a>';
-  }
-  else if(LU){
+    o+='<a class="'+cls+'" href="'+(PR==="membership"?"#membership":"#unit-"+PR)+'">← Website</a>';
+  }else if(LU){
     var sh=LU.id==="truefoods";
     var items=[["","Home"]];
     if(sh){
@@ -423,39 +521,41 @@ function navbar(){var o="",mLinks="",ca=curAuth();
       items.push(["why","Why Us"]);
     }
     items.push(["svc",sh?"Baskets":"Services"]);
+    if(LU.id==="education"){
+      o+='<a class="'+cls+(R==="education"?" on":"")+'" href="#education">Education Landing</a>';
+    }
     items.push(["partners","Partners"]);
     items.push(["careers","Careers"]);
     items.push(["contact","Contact Us"]);
     items.forEach(function(x){
       var h=LU.id+(x[0]?"-"+x[0]:"");
       if(sh&&x[0]==="why"){
-        o+='<button type="button" class="btn'+(R==="unit-"+h?" on":"")+'" onclick="openWhyPopup()">'+x[1]+'</button>';
-        mLinks+='<button type="button" class="btn'+(R==="unit-"+h?" on":"")+'" onclick="toggleDrawer(false);openWhyPopup()">'+x[1]+'</button>';
+        o+='<button type="button" class="'+cls+(R==="unit-"+h?" on":"")+'" onclick="setMobMenu(false);openWhyPopup()">'+x[1]+'</button>';
       }else{
-        o+='<a class="btn'+(R==="unit-"+h?" on":"")+'" href="#unit-'+h+'">'+x[1]+'</a>';
-        mLinks+='<a class="btn'+(R==="unit-"+h?" on":"")+'" href="#unit-'+h+'" onclick="toggleDrawer(false)">'+x[1]+'</a>';
+        o+='<a class="'+cls+(R==="unit-"+h?" on":"")+'" href="#unit-'+h+'">'+x[1]+'</a>';
       }
     });
-  }
-  else{
-    [["home","Home"],["membership","Membership"],["businesses","Our Businesses"]].forEach(function(x){
-      o+='<a class="btn'+(R===x[0]?" on":"")+'" href="#'+x[0]+'">'+x[1]+'</a>';
-      mLinks+='<a class="btn'+(R===x[0]?" on":"")+'" href="#'+x[0]+'" onclick="toggleDrawer(false)">'+x[1]+'</a>';
+  }else{
+    [["home","Home"],["education","Atiris Education"],["membership","Membership"],["businesses","Our Businesses"]].forEach(function(x){
+      o+='<a class="'+cls+(R===x[0]?" on":"")+'" href="#'+x[0]+'">'+x[1]+'</a>';
     });
     var n=nfs().length;
-    o+='<a class="btn bell'+(R==="notifications"?" on":"")+'" href="#notifications" aria-label="Notifications ('+n+')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a1.9 1.9 0 0 0 3.4 0"/></svg><span class="bdg">'+n+'</span></a>';
-    mLinks+='<a class="btn'+(R==="notifications"?" on":"")+'" href="#notifications" onclick="toggleDrawer(false)">Notifications ('+n+')</a>';
+    o+='<a class="'+cls+(isMobile?"":" bell")+(R==="notifications"?" on":"")+'" href="#notifications" aria-label="Notifications ('+n+')">'+(isMobile?'Notifications ('+n+')':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a1.9 1.9 0 0 0 3.4 0"/></svg><span class="bdg">'+n+'</span>')+'</a>';
   }
   var own=LU?LU.id===ca:(PR?PR===ca:ca==="membership"),lo=LU?"unit-"+LU.id:(PR&&PR!=="membership"?"unit-"+PR:"home");
   if(ca&&own){
-    o+='<a class="btn" href="#backend-'+ca+'">Backend</a><button class="btn" onclick="setAuth(\'\');location.hash=\''+lo+'\';route()">Log out</button>';
-    mLinks+='<a class="btn" href="#backend-'+ca+'" onclick="toggleDrawer(false)">Backend</a><button class="btn" onclick="toggleDrawer(false);setAuth(\'\');location.hash=\''+lo+'\';route()">Log out</button>';
+    o+='<a class="'+cls+'" href="#backend-'+ca+'">Backend</a><button type="button" class="'+cls+'" onclick="setAuth(\'\');location.hash=\''+lo+'\';route()">Log out</button>';
   }
-  nav.innerHTML=o;
-  var dl=document.getElementById("drawerLinks"),dt=document.getElementById("drawerTitle");
-  if(dl)dl.innerHTML=mLinks;
-  if(dt)dt.textContent=LU?LU.n:(PR?find(PR)?.n||"Menu":"Atiris Foundation");
-  dg()}
+  return o;
+}
+
+function navbar(){
+  nav.className="desktop-nav"+(LU?" internal-right-menu":"");
+  nav.innerHTML=renderNavItems(false);
+  var dr=document.getElementById("mob-drawer");
+  if(dr)dr.innerHTML='<div class="mob-drawer-list">'+renderNavItems(true)+'</div>';
+  dg();
+}
 
 function dgT(k){var o=DG[k];DG.s=0;DG.q=0;DG[k]=o?0:1;dg()}
 function gOut(){if(CFG.googleClientId){try{fetch(CFG.authApi+"/logout",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json"},body:JSON.stringify({business:ak()})}).catch(function(){});window.google&&google.accounts.id.disableAutoSelect()}catch(e){}}}
@@ -463,11 +563,11 @@ function dgOut(){gOut();ss(MK(),"");route()}
 function dgC(){var y=window.scrollY>120;[["dgs","s"],["dgq","q"]].forEach(function(x){var b=document.getElementById(x[0]);if(b)b.classList.toggle("col",y&&!DG[x[1]])})}
 function dg(){var el=document.getElementById("dg");if(!el)return;if(PR||!LU){el.innerHTML="";return}
   var m=me(),tf=LU&&LU.id==="truefoods",h="";
-  h+='<button class="dg r" id="dgs" aria-expanded="'+(DG.s?"true":"false")+'" onclick="dgT(\'s\')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>'+(m?"My account":"Sign in / Register")+'</span></button>';
+  h+='<button type="button" class="dg r" id="dgs" aria-expanded="'+(DG.s?"true":"false")+'" onclick="dgT(\'s\')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>'+(m?"My account":"Sign in / Register")+'</span></button>';
   var ac="#unit-"+LU.id+"-account";
-  if(DG.s)h+='<div class="dgp r" role="dialog" aria-label="Account"><button class="x" aria-label="Close" onclick="dgT(\'s\')">×</button>'+(m?'<h3>Hello, '+esc(m.name)+'</h3><p>'+(tf?(m.coupon&&m.coupon.used?"Your ₹500 welcome coupon has been used.":"🎟️ Your ₹500 welcome coupon <b>"+esc(m.coupon?m.coupon.code:"")+"</b> is ready and applies automatically when you book a basket."):"You are signed in to "+esc(LU.n)+".")+'</p><a class="btn p" href="'+ac+'">My account</a><button class="btn" onclick="dgOut()">Sign out</button>':'<h3>Sign in / Register</h3><p>'+(tf?"🎁 Create a free account and get a <b>₹500 welcome coupon</b> for your first True Foods basket.":"Sign in or create your free "+esc(LU.n)+" account.")+'</p><a class="btn p" href="'+ac+'" onclick="AUTH_MODE=\'register\'">Create account</a><a class="btn" href="'+ac+'" onclick="AUTH_MODE=\'login\'">Sign in</a>')+'</div>';
-  if(tf){h+='<button class="dg l" id="dgq" aria-expanded="'+(DG.q?"true":"false")+'" onclick="dgT(\'q\')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>QTR</span></button>';
-    if(DG.q)h+='<div class="dgp l" role="dialog" aria-label="QTR"><button class="x" aria-label="Close" onclick="dgT(\'q\')">×</button><h3>QTR · Quality, Traceability &amp; Research</h3><div class="it"><i>✅</i><div><b>Quality</b>Uncompromised quality through responsible sourcing and consistent standards.</div></div><div class="it"><i>🔎</i><div><b>Traceability</b>Trusted, traceable and consistent food products, brought directly to households.</div></div><div class="it"><i>🔬</i><div><b>Research Work</b>We support medical research and promote conscious consumption for a healthier generation.</div></div><a class="btn p" href="#unit-truefoods-why">Why True Foods</a> <a class="btn" href="#unit-truefoods-products">Products</a></div>'}
+  if(DG.s)h+='<div class="dgp r" role="dialog" aria-label="Account"><button type="button" class="x" aria-label="Close" onclick="dgT(\'s\')">×</button>'+(m?'<h3>Hello, '+esc(m.name)+'</h3><p>'+(tf?(m.coupon&&m.coupon.used?"Your ₹500 welcome coupon has been used.":"🎟️ Your ₹500 welcome coupon <b>"+esc(m.coupon?m.coupon.code:"")+"</b> is ready and applies automatically when you book a basket."):"You are signed in to "+esc(LU.n)+".")+'</p><a class="btn p" href="'+ac+'">My account</a><button type="button" class="btn" onclick="dgOut()">Sign out</button>':'<h3>Sign in / Register</h3><p>'+(tf?"🎁 Create a free account and get a <b>₹500 welcome coupon</b> for your first True Foods basket.":"Sign in or create your free "+esc(LU.n)+" account.")+'</p><a class="btn p" href="'+ac+'" onclick="AUTH_MODE=\'register\'">Create account</a><a class="btn" href="'+ac+'" onclick="AUTH_MODE=\'login\'">Sign in</a>')+'</div>';
+  if(tf){h+='<button type="button" class="dg l" id="dgq" aria-expanded="'+(DG.q?"true":"false")+'" onclick="dgT(\'q\')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>QTR</span></button>';
+    if(DG.q)h+='<div class="dgp l" role="dialog" aria-label="QTR"><button type="button" class="x" aria-label="Close" onclick="dgT(\'q\')">×</button><h3>QTR · Quality, Traceability &amp; Research</h3><div class="it"><i>✅</i><div><b>Quality</b>Uncompromised quality through responsible sourcing and consistent standards.</div></div><div class="it"><i>🔎</i><div><b>Traceability</b>Trusted, traceable and consistent food products, brought directly to households.</div></div><div class="it"><i>🔬</i><div><b>Research Work</b>We support medical research and promote conscious consumption for a healthier generation.</div></div><a class="btn p" href="#unit-truefoods-why">Why True Foods</a> <a class="btn" href="#unit-truefoods-products">Products</a></div>'}
   el.innerHTML=h;dgC()}
 window.addEventListener("scroll",dgC,{passive:true});
 function gl(i){var o='<svg viewBox="0 0 54 54" aria-hidden="true">';for(var r=0;r<3;r++)for(var c=0;c<3;c++){var a=(r*2+c*3+i)%4===0,m=(r+c+i)%3===0;o+='<rect x="'+(c*19)+'" y="'+(r*19)+'" width="16" height="16" fill="'+'currentColor'+'" opacity="'+(a||m?1:.14)+'"/>'}return o+'</svg>'}
@@ -485,9 +585,9 @@ function tfArt(){var A="#fbaa13",N="#104d24",st=[[80,55,"Source","Verified produ
   return o+'</svg>'}
 function art(id){if(id==="truefoods")return tfArt();return'<svg class="art" viewBox="0 0 240 240" aria-hidden="true">'+(AR[id]||"")+'</svg>'}
 var cur=0;
-function sel(i){cur=i;var u=U[i];document.querySelectorAll(".ex li").forEach(function(l,k){l.classList.toggle("on",k===i)});document.getElementById("xp").innerHTML='<div><div class="eyebrow">0'+(i+1)+' · '+u.lb+'</div><h3>'+u.n+'</h3><p>'+u.t+'. '+u.d+'</p><p>'+u.s.map(function(x){return'<span class="chip">'+x+'</span>'}).join("")+'</p><a class="btn a" href="#unit-'+u.id+'">Visit website →</a></div>'+art(u.id)}
+function sel(i){cur=i;var u=U[i];document.querySelectorAll(".ex li").forEach(function(l,k){l.classList.toggle("on",k===i)});var href=u.id==="education"?"#education":"#unit-"+u.id;document.getElementById("xp").innerHTML='<div><div class="eyebrow">0'+(i+1)+' · '+u.lb+'</div><h3>'+u.n+'</h3><p>'+u.t+' '+u.d+'</p><p>'+u.s.map(function(x){return'<span class="chip">'+x+'</span>'}).join("")+'</p><a class="btn a" href="'+href+'">Visit website →</a></div>'+art(u.id)}
 function cnt(b){var n=+b.dataset.n,sf=b.dataset.s||"",t0=null;function st(t){t0=t0||t;var p=Math.min(1,(t-t0)/1200);b.textContent=Math.round(n*p).toLocaleString()+sf;if(p<1)requestAnimationFrame(st)}requestAnimationFrame(st)}
-var P=[{id:"sun",n:"Sunflower Oil",c:"Edible Oils",v:[["1 L",573.48],["5 L",2867.4]]},{id:"saf",n:"Safflower Oil",c:"Edible Oils",v:[["1 L",509.76],["5 L",2548.8]]},{id:"gnd",n:"Groundnut Oil",c:"Edible Oils",v:[["1 L",509.76],["5 L",2548.8]]},{id:"cow",n:"Cow Ghee",c:"Ghee",v:[["500 ml",1656.72]]},{id:"buf",n:"Buffalo Ghee",c:"Ghee",v:[["500 ml",1656.72]]},{id:"mfl",n:"Multiflower Honey",c:"Honey",v:[["500 g",369.58]]},{id:"sfl",n:"Single Flower Honey",c:"Honey",v:[["500 g",369.58]]}],PM={},tf="All";
+var P=[{id:"sun",n:"Sunflower Oil",c:"Edible Oils",v:[["1 L",573.48],["5 L",2867.4]]},{id:"saf",n:"Safflower Oil",c:"Edible Oils",v:[["1 L",509.76],["5 L",2548.8]]},{id:"gnd",n:"Groundnut Oil",c:"Edible Oils",v:[["1 L",509.76],["5 L",2548.8]]},{id:"cow",n:"Cow Ghee",c:"Ghee",v:[["500 ml",1656.72]]},{id:"buf",n:"Buffalo Ghee",c:"Ghee",v:[["500 ml",1656.72]]},{id:"mfl",n:"Multiflower Honey",c:"Honey",v:[["500 g",369.58]]},{id:"sfl",n:"Single Flower Honey",c:"Honey",v:[["500 g",369.58]]}],PM={};
 P.forEach(function(p){PM[p.id]=p});
 function cc(){return cart.reduce(function(a,x){return a+x.q},0)}
 function save(){ss("atiris-cart",JSON.stringify(cart));navbar()}
@@ -495,10 +595,10 @@ function add(id,v){var x=cart.filter(function(c){return c.p===id&&c.v===v})[0];x
 function qty(i,d){cart[i].q+=d;if(cart[i].q<1)cart.splice(i,1);save();route()}
 function tot(){return cart.reduce(function(a,x){return a+x.q*PM[x.p].v[x.v][1]},0)}
 var SV={consultancy:[["Productized Consulting","Standardized, structured consulting solutions with clearly defined deliverables and packages.",["Fixed scope","Defined deliverables","Faster start"]],["Customized Consulting","Tailor-made consulting solutions designed around your individual requirements.",["Discovery workshop","Bespoke roadmap","Flexible engagement"]],["Human Consulting","Human-led professional expertise, strategic advice and execution support.",["Senior advisors","Strategic guidance","Hands-on execution"]]],
-education:[["90%+ Tuitions","Academic tuition programmes designed to help students achieve 90% and above.",["Structured curriculum","Regular tests","Focused batches"]],["Summer Camps","Educational activities, experiential learning and skill development beyond the classroom.",["Hands-on projects","Skill workshops","Guided activities"]]]};
+education:[["Foundation & Concept Mastery (Grades 6–10)","First-principles coaching in Maths, Science & English with weekly concept audits and batches capped at 12.",["Max 12 / batch","Weekly audits","Board + Olympiad"]],["Senior Academic & Board / Competitive Excellence (Grades 11–12)","Structured Science (PCM/B) and Commerce mentorship with daily doubt clinics and full-syllabus mock reviews.",["PCM/B & Commerce","Daily doubt desk","Mock paper grading"]]]};
 var WY={d:[["Backed by Atiris Foundation","The governance, scale and standards of a trusted group."],["Dedicated team","Specialists focused on what you need."],["Transparent process","Clear steps and honest communication."],["Measured outcomes","Every interaction is tracked and reviewed."]],
 consultancy:[["Three ways to engage","Choose productized packages, customized solutions or human-led advisory."],["Clear deliverables","Know what you get, when you get it and what it costs."],["Experts who execute","Advice is backed by hands-on execution support."],["Managed services","Ongoing support after the project, not just a report."]],
-education:[["Results-focused","Programmes built around 90% and above outcomes."],["Learning beyond books","Summer camps that build skills and confidence."],["Caring mentors","Small groups and regular feedback for every student."],["Easy registration","Enquire or register online in minutes."]],
+education:[["Results-focused","Programmes built around concept clarity and high academic outcomes."],["Small batch mentorship","Batches capped at 12 students so every learner gets direct attention."],["Weekly mastery audits","Structured diagnostics and 1-on-1 feedback without exam panic."],["Transparent guidance","Clear schedules, syllabus roadmaps, and parent-mentor syncs."]],
 truefoods:[["True quality","Uncompromised quality through responsible sourcing and consistent standards."],["True trust","Trusted, traceable and consistent food products brought directly to households."],["True goodness","Cultivator- and customer-centric, environment-centric business initiatives."],["Giving back","We promote non-commercial food cultivation and consumption, and support medical research."]]};
 
 function tfAckAndPhilosophy(){
@@ -514,36 +614,70 @@ function tfAckAndPhilosophy(){
 
 function tfwhy(){return tfAckAndPhilosophy()}
 
+function toggleArticle(id){
+  var el=document.getElementById(id);
+  if(el)el.classList.toggle("open");
+}
+
 function tfhome(){
-  var standStages=[
-    ["01","Cultivator & Customer First","Built around the hands that grow our food and the families who rely on it daily."],
-    ["02","Non-Commercial Food","Promoting non-commercial food cultivation and conscious eating habits."],
-    ["03","Environment First","Business choices designed to protect soil, water, and ecological balance."],
-    ["04","Medical Research","Supporting research that connects everyday nutrition with long-term health."],
-    ["05","Generational Trust","Steady standards aimed at healthier households today and for years ahead."]
-  ];
-  var standHtml='<div class="stand-track"><div class="stand-conn">'+standStages.map(function(s){
-    return'<div class="stand-col"><div class="stand-node">'+s[0]+'</div><div class="stand-card"><div class="stand-bar"></div><div class="stand-body"><h3>'+esc(s[1])+'</h3><p>'+esc(s[2])+'</p><div class="stand-num">'+s[0]+'</div></div></div></div>';
-  }).join("")+'</div></div>';
+  /* #3: Second-pic inspired 5-column step-header & numbered card stand-for section */
+  var fd=[
+    ["01","Cultivator & Customer First","🌾","Business initiatives built around the people who grow our food and the families who eat it."],
+    ["02","Non-Commercial Food","🌱","We actively promote non-commercial food cultivation and conscious everyday eating."],
+    ["03","Environment Centric","🌍","Supply decisions designed around soil health, low waste, and ecological stewardship."],
+    ["04","Medical Research","🔬","Supporting medical research and evidence-led nutritional wellbeing across generations."],
+    ["05","Traceable Standards","🛡️","Consistent batch checks, transparent pack MRPs, and dependable household delivery."]
+  ].map(function(x){
+    return'<div class="sf-col">'+
+      '<div class="sf-badge" aria-hidden="true">'+x[2]+'</div>'+
+      '<div class="sf-cap"></div>'+
+      '<div class="sf-body">'+
+        '<div><h3>'+x[1]+'</h3><p style="margin-top:8px">'+x[3]+'</p></div>'+
+        '<div class="sf-num">'+x[0]+'</div>'+
+      '</div>'+
+    '</div>';
+  }).join("");
 
   var cats=["Grains (cereals and pulses)","Edible oil","Dairy","Egg, meat and vegetables","Spices and seasonings","Fruits","Sugars and sweeteners"].map(function(x){return'<span class="chip c2">'+x+'</span>'}).join("");
 
+  /* #2: Improved Subscription Journey UI */
   var jr=[
-    ["01","Discovery & Call","Tell us your household needs and schedule a quick call with our team.","Step 1"],
-    ["02","Basket Curation","We tailor your first 3-month basket cycle for your family’s kitchen.","Step 2"],
-    ["03","Local Route Mapping","We align delivery slots and local stock-holder fulfillment for your area.","Step 3"],
-    ["04","Post-Delivery Check-In","Share honest feedback after each delivery so we keep improving.","Step 4"],
-    ["05","Priority Refinements","We address top friction points and tighten service reliability.","Step 5"],
-    ["06","Next-Cycle Expansion","New staples and upgrades roll into upcoming subscription cycles.","Step 6"]
-  ];
-  var jrHtml='<div class="sub-journey-grid">'+jr.map(function(x){
-    return'<div class="sub-step-card"><div class="sub-step-top"><span class="sub-step-badge">'+x[0]+' · '+esc(x[3])+'</span><span class="sub-step-tag">3-Month Cycle</span></div><h3>'+esc(x[1])+'</h3><p>'+esc(x[2])+'</p></div>';
-  }).join("")+'</div>';
+    ["01","Discovery","Tell us why you want to subscribe and pick a call window with our team."],
+    ["02","Basket Setup","We configure your 3-month staple basket and optional add-ons."],
+    ["03","Area & Stock Mapping","Delivery routes and local stock-holder fulfillment are verified."],
+    ["04","Delivery & Feedback","Receive scheduled dispatches and share post-delivery reviews."],
+    ["05","Priority Refinements","We address service gaps fast and sharpen upcoming cycles."],
+    ["06","Cycle Iteration","New categories and improvements roll out smoothly across cycles."]
+  ].map(function(x){
+    return'<div class="sj-card">'+
+      '<div class="sj-top"><span class="sj-step">'+x[0]+'</span><span class="sj-tag">Step '+x[0]+'</span></div>'+
+      '<h3>'+x[1]+'</h3>'+
+      '<p>'+x[2]+'</p>'+
+    '</div>';
+  }).join("");
 
-  return'<h2>What we stand for</h2><p class="sub">Our core commitments shaping every product, partnership, and household delivery.</p>'+standHtml+
+  /* #6: Articles below on True Foods landing page */
+  var arts=[
+    {id:"art-1",cat:"Traceability & Sourcing",title:"Why Everyday Cooking Oils & Ghee Deserve Batch Traceability",sum:"High-volume kitchen staples are used daily—here is how consistent sourcing protects routine meals.",body:"Daily staples like sunflower, safflower, and groundnut oils, alongside cow and buffalo ghee, form the foundation of household cooking. Focusing on reliable origin, careful handling, and transparent MRP helps families plan meals without guesswork."},
+    {id:"art-2",cat:"3-Month Basket Planning",title:"How a 3-Month Family Basket Simplifies Kitchen Restocking",sum:"Pairing 3 × 5 L oil packs with ghee, honey, and optional add-ons reduces last-minute pantry runs.",body:"A structured three-month basket aligns household consumption with predictable delivery schedules. Families can start with core staples and include add-ons only when needed, keeping monthly budgeting straightforward."},
+    {id:"art-3",cat:"Conscious Kitchen Habits",title:"Moving Beyond Ultra-Processed Shortcuts in Modern Homes",sum:"Small, repeatable shifts toward whole staples and mindful portions support long-term family health.",body:"Building healthier routines does not require overnight overhaul. Pairing wholesome kitchen staples with clear ingredient awareness and regular feedback helps households sustain practical habits year-round."}
+  ].map(function(a){
+    return'<article class="art-card" id="'+a.id+'">'+
+      '<span class="art-meta">'+a.cat+'</span>'+
+      '<h3>'+a.title+'</h3>'+
+      '<p>'+a.sum+'</p>'+
+      '<div class="art-full">'+a.body+'</div>'+
+      '<div><button type="button" class="btn" style="min-height:36px;padding:0 14px;font-size:13px" onclick="toggleArticle(\''+a.id+'\')">Read article</button></div>'+
+    '</article>';
+  }).join("");
+
+  /* #5: Removed "What goes in our baskets" section; replaced with Core Offerings */
+  return'<div class="sf-board" style="margin-top:24px"><div class="eyebrow" style="color:var(--n);margin-bottom:6px">Why We Stand For</div><h2 style="margin:0 0 18px;font-size:clamp(24px,3.2vw,34px)">What We Stand For</h2><div class="sf-grid">'+fd+'</div></div>'+
+  '<h2>Core offerings</h2><div class="two"><a class="box" href="#unit-truefoods-svc"><span class="bd">01</span><h3>3-Month Family Basket</h3><p>15 L oil across 3 × 5 L packs, 500 ml ghee, and 500 g honey with optional add-ons.</p></a><a class="box" href="#unit-truefoods-products"><span class="bd">02</span><h3>Product Catalogue &amp; MRP</h3><p>Explore T-Oil, T-Ghee, and T-Honey pack sizes and pricing.</p></a></div>'+
   '<h2>Kitchen essentials, made pure</h2><p class="sub">High-volume products for Indian kitchens, excluding processed foods. Available now: T-Oil, T-Ghee and T-Honey.</p><p>'+cats+'</p>'+
-  '<h2>Your subscription journey</h2><p class="sub">A guided, predictable subscription experience from first call to recurring deliveries.</p>'+jrHtml+
-  '<h2 id="enq">Start a subscription</h2><div class="two"><div class="box">'+fm("truefoods",["Family Basket booking","Family Basket + add-ons","Bulk enquiry"],"Request a call")+'</div><div class="box"><h3>Subscription-based supply</h3><p>Choose your kitchen basket and receive trusted, traceable products on a regular cycle. Tell us your needs and our team will call you.</p></div></div><div style="height:24px"></div>'
+  '<h2>Your subscription journey</h2><p class="sub">A clearer six-step subscription flow from initial discovery to ongoing cycle improvements.</p><div class="sj-grid">'+jr+'</div>'+
+  '<h2 id="enq">Start a subscription</h2><div class="two"><div class="box">'+fm("truefoods",["Family Basket booking","Family Basket + add-ons","Bulk enquiry"],"Request a call")+'</div><div class="box"><h3>Subscription-based supply</h3><p>Choose your kitchen basket and receive trusted, traceable products on a regular cycle. Tell us your needs and our team will call you.</p></div></div>'+
+  '<h2>Articles &amp; notes</h2><p class="sub">Short reads from Atiris True Foods on sourcing clarity, basket planning, and everyday kitchen habits.</p><div class="two">'+arts+'</div><div style="height:24px"></div>';
 }
 
 function bottle(c){return c==="Ghee"||c==="Honey"?'<svg viewBox="0 0 100 140" aria-hidden="true"><rect x="22" y="22" width="56" height="16" rx="5" fill="var(--n)"/><rect x="16" y="38" width="68" height="84" rx="14" style="fill:var(--hl)"/><rect x="26" y="62" width="48" height="36" rx="6" fill="#fff"/><circle cx="50" cy="80" r="9" style="fill:var(--n)"/></svg>':'<svg viewBox="0 0 100 140" aria-hidden="true"><rect x="40" y="6" width="20" height="14" rx="3" fill="var(--n)"/><path d="M42 20h16v14c14 8 22 18 22 36v52a10 10 0 0 1-10 10H30a10 10 0 0 1-10-10V70c0-18 8-28 22-36z" style="fill:var(--hl)"/><rect x="28" y="70" width="44" height="36" rx="6" fill="#fff"/><path d="M50 78c8 6 8 16 0 22-8-6-8-16 0-22z" style="fill:var(--n)"/></svg>'}
@@ -551,7 +685,7 @@ function fm(log,types,btn,extra){return'<form class="ff" data-log="'+esc(log)+'"
 function bind(){document.querySelectorAll("form.ff").forEach(function(f){f.onsubmit=function(e){e.preventDefault();var r={t:new Date().toLocaleString()};new FormData(f).forEach(function(v,k){r[k]=v});if(r.grade)r.msg="Grade "+r.grade+". "+(r.msg||"");if(r.link)r.msg="Link: "+r.link+". "+(r.msg||"");var l=getLog(f.dataset.log);l.unshift(r);ss("apex-log-"+f.dataset.log,JSON.stringify(l));f.reset();f.querySelector(".ok").textContent="Thank you — your request was logged."}})}
 function pick(t){var e=document.querySelector("form.ff select");if(e)e.value=t;var el=document.getElementById("enq");if(el)el.scrollIntoView()}
 function ft(t,p){var l=p&&p!=="membership"?' · <a href="#login-'+p+'" style="text-decoration:underline">Staff login</a>':"";return'<footer><div class="w">© 2026 '+t+'. Sample content for demonstration.'+l+'</div></footer>'}
-function bizcards(){return U.map(function(u,i){return'<a class="card" href="#unit-'+u.id+'"><span class="no">0'+(i+1)+'</span>'+gl(i)+'<h3>'+u.n+'</h3><p>'+u.t+'</p><small>VISIT WEBSITE →</small></a>'}).join("")}
+function bizcards(){return U.map(function(u,i){var href=u.id==="education"?"#education":"#unit-"+u.id;return'<a class="card" href="'+href+'"><span class="no">0'+(i+1)+'</span>'+gl(i)+'<h3>'+u.n+'</h3><p>'+u.t+'</p><small>VISIT WEBSITE →</small></a>'}).join("")}
 
 function home(){
   document.title="Atiris Foundation — 7 businesses, one vision";
@@ -559,12 +693,8 @@ function home(){
   var tk=U.map(function(u){return'<span>'+u.n+'</span>'}).join("");
   var st=[["7","Business units",""],["25","Years of growth","+"],["45000","Employees",""],["18","Countries",""]].map(function(x){return'<div class="stat rv"><b data-n="'+x[0]+'" data-s="'+x[2]+'">'+Number(x[0]).toLocaleString()+x[2]+'</b><span>'+x[1]+'</span></div>'}).join("");
   var bx=[["Vision","To build enduring businesses that improve everyday life, each run independently and measured transparently."],["Mission","To deliver trusted products and services through focused businesses, backed by shared standards and care."],["Positioning","A premium multi-business group: one brand of trust across consulting, education, food, sales, health and sports and entertainment."],["Ecosystem","Seven businesses, one membership and one dashboard, each with its own website, customers and data."]].map(function(x){return'<div class="box rv"><h3>'+x[0]+'</h3><p>'+x[1]+'</p></div>'}).join("");
-  var artHtml='<h2 class="rv">Articles &amp; insights</h2><p class="sub">Perspectives on food standards, recurring supply, and multi-business stewardship.</p><div class="art-grid">'+ARTICLES.map(function(a){
-    return'<article class="art-card rv"><div class="art-meta"><span>'+esc(a.tag)+'</span><span>'+esc(a.read)+'</span></div><h3>'+esc(a.title)+'</h3><p>'+esc(a.summary)+'</p><button type="button" class="art-link" onclick="openArticleModal(\''+a.id+'\')">Read article →</button></article>';
-  }).join("")+'</div>';
-
-  app.innerHTML='<section class="band hx"><div class="w"><div class="eyebrow">Atiris Foundation</div><h1>Seven businesses. <em>One</em> vision for growth.</h1><p>Hover or tap a business below to explore it, then visit its own website.</p><a class="btn a" href="#businesses">Our businesses</a> <a class="btn o" href="#membership">Become a member</a><div class="ex"><ul>'+rows+'</ul><div id="xp"></div></div></div></section><div class="tick"><div class="trk">'+tk+tk+'</div></div>'
-  +'<section class="rm"><div class="w"><div class="sc">'+rmArt()+'</div><a class="pill" href="#businesses">Learn more</a></div></section><div class="w"><div class="stats">'+st+'</div><h2 class="rv">Who we are</h2><div class="two">'+bx+'</div>'+artHtml+'</div>'+ft("Atiris Foundation");
+  app.innerHTML='<section class="band hx"><div class="w"><div class="eyebrow">Atiris Foundation</div><h1>Seven businesses. <em>One</em> vision for growth.</h1><p>Hover or tap a business below to explore it, then visit its own website.</p><a class="btn a" href="#businesses">Our businesses</a> <a class="btn o" href="#education">Atiris Education</a> <a class="btn o" href="#membership">Become a member</a><div class="ex"><ul>'+rows+'</ul><div id="xp"></div></div></div></section><div class="tick"><div class="trk">'+tk+tk+'</div></div>'
+  +'<section class="rm"><div class="w"><div class="sc">'+rmArt()+'</div><a class="pill" href="#businesses">Learn more</a></div></section>'+'<div class="w"><div class="stats">'+st+'</div><h2 class="rv">Who we are</h2><div class="two">'+bx+'</div></div>'+ft("Atiris Foundation");
   var ex=document.querySelector(".ex");
   ex.querySelectorAll("li").forEach(function(l){l.onclick=l.onmouseenter=function(){sel(+l.dataset.i)}});
   sel(0);
@@ -573,6 +703,157 @@ function home(){
   var io=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target,b=t.querySelector("b[data-n]");t.classList.add("in");if(b)cnt(b);io.unobserve(t)})},{threshold:.15}):null;
   document.querySelectorAll(".rv").forEach(function(t){io?io.observe(t):t.classList.add("in")});
 }
+
+/* #9: Centralized Atiris Education Landing Page */
+function setEduAud(aud){
+  EDU_AUD=aud;
+  var pBtn=document.getElementById("edu-tab-p");
+  var sBtn=document.getElementById("edu-tab-s");
+  var pPan=document.getElementById("edu-panel-p");
+  var sPan=document.getElementById("edu-panel-s");
+  if(pBtn&&sBtn){
+    pBtn.classList.toggle("on",aud==="parents");
+    sBtn.classList.toggle("on",aud==="students");
+  }
+  if(pPan)pPan.style.display=aud==="parents"?"grid":"none";
+  if(sPan)sPan.style.display=aud==="students"?"grid":"none";
+}
+
+function eduSelectProg(progName,gradeVal){
+  var ps=document.getElementById("edu-prog");
+  var gs=document.getElementById("edu-grade");
+  if(ps)ps.value=progName;
+  if(gs&&gradeVal)gs.value=gradeVal;
+  var sec=document.getElementById("edu-enquire");
+  if(sec)sec.scrollIntoView({behavior:"smooth"});
+  setTimeout(function(){
+    var ni=document.getElementById("edu-name");
+    if(ni)ni.focus();
+  },400);
+}
+
+function educationLanding(){
+  document.title="Atiris Education — Learn with Purpose. Achieve with Confidence.";
+  var u=find("education")||{id:"education",lb:"Education",n:"Atiris Education",sn:"Education"};
+  var chips=U.filter(function(x){return x.id!=="education"}).map(function(x){return'<a href="#unit-'+x.id+'">'+(x.sn||x.n)+'</a>'}).join("");
+
+  var parentCards=[
+    ["01","Measurable Academic Improvement","Every student starts with a diagnostic baseline and receives bi-weekly progress metrics across concept mastery and test accuracy."],
+    ["02","Vetted, Full-Time Senior Faculty","Classes are led by experienced subject specialists with structured pedagogy, classroom discipline, and mentorship."],
+    ["03","Individual Attention (Max 12/Batch)","Strictly capped cohorts of 12 learners ensure teachers notice hesitation points and support every student directly."],
+    ["04","Transparent Fees & Fixed Timings","Clear term/annual structures with fixed schedules aligned to school hours and exam calendars."],
+    ["05","Proactive Parent-Mentor Reviews","Scheduled 1-on-1 check-ins with your child’s mentor so progress is reviewed continuously."],
+    ["06","Direct Academic Counselling","Speak with our counselling team to review sample reports, syllabus pacing, and batch availability."]
+  ].map(function(x){return'<div class="box"><span class="bd">'+x[0]+'</span><h3>'+x[1]+'</h3><p>'+x[2]+'</p></div>'}).join("");
+
+  var studentCards=[
+    ["01","Understand “Why”, Not Just “What”","Visual derivations and real-world applications make concepts clear without blind formula memorisation."],
+    ["02","Zero-Judgment Doubt Clearing","Small 12-student classrooms and dedicated doubt clinics make asking questions comfortable."],
+    ["03","Calm Exam Temperament","Structured time management, question decoding, and answer presentation practice before exams."],
+    ["04","Interactive Problem-Solving Labs","Guided practice and analytical problem sets build steady confidence in every session."],
+    ["05","Supportive Peer Cohort","Learn alongside focused classmates in a structured, encouraging environment."],
+    ["06","Free Concept Diagnostic","Try a 45-minute diagnostic check to map strengths, spot gaps, and plan your study routine."]
+  ].map(function(x){return'<div class="box"><span class="bd">'+x[0]+'</span><h3>'+x[1]+'</h3><p>'+x[2]+'</p></div>'}).join("");
+
+  var steps=[
+    ["01","Foundation","Diagnostic Baseline Assessment","Maps prerequisite strengths and identifies foundational gaps before batch placement. · Output: Personalised Learning Roadmap"],
+    ["02","Clarity","Concept-First Classroom Sessions","First-principles instruction with structured notes and guided examples. · Output: Structured Concept Notes"],
+    ["03","Application","Guided Practice & Micro-Assessments","Graded problem sets and weekly 30-minute timed micro-tests. · Output: Weekly Accuracy Audit"],
+    ["04","Accountability","1-on-1 Mentor Feedback & Parent Sync","Targeted doubt resolution plus bi-weekly parent progress updates. · Output: Measurable Score Growth"]
+  ].map(function(x){
+    return'<div class="box"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span class="bd" style="margin:0">'+x[0]+'</span><span class="chip c2" style="margin:0">'+x[1]+'</span></div><h3>'+x[2]+'</h3><p>'+x[3]+'</p></div>';
+  }).join("");
+
+  var faqs=[
+    ["How many students are in each batch, and how is individual attention ensured?","Every batch at Atiris Education is capped at 12 students so faculty can review classwork directly and run weekly 1-on-1 doubt resolution slots."],
+    ["How are fees structured, and are diagnostic scholarships available?","Fee schedules are transparent with flexible payment options and zero hidden workbook fees. Strong diagnostic performance can qualify for merit fee waivers up to 25%."],
+    ["How do batch timings align with school hours and school exams?","Classes run in structured afternoon/evening slots (4:30 PM – 6:30 PM for Grades 6–10; 5:30 PM – 8:00 PM for Grades 11–12), with targeted revision during school exam periods."],
+    ["What if a student misses a class?","Annotated notes and practice sheets are shared promptly, with a catch-up session available before the next class."],
+    ["Which school boards are supported?","We align with CBSE, ICSE/ISC, and State Board curricula, covering both school exam presentation and deeper analytical problem solving."]
+  ].map(function(f,idx){
+    return'<div class="edu-faq-item'+(idx===0?' open':'')+'" id="edu-faq-'+idx+'">'+
+      '<button type="button" class="edu-faq-btn" aria-expanded="'+(idx===0?'true':'false')+'" onclick="document.getElementById(\'edu-faq-'+idx+'\').classList.toggle(\'open\')">'+
+        '<span>'+f[0]+'</span><span>'+(idx===0?'−':'+')+'</span>'+
+      '</button>'+
+      '<div class="edu-faq-ans">'+f[1]+'</div>'+
+    '</div>';
+  }).join("");
+
+  app.innerHTML='<div class="ubar"><div class="w"><a class="back" href="#home">← Atiris Foundation</a><div class="chips">'+chips+'</div></div></div>'+
+  '<section class="band uhero"><div class="w">'+
+    '<div>'+
+      '<div class="eyebrow">Atiris Foundation · Atiris Education (Grades 6–12)</div>'+
+      '<h1>Learn with Purpose. <em>Achieve with Confidence.</em></h1>'+
+      '<p>Structured, concept-driven academic coaching and personalised mentorship for Grades 6 to 12—building deep subject clarity, disciplined study habits, and measurable exam readiness.</p>'+
+      '<div style="display:flex;gap:10px;flex-wrap:wrap">'+
+        '<button type="button" class="btn a" onclick="eduSelectProg(\'Foundation & Concept Mastery (Grades 6–10)\',\'\')">Book a Free Diagnostic Session →</button>'+
+        '<a class="btn o" href="#edu-programs">Explore Programs</a>'+
+      '</div>'+
+      '<div class="stats" style="margin-top:32px;color:#fff">'+
+        '<div class="stat" style="border-top-color:rgba(255,255,255,.35)"><b style="color:#fff">Max 12</b><span style="color:rgba(255,255,255,.75)">Students / Batch</span></div>'+
+        '<div class="stat" style="border-top-color:rgba(255,255,255,.35)"><b style="color:#fff">Weekly</b><span style="color:rgba(255,255,255,.75)">Concept Audits</span></div>'+
+        '<div class="stat" style="border-top-color:rgba(255,255,255,.35)"><b style="color:#fff">1-on-1</b><span style="color:rgba(255,255,255,.75)">Mentor Syncs</span></div>'+
+        '<div class="stat" style="border-top-color:rgba(255,255,255,.35)"><b style="color:#fff">+24%</b><span style="color:rgba(255,255,255,.75)">Avg. Score Gain</span></div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="edu-hero-card">'+
+      '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--bd);padding-bottom:12px"><div><span class="note" style="font-weight:700;text-transform:uppercase;letter-spacing:.08em">Atiris Student Progress Portal</span><h3 style="margin:2px 0 0;color:#08275f">Academic Mastery Snapshot</h3></div><span class="chip c2" style="margin:0;font-weight:700">On Track</span></div>'+
+      '<div style="margin-top:14px"><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700"><span>Mathematics — Analytical Problem Solving</span><span>92%</span></div><div class="edu-bar-track"><div class="edu-bar-fill" style="width:92%"></div></div></div>'+
+      '<div style="margin-top:12px"><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700"><span>Science — First-Principles Application</span><span>88%</span></div><div class="edu-bar-track"><div class="edu-bar-fill" style="width:88%;background:#174b9b"></div></div></div>'+
+      '<div class="box" style="margin-top:14px;padding:14px;border-radius:16px"><div style="font-size:12px;font-weight:800;color:#08275f">Bi-Weekly Faculty Mentor Note</div><p style="margin:4px 0 0;font-size:13px;color:var(--tx)">“Strong improvement in multi-step reasoning and timed accuracy. Ready for weekly extension worksheets.”</p></div>'+
+      '<div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--bd);display:flex;justify-content:space-between;font-size:12px"><span><b>Next Mentor Sync:</b> Saturday, 11:00 AM</span><span style="font-weight:700;color:#08275f">Batch A2 · 11/12 Seats</span></div>'+
+    '</div>'+
+  '</div></section>'+
+  '<div class="w pg">'+
+    '<h2 id="edu-programs">Two Focused Programs. One Standard of Excellence.</h2>'+
+    '<p class="sub">Specialized academic tracks tailored to foundational school years and senior board/competitive preparation.</p>'+
+    '<div class="two">'+
+      '<article class="edu-prog-card"><div><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="edu-badge">Program 01 · Grades 6–10</span><span class="note" style="font-weight:700">Max 12 Students / Batch</span></div><h3 style="margin:12px 0 6px;color:#08275f;font-size:22px">Foundation &amp; Concept Mastery</h3><p class="note" style="font-size:14px;margin:0 0 12px">Builds strong fundamentals in Maths, Science, and English with structured notes, analytical thinking, and weekly concept audits.</p><div class="box" style="padding:12px;border-radius:14px;margin-bottom:12px;font-size:13px"><b>Subjects:</b> Maths, Science &amp; English · <b>Timings:</b> Mon–Fri (4:30 PM – 6:30 PM)</div><ul class="edu-list"><li>First-principles concept derivations before formula practice</li><li>CBSE / ICSE / State Board + Olympiad readiness</li><li>Saturday diagnostic worksheets &amp; doubt resolution</li></ul></div><button type="button" class="btn p" onclick="eduSelectProg(\'Foundation & Concept Mastery (Grades 6–10)\',\'Grade 9\')">Request Syllabus &amp; Fee Details →</button></article>'+
+      '<article class="edu-prog-card"><div><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="edu-badge" style="background:#08275f;color:#fff">Program 02 · Grades 11–12</span><span class="chip c2" style="margin:0;font-weight:700">Senior Track</span></div><h3 style="margin:12px 0 6px;color:#08275f;font-size:22px">Senior Academic &amp; Board / Competitive Excellence</h3><p class="note" style="font-size:14px;margin:0 0 12px">Focused mentorship for Science (PCM/B) and Commerce—blending Board answer precision with competitive problem solving.</p><div class="box" style="padding:12px;border-radius:14px;margin-bottom:12px;font-size:13px"><b>Streams:</b> Science (PCM/B) &amp; Commerce · <b>Timings:</b> Evening (5:30 PM – 8:00 PM)</div><ul class="edu-list"><li>NCERT &amp; Board answer-writing mastery + entrance problem sets</li><li>Daily pre-class doubt desk so backlogs do not pile up</li><li>Proctored mock exams with marking-scheme feedback</li></ul></div><button type="button" class="btn p" onclick="eduSelectProg(\'Senior Academic & Board/Competitive Excellence (Grades 11–12)\',\'Grade 11\')">Request Syllabus &amp; Fee Details →</button></article>'+
+    '</div>'+
+    '<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-top:64px"><div><h2>Designed for Parents. Built for Students.</h2><p class="sub" style="margin-bottom:0">Switch perspectives to see how Atiris Education supports both parents and learners.</p></div><div style="display:flex;gap:8px"><button type="button" class="btn on" id="edu-tab-p" onclick="setEduAud(\'parents\')">For Parents</button><button type="button" class="btn" id="edu-tab-s" onclick="setEduAud(\'students\')">For Students</button></div></div>'+
+    '<div class="two" id="edu-panel-p" style="margin-top:20px">'+parentCards+'</div>'+
+    '<div class="two" id="edu-panel-s" style="margin-top:20px;display:none">'+studentCards+'</div>'+
+    '<h2>The 4-Step Atiris Learning Methodology</h2>'+
+    '<p class="sub">Every chapter follows a disciplined four-stage loop for lasting comprehension and exam confidence.</p>'+
+    '<div class="two">'+steps+'</div>'+
+    '<h2>Admissions &amp; Parent FAQ</h2>'+
+    '<div style="margin-top:16px">'+faqs+'</div>'+
+    '<h2 id="edu-enquire">Book a Free Diagnostic &amp; Syllabus Callback</h2>'+
+    '<div class="two">'+
+      '<div class="box"><h3>Every Student Has the Potential to Grow.</h3><p>Start with a complimentary 45-minute Academic Diagnostic &amp; Counselling Session. Meet a senior mentor, review concept readiness, and get complete syllabus and fee details.</p><p class="note"><b>Admissions Desk:</b> Mon–Sat, 9:30 AM – 7:30 PM · <a href="#unit-education-contact" style="text-decoration:underline">Contact Education Unit</a></p></div>'+
+      '<div class="box" id="edu-form-wrap">'+
+        '<form id="edu-lead-form">'+
+          '<input id="edu-name" name="name" placeholder="Student’s full name" required>'+
+          '<select id="edu-grade" name="grade" required><option value="">Select Current Grade (2026–27)</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option></select>'+
+          '<select id="edu-prog" name="program" required><option value="">Choose Program of Interest</option><option>Foundation & Concept Mastery (Grades 6–10)</option><option>Senior Academic & Board/Competitive Excellence (Grades 11–12)</option><option>Not Sure Yet — Need Academic Counselling</option></select>'+
+          '<input id="edu-phone" name="phone" placeholder="Phone number (WhatsApp / Call)" required>'+
+          '<input id="edu-email" name="email" type="email" placeholder="Email address (for syllabus PDF)">'+
+          '<select id="edu-slot" name="slot"><option>Evening (5:00 PM – 7:30 PM)</option><option>Morning (10:00 AM – 1:00 PM)</option><option>Afternoon (2:00 PM – 5:00 PM)</option></select>'+
+          '<button type="submit" class="btn p">Confirm Free Diagnostic &amp; Request Syllabus</button>'+
+        '</form>'+
+      '</div>'+
+    '</div>'+
+  '</div>'+ft("Atiris Education, an Atiris Foundation company","education");
+
+  var ef=document.getElementById("edu-lead-form");
+  if(ef){
+    ef.onsubmit=function(e){
+      e.preventDefault();
+      var d=new FormData(ef);
+      var nm=String(d.get("name")||"").trim();
+      var gr=String(d.get("grade")||"").trim();
+      var pr=String(d.get("program")||"").trim();
+      var ph=String(d.get("phone")||"").trim();
+      var em=String(d.get("email")||"").trim();
+      var sl=String(d.get("slot")||"").trim();
+      var rec={t:new Date().toLocaleString(),type:"Diagnostic request",name:nm,email:em,phone:ph,msg:pr+" · Grade: "+gr+" · Slot: "+sl};
+      var l=getLog("education");l.unshift(rec);ss("apex-log-education",JSON.stringify(l));
+      document.getElementById("edu-form-wrap").innerHTML='<div class="edu-ok-banner"><h3 style="margin:0 0 6px;color:#14845b">Diagnostic Request Confirmed ✓</h3><p style="margin:0 0 12px;font-size:14px">Thank you! We logged the diagnostic request for <b>'+esc(nm)+'</b> (<b>'+esc(gr)+'</b>) under <b>'+esc(pr)+'</b>. Our counsellor will reach out on <b>'+esc(ph)+'</b> during <b>'+esc(sl)+'</b>.</p><button type="button" class="btn" onclick="educationLanding()">Book another request</button></div>';
+    };
+  }
+}
+
 function rmArt(){var g="",i,x,pins=[[230,350,"1","Trusted businesses","Seven businesses,|one standard of care"],[470,318,"2","One membership","₹500 a year, benefits|across every business"],[720,312,"3","Everyday goodness","Food, health, learning|and more for families"],[960,350,"4","Growing together","Partners and careers|open across the group"]];
   for(i=0;i<9;i++){var y=(190+Math.pow(i/8,1.7)*230).toFixed(1);g+='<line x1="0" x2="1200" y1="'+y+'" y2="'+y+'"/>'}
   for(x=-900;x<=2100;x+=150)g+='<line x1="600" y1="170" x2="'+x+'" y2="430"/>';
@@ -603,7 +884,7 @@ function mb2(){var x=document.getElementById("mbx"),d=MB.d;
 function partBody(u){var ls=u.id==="truefoods"?[["🌾","Cultivator partners","Farmers and cultivators who supply traceable produce."],["🚚","Logistics & stock-holder partners","Delivery and local stock-holding across areas."],["🔬","Research partners","Institutions that support medical and food research."],["🏪","Community & retail partners","Societies, communities and stores that bring Atiris closer to families."]]:[["🤝","Channel partners","Partners who help "+u.n+" reach more people."],["🧠","Knowledge partners","Experts and institutions we collaborate with."],["🏘️","Community partners","Communities and organisations we grow with."]];
   return'<h2 style="margin-top:0">Upcoming</h2><div class="two">'+ls.map(function(x){return'<div class="box"><div class="bf">'+x[0]+'</div><span class="chip c2">Upcoming</span><h3>'+esc(x[1])+'</h3><p>'+esc(x[2])+'</p><a class="btn p" href="mailto:hello@atirisfoundation.example?subject='+encodeURIComponent("Partnership enquiry - "+u.n+" - "+x[1])+'">Mail us for details</a></div>'}).join("")+'</div>'}
 function carBody(u){var tf=u.id==="truefoods",jb=tf?[["📣","Social Media Executive","Plan and publish content across social channels, grow our community and track engagement.",["Content calendar","Community growth","Campaign reporting"]],["🗂️","Category Manager","Own a food category end to end: supplier development, pricing, quality and consistency.",["Supplier development","Pricing & margins","Quality standards"]],["🤝","Sales Consultant","Talk to families and partners, turn enquiries into baskets and memberships, and build lasting relationships.",["Customer conversations","Conversion","Relationship management"]]]:[["🧑‍💼","General application","No roles are listed for "+u.n+" yet. Send your profile and we will contact you when a role opens.",["Open application"]]];
-  return'<h2 style="margin-top:0">'+(tf?"We are hiring":"Careers")+'</h2><div class="two">'+jb.map(function(x){return'<div class="box"><div class="bf">'+x[0]+'</div><h3>'+esc(x[1])+'</h3><p>'+esc(x[2])+'</p><p>'+x[3].map(function(c){return'<span class="chip c2">'+esc(c)+'</span>'}).join("")+'</p><button class="btn p" data-job="'+esc(x[1])+'" onclick="pick(this.dataset.job)">Apply</button></div>'}).join("")+'</div><h2 id="enq">Apply</h2><div class="two"><div class="box">'+fm(u.id,jb.map(function(x){return x[1]}),"Submit application",'<input name="link" placeholder="Resume / LinkedIn link">')+'</div><div class="box"><h3>What happens next</h3><p>The '+esc(u.n)+' team reviews every application and contacts shortlisted candidates.</p></div></div>'}
+  return'<h2 style="margin-top:0">'+(tf?"We are hiring":"Careers")+'</h2><div class="two">'+jb.map(function(x){return'<div class="box"><div class="bf">'+x[0]+'</div><h3>'+esc(x[1])+'</h3><p>'+esc(x[2])+'</p><p>'+x[3].map(function(c){return'<span class="chip c2">'+esc(c)+'</span>'}).join("")+'</p><button type="button" class="btn p" data-job="'+esc(x[1])+'" onclick="pick(this.dataset.job)">Apply</button></div>'}).join("")+'</div><h2 id="enq">Apply</h2><div class="two"><div class="box">'+fm(u.id,jb.map(function(x){return x[1]}),"Submit application",'<input name="link" placeholder="Resume / LinkedIn link">')+'</div><div class="box"><h3>What happens next</h3><p>The '+esc(u.n)+' team reviews every application and contacts shortlisted candidates.</p></div></div>'}
 function cpy(t){try{navigator.clipboard.writeText(t)}catch(e){prompt("Copy link",t)}}
 function tb(h,rows,em){return'<div class="box tw"><table><tr>'+h.map(function(x){return'<th>'+x+'</th>'}).join("")+'</tr>'+(rows.length?rows.map(function(r){return'<tr>'+r.map(function(c){return'<td>'+c+'</td>'}).join("")+'</tr>'}).join(""):'<tr><td colspan="'+h.length+'">'+em+'</td></tr>')+'</table></div>'}
 function affDel(c){var a=affs();delete a[c];ss("tf-affs",JSON.stringify(a));backendP("truefoods","admin")}
@@ -625,7 +906,7 @@ function backendP(id,t){var u=fa(id);if(!u){location.hash="login";return}
   if(t==="admin"&&role()!=="admin"){location.hash="backend-"+id;return}
   document.title=u.n+" backend — Atiris Foundation";
   var l=getLog(id),h="",tf=id==="truefoods",mb=id==="membership",base=location.href.split("#")[0],H='<h2 style="margin-top:16px">'+u.n+' · ';
-  if(t===""){h=H+'Overview</h2><div class="stats"><div class="stat"><b>'+l.length+'</b><span>Total records</span></div></div><p class="note">Latest: '+(l[0]?esc(l[0].t):"—")+'. Records are stored in this browser &amp; synced with backend API.</p><p><button class="btn" id="cp">Copy CSV</button> <button class="btn" id="cl">Clear log</button></p>'+tb(["Time","Type","Name","Email","Phone","Details"],l.map(function(r){return[esc(r.t),esc(r.type||""),esc(r.name||""),esc(r.email||""),esc(r.phone||""),'<span style="white-space:normal;display:inline-block;min-width:240px">'+esc(r.msg||"")+'</span>']}),"No records yet.")}
+  if(t===""){h=H+'Overview</h2><div class="stats"><div class="stat"><b>'+l.length+'</b><span>Total records</span></div></div><p class="note">Latest: '+(l[0]?esc(l[0].t):"—")+'. Records are stored in this browser &amp; synced with backend API.</p><p><button type="button" class="btn" id="cp">Copy CSV</button> <button type="button" class="btn" id="cl">Clear log</button></p>'+tb(["Time","Type","Name","Email","Phone","Details"],l.map(function(r){return[esc(r.t),esc(r.type||""),esc(r.name||""),esc(r.email||""),esc(r.phone||""),'<span style="white-space:normal;display:inline-block;min-width:240px">'+esc(r.msg||"")+'</span>']}),"No records yet.")}
   else if(t==="customers"){
     var cm={},ks=[];l.forEach(function(r){var k=String(r.email||r.phone||"").toLowerCase();if(!k)return;if(!cm[k]){cm[k]={n:r.name,e:r.email,p:r.phone,c:0,ty:r.type};ks.push(k)}cm[k].c++});
     h=H+'Customers</h2>';
@@ -643,9 +924,457 @@ function backendP(id,t){var u=fa(id);if(!u){location.hash="login";return}
     else{var tc={};l.forEach(function(r){tc[r.type||"Other"]=(tc[r.type||"Other"]||0)+1});h+='<div class="stats"><div class="stat"><b>'+l.length+'</b><span>Enquiries &amp; applications</span></div></div>'+tb(["Type","Count"],Object.keys(tc).map(function(k){return[esc(k),tc[k]]}),"Nothing yet.")+'<p class="note">Sales tracking for '+esc(u.n)+' can be added once its pricing is set.</p>'}}
   else{var st=staff(id),af=affs();
     h=H+'Admin</h2><div class="two"><div class="box"><h3>Create staff login</h3><form id="sfm"><input name="u" placeholder="Username" required><input name="p" type="password" placeholder="Password (min 6)" minlength="6" required><select name="r"><option value="admin">Admin (full access)</option><option value="staff">Staff (no Admin tab)</option></select><button class="btn p">Create login</button></form><p class="note">These logins work only for the '+esc(u.n)+' backend. Create a login named admin to replace the default password.</p></div>'+tb(["Username","Role"],Object.keys(st).map(function(k){return[esc(k),st[k].role]}),"")+'</div>';
-    if(tf)h+='<h2>Affiliate links</h2><div class="two"><div class="box"><h3>Create affiliate link</h3><p class="note">Anyone who opens the link sees all True Foods prices with your discount applied to the MRP.</p><form id="aff"><input name="l" placeholder="Affiliate / campaign name" required><input name="p" type="number" min="1" max="50" placeholder="Discount % (1–50)" required><button class="btn p">Create link</button></form></div><div class="box"><h3>How it works</h3><p>The discount is carried inside the link, so it works on any device. Share the link with the affiliate.</p><p class="note">Demo: a real system needs a server to stop people editing the discount in a link.</p></div></div><div style="margin-top:16px"></div>'+tb(["Name","Discount","Link","Opens (this browser)",""],Object.keys(af).map(function(c){var uu=base+"#aff-"+c+"-"+af[c].p;return[esc(af[c].l),af[c].p+"%",'<span style="font-size:12px">'+esc(uu)+'</span>',af[c].k||0,'<button class="btn" data-url="'+esc(uu)+'" onclick="cpy(this.dataset.url)">Copy</button> <button class="btn" data-code="'+esc(c)+'" onclick="affDel(this.dataset.code)">Delete</button>']}),"No affiliate links yet.")}
+    if(tf)h+='<h2>Affiliate links</h2><div class="two"><div class="box"><h3>Create affiliate link</h3><p class="note">Anyone who opens the link sees all True Foods prices with your discount applied to the MRP.</p><form id="aff"><input name="l" placeholder="Affiliate / campaign name" required><input name="p" type="number" min="1" max="50" placeholder="Discount % (1–50)" required><button class="btn p">Create link</button></form></div><div class="box"><h3>How it works</h3><p>The discount is carried inside the link, so it works on any device. Share the link with the affiliate.</p><p class="note">Demo: a real system needs a server to stop people editing the discount in a link.</p></div></div><div style="margin-top:16px"></div>'+tb(["Name","Discount","Link","Opens (this browser)",""],Object.keys(af).map(function(c){var uu=base+"#aff-"+c+"-"+af[c].p;return[esc(af[c].l),af[c].p+"%",'<span style="font-size:12px">'+esc(uu)+'</span>',af[c].k||0,'<button type="button" class="btn" data-url="'+esc(uu)+'" onclick="cpy(this.dataset.url)">Copy</button> <button type="button" class="btn" data-code="'+esc(c)+'" onclick="affDel(this.dataset.code)">Delete</button>']}),"No affiliate links yet.")}
   app.innerHTML=bnav(id,t)+'<div class="w">'+h+'</div>';
   var cl=document.getElementById("cl");if(cl){cl.onclick=function(){if(confirm("Clear this log?")){ss("apex-log-"+id,"[]");backendP(id,"")}};
     document.getElementById("cp").onclick=function(){var c=["time,type,name,email,phone,details"].concat(l.map(function(r){return[r.t,r.type,r.name,r.email,r.phone||"",r.msg||""].map(function(x){return'"'+String(x==null?"":x).replace(/"/g,'""')+'"'}).join(",")})).join("\n");try{navigator.clipboard.writeText(c);this.textContent="Copied"}catch(e){this.textContent="Copy failed"}}}
   var sf=document.getElementById("sfm");if(sf){sf.onsubmit=function(e){e.preventDefault();var f=new FormData(e.target),x={};try{x=JSON.parse(sg("staff-"+id)||"{}")}catch(z){}x[String(f.get("u")).trim()]={pw:f.get("p"),role:f.get("r")};ss("staff-"+id,JSON.stringify(x));backendP(id,"admin")}}
-  var af2=document.getElementById("aff");if(af
+  var af2=document.getElementById("aff");if(af2){af2.onsubmit=function(e){e.preventDefault();var f=new FormData(e.target),a=affs(),lb=String(f.get("l")).trim(),c=lb.replace(/[^A-Za-z0-9]/g,"").toUpperCase().slice(0,12)||"AFF",p=Math.max(1,Math.min(50,Math.round(+f.get("p"))));while(a[c])c=c.slice(0,10)+Math.floor(Math.random()*90+10);a[c]={l:lb,p:p,k:0};ss("tf-affs",JSON.stringify(a));backendP("truefoods","admin")}}}
+var BK={o:["sun","sun","sun"],gh:"cow",ho:"mfl",add:[]},MO=["Dec 2026","Jan 2027","Feb 2027"],CP={a:false};
+function inr(n){return"₹"+Math.round(n).toLocaleString("en-IN")}
+function ak(){return LU?LU.id:"truefoods"}
+function UK(){return ak()==="truefoods"?"tf-users":"acct-users-"+ak()}
+function MK(){return ak()==="truefoods"?"tf-me":"acct-me-"+ak()}
+function users(){try{return JSON.parse(sg(UK())||"{}")}catch(e){return{}}}
+function me(){var e=sg(MK()),u=users()[e];return u?Object.assign({email:e},u):null}
+function putU(e,u){var a=users();a[e]=u;ss(UK(),JSON.stringify(a))}
+function nfs(){var m=me(),a=[];
+  if(!m)a.push({t:"🎁 Get ₹500 off",b:"Create a free account and receive a ₹500 welcome coupon for your first Atiris True Foods basket.",c:"Create account",h:"#unit-truefoods-account"});
+  else if(m.coupon&&!m.coupon.used)a.push({t:"🎟️ Your ₹500 coupon is ready",b:"Code "+m.coupon.code+" is in your account. It is applied automatically when you book a basket.",c:"Book a basket",h:"#unit-truefoods-svc"});
+  else a.push({t:"✅ Welcome coupon used",b:"Your ₹500 welcome coupon has been applied to a booking. Thank you!",c:"My account",h:"#unit-truefoods-account"});
+  a.push({t:"🌿 November launch: 3-month baskets",b:"Family Basket for 4 members: 15 L oil, 500 ml ghee and 500 g honey over three months. Add any extra products as add-ons. Baskets only, no single-product orders.",c:"Book a basket",h:"#unit-truefoods-svc"});
+  a.push({t:"📦 Know your products",b:"See T-Oil, T-Ghee and T-Honey with pack sizes and MRP before you book.",c:"View products",h:"#unit-truefoods-products"});
+  return a}
+function notif(){document.title="Notifications — Atiris Foundation";
+  app.innerHTML='<section class="band hx"><div class="w"><div class="eyebrow">Atiris Foundation</div><h1><em>Notifications</em></h1><p>Offers and updates from across the Atiris businesses.</p></div></section><div class="w pg"><div class="two">'+nfs().map(function(n){return'<div class="box"><h3>'+esc(n.t)+'</h3><p>'+esc(n.b)+'</p><a class="btn p" href="'+n.h+'">'+esc(n.c)+'</a></div>'}).join("")+'</div></div>'+ft("Atiris Foundation")}
+
+function renderTracker(currentStage){
+  var idx=STAGES.indexOf(currentStage);
+  if(idx<0)idx=0;
+  return '<div class="trk-wrap"><div style="display:flex;justify-content:space-between;align-items:center"><b style="color:var(--n);font-size:15px">Order Progress</b><span class="chip c2" style="margin:0;font-weight:700">'+esc(STAGES[idx])+'</span></div><div class="trk-steps">'+STAGES.map(function(s,i){
+    var done=i<=idx;
+    return '<div class="trk-step'+(done?' done':'')+'"><div class="trk-dot">'+(done?'✓':(i+1))+'</div><div class="trk-lbl">'+esc(s)+'</div></div>';
+  }).join("")+'</div></div>';
+}
+
+function acctBody(u){
+  var m=me(),tf=u.id==="truefoods";
+  if(m){
+    var myOrders=tf?getLog("truefoods").filter(function(r){
+      return r.type==="Basket booking"&&(r.email===m.email||(m.phone&&r.phone===m.phone));
+    }):[];
+    var ordHtml=myOrders.length?'<div style="margin-top:24px"><h3>My Basket Bookings</h3>'+myOrders.map(function(o){
+      return '<div class="box" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><b>Booking #'+esc(o.id)+'</b><span class="note">'+esc(o.t)+' · <b>'+inr(+o.amt||0)+'</b></span></div><p style="margin:6px 0 0;font-size:14px">'+esc(o.basket||"")+'</p>'+renderTracker(o.stage||"Booked")+'</div>';
+    }).join("")+'</div>':"";
+    var h=(GOK?'<p class="ok" role="status">'+esc(GOK)+'</p>':"")+
+      '<div class="two"><div class="box"><h3>Hello, '+esc(m.name)+'</h3><p class="note">'+esc(m.email)+(m.phone?' · '+esc(m.phone):"")+'</p><button type="button" class="btn" id="so">Sign out</button></div>'+
+      (tf&&m.coupon?'<div class="box"><h3>🎟️ Welcome coupon</h3><p><b>'+esc(m.coupon.code)+'</b> · ₹500 off your first basket</p><p class="ok">'+(m.coupon.used?"Used":"Available — applied automatically at booking")+'</p>'+(m.coupon.used?"":'<a class="btn p" href="#unit-truefoods-svc">Book a basket</a>')+'</div>':
+      '<div class="box"><h3>Your '+esc(u.n)+' account</h3><p>This account is separate for '+esc(u.n)+'.</p><a class="btn p" href="#unit-'+u.id+'-contact">Contact us</a></div>')+
+      '</div>'+ordHtml;
+    GOK="";
+    return h;
+  }
+
+  var isReg=AUTH_MODE==="register";
+  var formHtml=isReg
+    ? '<form id="rf">'+
+        '<label class="note">Full Name<input name="name" placeholder="Full name" required></label>'+
+        '<label class="note">Email Id<input name="email" type="email" placeholder="Email Id" required></label>'+
+        '<label class="note">Mobile Number (10 digits)<input name="phone" inputmode="numeric" placeholder="Mobile Number" required></label>'+
+        '<label class="note">Password<input name="pw" type="password" placeholder="Password (min 6 characters)" minlength="6" required></label>'+
+        (tf?'<div class="note">Register now and get a <b>₹500 welcome coupon</b>.</div>':"")+
+        '<button class="btn p" type="submit">'+(tf?"Register &amp; Get ₹500":"Register Now")+'</button>'+
+        '<div class="ok" id="re"></div>'+
+      '</form>'+
+      '<div class="auth-foot">Already have an account? <button type="button" class="auth-link" id="toLogin">Login Here</button></div>'
+    : '<form id="sf">'+
+        '<label class="note">Mobile Number / Email Id:<input name="idv" placeholder="Mobile Number / Email Id" required></label>'+
+        '<label class="note">Password:<input name="pw" type="password" placeholder="Password" required></label>'+
+        '<div class="auth-row">'+
+          '<label><input type="checkbox" name="rem" checked> Remember me</label>'+
+          '<button type="button" class="auth-link" id="fgp">Forgot Password</button>'+
+        '</div>'+
+        '<button class="btn p" type="submit">Login</button>'+
+        '<div class="note" id="se"></div>'+
+      '</form>'+
+      '<div class="auth-foot">New to '+esc(u.n)+' ? <button type="button" class="auth-link" id="toReg">Register Now.</button></div>';
+
+  return '<div class="auth-card">'+
+    '<div class="auth-hd"><b>🔒 '+esc(u.sn||u.lb)+' - User Login</b><span>'+(isReg?"Register":"Login")+'</span></div>'+
+    '<div class="auth-body">'+
+      '<div id="gbtn" style="min-height:44px"></div>'+
+      '<div class="note" id="gmsg" role="status" aria-live="polite"></div>'+
+      '<div class="or-div"><span>OR</span></div>'+
+      formHtml+
+    '</div>'+
+  '</div>';
+}
+
+function gLoad(cb){if(window.google&&google.accounts&&google.accounts.id)return cb();var t=document.createElement("script");t.src="https://accounts.google.com/gsi/client";t.async=true;t.onload=function(){cb()};t.onerror=function(){cb(1)};document.head.appendChild(t)}
+function gInit(u,rr){var m=document.getElementById("gmsg"),b=document.getElementById("gbtn");if(!b)return;
+  if(!CFG.googleClientId){
+    b.innerHTML='<button type="button" class="g-btn-custom" id="gfallback">G · Google Login</button>';
+    document.getElementById("gfallback").onclick=function(){m.textContent="Set GOOGLE_CLIENT_ID in your server environment variables to enable Google Login."};
+    return;
+  }
+  m.textContent="Loading Google…";
+  gLoad(function(err){if(err||!window.google){m.textContent="Could not load Google sign-in. Check your connection and try again.";return}
+    google.accounts.id.initialize({client_id:CFG.googleClientId,ux_mode:"popup",callback:function(r){m.textContent="Signing you in…";b.style.pointerEvents="none";b.style.opacity=.5;
+      fetch(CFG.authApi+"/google",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json"},body:JSON.stringify({credential:r.credential,business:u.id})})
+      .then(function(x){return x.json().catch(function(){return{}}).then(function(j){if(!x.ok)throw new Error(j.error||"Sign-in failed. Please try again.");return j})})
+      .then(function(j){var p=j.user,tf=u.id==="truefoods",ex=users()[p.email]||{},rec={name:p.name,picture:p.picture,google:true,phone:p.phone||ex.phone||"",pw:ex.pw||""};if(tf)rec.coupon=ex.coupon||{code:"WELCOME500",used:!!p.couponUsed};putU(p.email,rec);ss(MK(),p.email);
+        if(j.isNew){var l=getLog(u.id);l.unshift({t:new Date().toLocaleString(),type:"Account created (Google)",name:p.name,email:p.email,phone:rec.phone,msg:tf?"₹500 welcome coupon issued":"Account created"});ss("apex-log-"+u.id,JSON.stringify(l))}
+        GOK=(j.isNew?"Welcome, "+p.name+"! Your account has been created.":"Welcome back, "+p.name+".");rr()})
+      .catch(function(e){m.textContent=e.message||"Sign-in failed.";b.style.pointerEvents="";b.style.opacity=1})}});
+    m.textContent="";google.accounts.id.renderButton(b,{type:"standard",theme:"outline",size:"large",text:"continue_with",shape:"pill",logo_alignment:"left",width:Math.min(410,b.clientWidth||360)})})}
+
+function acctBind(u){
+  var tf=u.id==="truefoods",rr=function(){navbar();unit(u,"account")};
+  var so=document.getElementById("so");
+  if(so){
+    so.onclick=function(){gOut();ss(MK(),"");rr()};
+    var mm=me();
+    if(mm&&mm.google&&CFG.googleClientId){
+      fetch(CFG.authApi+"/me?business="+u.id,{credentials:"include"})
+        .then(function(x){if(x.status===401){ss(MK(),"");rr()}})
+        .catch(function(){});
+    }
+    return;
+  }
+
+  gInit(u,rr);
+
+  var toReg=document.getElementById("toReg");
+  if(toReg)toReg.onclick=function(){AUTH_MODE="register";unit(u,"account")};
+
+  var toLogin=document.getElementById("toLogin");
+  if(toLogin)toLogin.onclick=function(){AUTH_MODE="login";unit(u,"account")};
+
+  var fgp=document.getElementById("fgp");
+  if(fgp){
+    fgp.onclick=function(){
+      var idv=prompt("Enter your registered Email Id or Mobile Number to reset password:");
+      if(!idv)return;
+      var q=idv.trim().toLowerCase(),us=users(),foundKey=null;
+      Object.keys(us).forEach(function(k){
+        if(k.toLowerCase()===q||String(us[k].phone||"").trim()===q)foundKey=k;
+      });
+      var se=document.getElementById("se");
+      if(!foundKey){if(se)se.textContent="No account found with that Mobile Number or Email Id.";return}
+      var np=prompt("Enter a new password (min 6 characters):");
+      if(!np||np.length<6){if(se)se.textContent="Password must be at least 6 characters.";return}
+      us[foundKey].pw=np;
+      putU(foundKey,us[foundKey]);
+      if(se)se.innerHTML='<span class="ok">Password updated. Please log in with your new password.</span>';
+    };
+  }
+
+  var rf=document.getElementById("rf");
+  if(rf){
+    rf.onsubmit=function(e){
+      e.preventDefault();
+      var f=new FormData(e.target);
+      var em=String(f.get("email")).trim().toLowerCase();
+      var ph=String(f.get("phone")).trim();
+      var nm=String(f.get("name")).trim();
+      var pw=String(f.get("pw"));
+      if(users()[em]){
+        document.getElementById("re").textContent="An account with this email already exists. Please log in.";
+        return;
+      }
+      var rec={name:nm,phone:ph,pw:pw};
+      if(tf)rec.coupon={code:"WELCOME500",used:false};
+      putU(em,rec);
+      ss(MK(),em);
+      fetch(CFG.apiBase+"/users/register",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({business:u.id,name:nm,email:em,phone:ph,password:pw})
+      }).catch(function(){});
+      var l=getLog(u.id);
+      l.unshift({t:new Date().toLocaleString(),type:"Account created",name:nm,email:em,phone:ph,msg:tf?"₹500 welcome coupon issued":"Account created"});
+      ss("apex-log-"+u.id,JSON.stringify(l));
+      AUTH_MODE="login";
+      rr();
+    };
+  }
+
+  var sf=document.getElementById("sf");
+  if(sf){
+    sf.onsubmit=function(e){
+      e.preventDefault();
+      var f=new FormData(e.target);
+      var idv=String(f.get("idv")||"").trim().toLowerCase();
+      var pw=String(f.get("pw")||"");
+      var us=users(),matchedEmail=null;
+      Object.keys(us).forEach(function(k){
+        var acc=us[k];
+        if((k.toLowerCase()===idv||String(acc.phone||"").trim().toLowerCase()===idv)&&acc.pw===pw){
+          matchedEmail=k;
+        }
+      });
+      if(matchedEmail){
+        ss(MK(),matchedEmail);
+        rr();
+      }else{
+        document.getElementById("se").textContent="Incorrect Mobile Number / Email Id or password.";
+      }
+    };
+  }
+}
+
+var PI={sun:["oil","#f4c20d","Sunflower","Light, mild-tasting oil for everyday frying, sautéing and cooking."],saf:["oil","#e8a317","Safflower","Neutral-flavour oil that keeps the taste of your recipe in front."],gnd:["oil","#d9822b","Groundnut","Traditional aroma and taste, a favourite for tadka and deep frying."],cow:["ghee","#f5d76e","Cow Ghee","Fragrant, golden ghee for rotis, dal, rice and sweets."],buf:["ghee","#f8e9a8","Buffalo Ghee","Rich, creamy ghee for festive cooking and everyday tadka."],mfl:["honey","#e0951a","Multiflower","Honey from a blend of floral nectars. Great with tea, warm water or on its own."],sfl:["honey","#c8741a","Single Flower","Honey gathered mainly from one flower variety, with a distinct taste."]},AV=[];
+P.forEach(function(p){p.v.forEach(function(v,i){AV.push({id:p.id,v:i,l:p.n+" · "+v[0]})})});
+function lbl(y,tag,nm){return'<rect x="20" y="'+y+'" width="80" height="62" rx="6" fill="#fff"/>'+MARK.replace('<svg ','<svg x="26" y="'+(y+6)+'" width="22" height="22" color="#104d24" ')+'<text x="52" y="'+(y+18)+'" font-family="Arial Black,Arial" font-weight="900" font-size="11" fill="#104d24">ATIRIS</text><text x="52" y="'+(y+26)+'" font-family="Arial" font-size="5.5" letter-spacing="1" font-weight="700" fill="#fbaa13">TRUE FOODS</text><rect x="20" y="'+(y+33)+'" width="80" height="13" fill="#104d24"/><text x="60" y="'+(y+43)+'" text-anchor="middle" font-family="Arial" font-weight="700" font-size="8" fill="#fff">'+tag+'</text><text x="60" y="'+(y+57)+'" text-anchor="middle" font-family="Arial" font-weight="700" font-size="7.5" fill="#104d24">'+nm+'</text>'}
+function pimg(k,id){var q=PI[id],c=q[1],g="#104d24",o="#fbaa13",a='<svg viewBox="0 0 120 170" role="img" aria-label="'+q[2]+' '+k+'">';
+  if(k==="oil")return a+'<rect x="44" y="3" width="32" height="14" rx="3" fill="'+g+'"/><path d="M46 17h28v14c20 8 36 20 36 44v78a14 14 0 0 1-14 14H24a14 14 0 0 1-14-14V75c0-24 16-36 36-44z" fill="'+c+'" stroke="'+g+'" stroke-width="3"/><rect x="10" y="45" width="100" height="4" fill="'+o+'" opacity=".0"/>'+lbl(76,"T-OIL",q[2]+" Oil")+'</svg>';
+  if(k==="ghee")return a+'<rect x="12" y="14" width="96" height="24" rx="5" fill="'+g+'"/><rect x="12" y="30" width="96" height="5" fill="'+o+'"/><rect x="8" y="38" width="104" height="120" rx="16" fill="'+c+'" stroke="'+g+'" stroke-width="3"/>'+lbl(62,"T-GHEE",q[2])+'</svg>';
+  return a+'<rect x="36" y="6" width="48" height="22" rx="5" fill="'+g+'"/><rect x="36" y="22" width="48" height="4" fill="'+o+'"/><path d="M40 28h40c18 6 28 18 28 38v82a12 12 0 0 1-12 12H24a12 12 0 0 1-12-12V66c0-20 10-32 28-38z" fill="'+c+'" stroke="'+g+'" stroke-width="3"/>'+lbl(70,"T-HONEY",q[2]+" Honey")+'</svg>'}
+function AF(){try{return JSON.parse(sg("tf-aff")||"null")}catch(e){return null}}
+function pm(n){var a=AF();return a?n*(1-a.p/100):n}
+function ps(n){var a=AF();return a?'<s>'+inr(n)+'</s> <b>'+inr(pm(n))+'</b>':inr(n)}
+function afBanner(){var a=AF();return a?'<div class="box" style="margin-bottom:16px;background:var(--n);color:#fff"><b>🎉 Special offer from '+esc(a.l)+': '+a.p+'% off MRP</b> applied to all prices on this page.</div>':""}
+function bkP(){var oil=BK.o.reduce(function(a,id){return a+PM[id].v[1][1]},0),g=PM[BK.gh].v[0][1],h=PM[BK.ho].v[0][1],ad=BK.add.reduce(function(a,x){return a+PM[x.id].v[x.v][1]*x.q},0),t=pm(oil+g+h+ad),c=CP.a?Math.min(500,t):0;return{oil:oil,g:g,h:h,ad:ad,t:t,c:c,n:t-c}}
+function ob(list,sel){return list.map(function(p){return'<option value="'+p[0]+'"'+(p[0]===sel?" selected":"")+'>'+p[1]+'</option>'}).join("")}
+function lst(c){return P.filter(function(p){return p.c===c}).map(function(p){return[p.id,p.n]})}
+function bkOil(k,v){BK.o[k]=v;bkR()}
+function bkSet(k,v){BK[k]=v;bkR()}
+function bkAdd(){BK.add.push({id:"sun",v:0,q:1});bkR()}
+function bkRm(i){BK.add.splice(i,1);bkR()}
+function bkAv(i,n){var a=AV[n];BK.add[i].id=a.id;BK.add[i].v=a.v;bkR()}
+function bkAq(i,q){BK.add[i].q=+q;bkR()}
+function bkR(){
+  var oc=lst("Edible Oils"),L=function(t,h){return'<label class="note">'+t+'<select onchange="'+h+'">'};
+  var oi=[0,1,2].map(function(k){return L("Month "+(k+1)+" · 5 L oil pack",'bkOil('+k+',this.value)')+ob(oc,BK.o[k])+'</select></label>'}).join("");
+  var qo=function(s){var o="";for(var k=1;k<=20;k++)o+='<option'+(k===s?" selected":"")+'>'+k+'</option>';return o};
+  var ad=BK.add.map(function(x,i){var cur=AV.map(function(a,n){return a.id===x.id&&a.v===x.v?n:-1}).filter(function(n){return n>=0})[0];return'<div class="cr"><select style="flex:2" onchange="bkAv('+i+',this.value)">'+AV.map(function(a,n){return'<option value="'+n+'"'+(n===cur?" selected":"")+'>'+a.l+'</option>'}).join("")+'</select><select style="flex:1" onchange="bkAq('+i+',this.value)">'+qo(x.q)+'</select><button type="button" class="btn" onclick="bkRm('+i+')">Remove</button></div>'}).join("");
+  document.getElementById("bkc").innerHTML='<div class="two">'+oi+'</div><div class="two" style="margin-top:12px">'+L("Ghee · 500 ml","bkSet(\'gh\',this.value)")+ob(lst("Ghee"),BK.gh)+'</select></label>'+L("Honey · 500 g","bkSet(\'ho\',this.value)")+ob(lst("Honey"),BK.ho)+'</select></label></div><h3 style="margin:22px 0 4px;color:var(--n)">Add-ons <span class="note">(paid additionally)</span></h3>'+ad+'<button type="button" class="btn" onclick="bkAdd()">+ Add-on product</button>';
+  var p=bkP(),m=me(),R2=function(n,q,pr){return'<tr><td>'+n+'</td><td>'+q+'</td><td>'+ps(pr)+'</td></tr>'};
+  var cp=m?(m.coupon&&m.coupon.used?'<p class="note">Welcome coupon already used.</p>':'<label class="note"><input type="checkbox" style="width:auto;min-height:0" '+(CP.a?"checked":"")+' onchange="CP.a=this.checked;bkR()"> Apply ₹500 welcome coupon (WELCOME500)</label>'):'<p class="note">🎁 <a href="#unit-truefoods-account" style="text-decoration:underline">Create an account</a> to get a ₹500 welcome coupon.</p>';
+  document.getElementById("bks").innerHTML='<h3>Your 3-month basket</h3><div class="tw"><table><tr><th>Item</th><th>Qty</th><th>MRP</th></tr>'+BK.o.map(function(id,k){return R2(PM[id].n+" (month "+(k+1)+")","5 L",PM[id].v[1][1])}).join("")+R2(PM[BK.gh].n,"500 ml",p.g)+R2(PM[BK.ho].n,"500 g",p.h)+BK.add.map(function(x){return R2("Add-on: "+PM[x.id].n+" "+PM[x.id].v[x.v][0],"× "+x.q,PM[x.id].v[x.v][1]*x.q)}).join("")+(p.c?'<tr><td>Welcome coupon</td><td></td><td>−'+inr(p.c)+'</td></tr>':"")+'<tr><th>Total</th><th></th><th>'+inr(p.n)+'</th></tr></table></div>'+cp+'<p class="note"><b>Supply plan:</b> '+MO.map(function(x,k){return x+' — '+PM[BK.o[k]].n+' 5 L'+(k===0?" + ghee, honey"+(BK.add.length?" + add-ons":""):"")}).join(" · ")+'</p>'}
+function bkTxt(){var p=bkP(),a=AF();return"Family Basket: oil "+BK.o.map(function(i){return PM[i].n}).join(" + ")+" (3×5 L), "+PM[BK.gh].n+" 500 ml, "+PM[BK.ho].n+" 500 g"+(BK.add.length?" · Add-ons: "+BK.add.map(function(x){return PM[x.id].n+" "+PM[x.id].v[x.v][0]+" ×"+x.q}).join(", "):"")+(a?" · Affiliate "+a.c+" −"+a.p+"%":"")+(p.c?" · coupon −"+inr(p.c):"")+" · Total "+inr(p.n)}
+
+function isServiceableLocal(pin){
+  if(!/^\d{6}$/.test(pin))return false;
+  var prefix=parseInt(pin.slice(0,3),10);
+  return prefix>=500 && prefix<=509;
+}
+function checkServiceability(pin,box,btn){
+  if(!/^\d{6}$/.test(pin)){box.innerHTML="";btn.disabled=false;return}
+  fetch(CFG.apiBase+"/serviceability?pincode="+encodeURIComponent(pin))
+    .then(function(r){if(!r.ok)throw new Error();return r.json()})
+    .then(function(d){applyServiceabilityUI(d.serviceable,box,btn)})
+    .catch(function(){applyServiceabilityUI(isServiceableLocal(pin),box,btn)});
+}
+function applyServiceabilityUI(ok,box,btn){
+  if(ok){
+    box.innerHTML='<div class="ok-box">✓ Deliverable to your location</div>';
+    btn.disabled=false;
+  }else{
+    box.innerHTML='<div class="err-box">not serviceable in your location yet</div>';
+    btn.disabled=true;
+  }
+}
+
+function bkInit(){
+  var m=me();CP.a=!!(m&&m.coupon&&!m.coupon.used);bkR();
+  var f=document.getElementById("bf"),locBtn=document.getElementById("bkloc"),locMsg=document.getElementById("bklocmsg"),srvBox=document.getElementById("bksrv"),subBtn=document.getElementById("bksub");
+  if(m){
+    f.name.value=m.name||"";
+    f.email.value=m.email||"";
+    if(m.phone){
+      f.phone.value=m.phone;
+      f.phone.readOnly=true;
+    }
+  }
+  f.pincode.addEventListener("input",function(){
+    var v=f.pincode.value.trim();
+    if(v.length===6)checkServiceability(v,srvBox,subBtn);
+    else{srvBox.innerHTML="";subBtn.disabled=false;}
+  });
+  locBtn.onclick=function(){
+    if(!navigator.geolocation){locMsg.textContent="Geolocation is not supported by your browser.";return}
+    locMsg.textContent="Detecting your location…";
+    navigator.geolocation.getCurrentPosition(function(pos){
+      var lat=pos.coords.latitude,lon=pos.coords.longitude;
+      fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat="+lat+"&lon="+lon)
+        .then(function(r){return r.json()})
+        .then(function(data){
+          var a=data.address||{};
+          var pin=(a.postcode||"").replace(/\D/g,"").slice(0,6);
+          var city=a.city||a.town||a.village||a.suburb||a.state_district||"";
+          var state=a.state||"";
+          if(pin)f.pincode.value=pin;
+          if(city)f.city.value=city;
+          if(state)f.state.value=state;
+          locMsg.textContent="Location detected ✓";
+          if(pin)checkServiceability(pin,srvBox,subBtn);
+        })
+        .catch(function(){locMsg.textContent="Could not resolve address automatically. Please enter Pincode, City & State."});
+    },function(){
+      locMsg.textContent="Location permission denied. Please enter Pincode, City & State manually.";
+    },{enableHighAccuracy:true,timeout:10000});
+  };
+
+  f.onsubmit=function(e){
+    e.preventDefault();
+    var d=new FormData(e.target),pin=String(d.get("pincode")||"").trim();
+    if(!isServiceableLocal(pin) && subBtn.disabled){
+      srvBox.innerHTML='<div class="err-box">not serviceable in your location yet</div>';
+      return;
+    }
+    var oid="TF"+String(Date.now()).slice(-6),p=bkP(),a=AF();
+    var fullAddr=d.get("addr")+", "+d.get("city")+", "+d.get("state")+" - "+pin;
+    var r={
+      t:new Date().toLocaleString(),
+      type:"Basket booking",
+      id:oid,
+      name:d.get("name"),
+      email:d.get("email"),
+      phone:d.get("phone"),
+      pincode:pin,
+      city:d.get("city"),
+      state:d.get("state"),
+      amt:Math.round(p.n),
+      aff:a?a.c:"",
+      add:BK.add.length?BK.add.map(function(x){return PM[x.id].n+" "+PM[x.id].v[x.v][0]+" ×"+x.q}).join(", "):"",
+      pay:d.get("pay"),
+      stage:"Booked",
+      basket:bkTxt(),
+      msg:"#"+oid+" · "+bkTxt()+" · "+fullAddr+" · "+d.get("pay")
+    };
+    var l=getLog("truefoods");l.unshift(r);ss("apex-log-truefoods",JSON.stringify(l));
+    fetch(CFG.apiBase+"/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(r)}).catch(function(){});
+    var u=me();
+    if(u){
+      var em=u.email;
+      var updated=Object.assign({},u);
+      delete updated.email;
+      if(!updated.phone && d.get("phone"))updated.phone=d.get("phone");
+      if(CP.a && updated.coupon)updated.coupon.used=true;
+      putU(em,updated);
+    }
+    e.target.outerHTML='<div><h3>Basket booked ✓</h3><p>Booking number <b>'+esc(oid)+'</b> · Total <b>'+inr(p.n)+'</b></p>'+renderTracker("Booked")+'<p class="note" style="margin-top:12px">You can view live status updates anytime in <b>My account</b>.</p></div>';
+    navbar();
+  };
+}
+
+/* Blinkit-Style Left Side Menu in Products */
+function setProdCat(cat){
+  PROD_CAT=cat;
+  var host=document.getElementById("prod-view-host");
+  if(host)host.innerHTML=prodPage();
+}
+
+function prodPage(){
+  var cats=[
+    ["All","All Essentials","🗂️",P.length],
+    ["Edible Oils","T-Oil (Edible Oils)","🛢️",P.filter(function(p){return p.c==="Edible Oils"}).length],
+    ["Ghee","T-Ghee (Dairy Ghee)","🫙",P.filter(function(p){return p.c==="Ghee"}).length],
+    ["Honey","T-Honey (Pure Honey)","🍯",P.filter(function(p){return p.c==="Honey"}).length]
+  ];
+  var sideHtml='<aside class="blink-sidebar" aria-label="Product categories">'+
+    '<div class="blink-sb-title">Categories</div>'+
+    cats.map(function(c){
+      var act=PROD_CAT===c[0];
+      return'<button type="button" class="blink-cat-btn'+(act?' active':'')+'" onclick="setProdCat(\''+c[0]+'\')">'+
+        '<span class="blink-cat-left"><span class="blink-cat-ico">'+c[2]+'</span><span>'+c[1]+'</span></span>'+
+        '<span class="blink-cat-cnt">'+c[3]+'</span>'+
+      '</button>';
+    }).join("")+
+  '</aside>';
+
+  var secMeta={
+    "Edible Oils":["T-Oil","Everyday cooking oils in 1 L and 5 L packs."],
+    "Ghee":["T-Ghee","Cow and buffalo ghee in a 500 ml jar."],
+    "Honey":["T-Honey","Multiflower and single flower honey in a 500 g bottle."]
+  };
+  var visibleCats=PROD_CAT==="All"?["Edible Oils","Ghee","Honey"]:[PROD_CAT];
+
+  var rightHtml='<div>'+visibleCats.map(function(catName){
+    var s=secMeta[catName];
+    return'<div style="margin-bottom:32px"><h2 style="margin-top:0">'+s[0]+'</h2><p class="sub">'+s[1]+'</p><div class="grid">'+P.filter(function(p){return p.c===catName}).map(function(p){
+      var q=PI[p.id];
+      return'<div class="pc"><div class="pi">'+pimg(q[0],p.id)+'</div><h3>'+p.n+'</h3><span class="note">'+s[0]+' · '+p.c+'</span><p style="margin:0">'+q[3]+'</p>'+p.v.map(function(v){return'<div><b>'+v[0]+'</b> · MRP '+ps(v[1])+'</div>'}).join("")+'<p class="note" style="margin:4px 0 0">Store in a cool, dry place away from direct sunlight.</p><span class="chip c2">'+(p.c==="Edible Oils"?"5 L pack: choose in basket":"In every basket")+'</span></div>';
+    }).join("")+'</div></div>';
+  }).join("")+'</div>';
+
+  return'<div class="prod-layout">'+sideHtml+rightHtml+'</div>';
+}
+
+function unit(u,pg){
+  var id=u.id,i=U.indexOf(u),sh=id==="truefoods",b="#unit-"+id,sv=SV[id],body="",tail="";
+  document.title=u.n+" — Atiris Foundation";
+  var chips=U.filter(function(x){return x.id!==id}).map(function(x){return'<a href="#unit-'+x.id+'">'+(x.sn||x.n)+'</a>'}).join("");
+  function hd(h,p,bt,c){return'<section class="band uhero'+(c?' sm':'')+'"><div class="w"><div><div class="eyebrow">0'+(i+1)+' · Atiris Foundation</div><h1>'+h+'</h1><p>'+p+'</p>'+bt+'</div>'+(c?'':art(id))+'</div></section>'}
+  if(pg==="why")body=hd("Why "+u.n,u.t+".",(sh?'<button type="button" class="btn a" onclick="openWhyPopup()">Ask the Two Questions</button>':""),1)+'<div class="w pg">'+(WY[id]||WY.d).map(function(x,k){return'<div class="row"><b>0'+(k+1)+'</b><div><h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p></div></div>'}).join("")+(sh?tfwhy():"")+'</div>';
+  else if(pg==="contact")body=hd("Contact us","We would love to hear from you.","",1)+'<div class="w pg"><div class="two"><div class="box">'+fm(id,["General enquiry","Feedback","Partnership"],"Send to "+u.n)+'</div><div class="box"><h3>Reach '+esc(u.n)+'</h3><p>hello@atirisfoundation.example<br>+91 40 0000 0000<br>Hyderabad, India</p><p class="note">Every message is logged in this business’s own data record.</p></div></div></div>';
+  else if(pg==="account")body=hd("My account",sh?"Create an account to receive your ₹500 coupon and track your basket status.":"Sign in or create your "+u.n+" account.","",1)+'<div class="w pg">'+acctBody(u)+'</div>';
+  else if(pg==="partners")body=hd("Partners",u.n+": partner programmes launching soon. Mail us to get the details.",'<a class="btn a" href="mailto:hello@atirisfoundation.example?subject='+encodeURIComponent("Partnership enquiry - "+u.n)+'">Mail us</a>',1)+'<div class="w pg">'+partBody(u)+'</div>';
+  else if(pg==="careers")body=hd("Careers",u.n+(sh?": we are hiring a Social Media Executive, a Category Manager and a Sales Consultant.":": join the team."),"",1)+'<div class="w pg">'+carBody(u)+'</div>';
+  else if(pg==="products"&&sh){
+    body=hd("Our products","T-Oil, T-Ghee and T-Honey: pack sizes and MRP. Available only through 3-month baskets.",'<a class="btn a" href="'+b+'-svc">Book a basket</a>',1)+'<div class="w pg">'+afBanner()+'<div id="prod-view-host">'+prodPage()+'</div><p class="note" style="margin-top:24px">All prices are MRP. Products are supplied through the Family Basket, with add-ons for extra quantity. Product details are sample text; send final copy to replace it.</p></div>'}
+  else if((pg==="svc"||pg==="cart")&&sh){
+    body=hd("Book your Family Basket","November launch. Baskets only — no single-product orders. We supply for three months.","",1)+'<div class="w pg">'+afBanner()+'<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">'+[["oil","sun","T-Oil","15 L · 3 × 5 L packs"],["ghee","cow","T-Ghee","500 ml jar"],["honey","mfl","T-Honey","500 g bottle"]].map(function(x){return'<div class="pc"><div class="pi">'+pimg(x[0],x[1])+'</div><h3>'+x[2]+'</h3><span class="note">'+x[3]+'</span></div>'}).join("")+'</div><h2 style="margin-top:36px">Family Basket · 4 members</h2><p class="sub">15 L oil (choose each 5 L pack), 500 ml ghee and 500 g honey, supplied over three months. Need more? Add any product as an add-on.</p><div id="bkc"></div><div class="two" style="margin-top:20px"><div class="box" id="bks"></div><div class="box"><h3>Book this basket</h3><form id="bf"><input name="name" placeholder="Full name" required><input name="phone" inputmode="numeric" placeholder="Mobile number (10 digits)" required><input name="email" type="email" placeholder="Email"><button type="button" class="btn" id="bkloc">📍 Use my live location</button><div class="note" id="bklocmsg"></div><div class="three"><input name="pincode" inputmode="numeric" maxlength="6" placeholder="Pincode" required><input name="city" placeholder="City" required><input name="state" placeholder="State" required></div><div id="bksrv"></div><textarea name="addr" rows="2" placeholder="House / Flat no., Street / Area" required></textarea><select name="pay"><option>Pay in full at start</option><option>Pay monthly on delivery</option></select><button class="btn p" id="bksub">Book basket</button></form><p class="note">All prices are MRP. Add-ons are charged in addition to the basket. Create an account to get a ₹500 welcome coupon.</p></div></div></div>';
+    tail="bask"}
+  else if(pg==="svc"){
+    var cards=sv?sv.map(function(x,k){return'<div class="box"><span class="bd">0'+(k+1)+'</span><h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p><p>'+x[2].map(function(c){return'<span class="chip c2">'+esc(c)+'</span>'}).join("")+'</p><button type="button" class="btn p" data-svc="'+esc(x[0])+'" onclick="pick(this.dataset.svc)">'+(id==="education"?"Register / Enquire":"Enquire")+'</button></div>'}).join(""):u.s.map(function(x,k){return'<div class="box"><span class="bd">0'+(k+1)+'</span><h3>'+esc(x)+'</h3><p>Delivered by '+esc(u.n)+' to the standards of Atiris Foundation.</p></div>'}).join("");
+    body=hd("Services",u.d,(id==="education"?'<a class="btn a" href="#education">Open Education Landing</a>':""),1)+'<div class="w pg"><div class="two">'+cards+'</div><h2 id="enq">'+(id==="education"?"Register or enquire":"Submit an enquiry")+'</h2><div class="two"><div class="box">'+fm(id,sv?sv.map(function(x){return x[0]}):["General enquiry"],id==="education"?"Submit registration":"Send enquiry",id==="education"?'<input name="grade" placeholder="Student grade / class">':"")+'</div><div class="box"><h3>What happens next</h3><p>The '+esc(u.n)+' team reviews your request and responds shortly. Every submission is logged in this business’s own data record.</p></div></div></div>'}
+  else body=hd(u.n,'<b>'+u.t+'</b> '+u.d,(sh?'<button type="button" class="btn a" onclick="openWhyPopup()">Why Us?</button> <a class="btn o" href="'+b+'-svc">Book a basket</a> <a class="btn o" href="'+b+'-products">Our products</a>':id==="education"?'<a class="btn a" href="#education">Education Landing</a> <a class="btn o" href="'+b+'-svc">Programs</a>':'<a class="btn a" href="'+b+'-svc">Explore services</a> <a class="btn o" href="'+b+'-contact">Contact us</a>'))+'<div class="w"><h2>What we do</h2><div class="two">'+u.s.map(function(x,k){return'<a class="box" href="'+(id==="education"&&k===0?"#education":b+"-svc")+'"><span class="bd">0'+(k+1)+'</span><h3>'+esc(x)+'</h3><p>'+(sv?esc(sv[k][1]):"Delivered by "+esc(u.n)+" to the standards of Atiris Foundation.")+'</p></a>'}).join("")+'</div>'+(sh?tfhome():"")+'<div class="box" style="margin-top:24px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between"><div><h3>Ready to get started?</h3><p style="margin:0">Talk to the '+esc(u.n)+' team.</p></div><a class="btn p" href="'+b+'-contact">Contact us</a></div></div>';
+  app.innerHTML='<div class="ubar"><div class="w"><a class="back" href="#home">← Atiris Foundation</a><div class="chips">'+chips+'</div></div></div>'+body+ft(u.n+", an Atiris Foundation company",id);
+  bind();
+  if(pg==="account")acctBind(u);
+  if(tail==="bask")bkInit();
+}
+var MARK='<svg viewBox="152 437 241 252" aria-hidden="true"><g fill="currentColor" stroke="currentColor" stroke-width="6" stroke-linejoin="round"><polygon points="210,445 322,445 293,553 183,553"/><polygon points="326,493 385,493 371,553 307,553"/><polygon points="176,572 238,572 222,633 160,633"/><polygon points="251,572 362,572 333,682 222,682"/></g></svg>';
+function logo(l){return MARK+'<span class="tx"><b>ATIRIS</b><em class="sl">'+l+'</em></span>'}
+function route(){
+  setMobMenu(false);
+  closeWhyPopup();
+  var h=(location.hash||"#home").slice(1);
+  if(h==="education"||h==="unit-education-landing"){
+    clearInterval(window.tm);DG.s=0;DG.q=0;R="education";LU=find("education");PR="";navbar();
+    var thE=Object.assign({n:"#03215D",hl:"#fff",ac2:"rgba(255,255,255,.72)",soft:"rgba(3,33,93,.06)",bd:"rgba(3,33,93,.16)"},LU&&LU.th);
+    Object.keys(thE).forEach(function(k){document.documentElement.style.setProperty("--"+k,thE[k])});
+    document.body.className="unit";
+    document.getElementById("lg").innerHTML=logo("Education");
+    window.scrollTo(0,0);
+    educationLanding();
+    return;
+  }
+  var m=h.match(/^unit-([a-z]+)(?:-(why|svc|contact|cart|products|partners|careers|account))?$/),lu=m?find(m[1]):null;
+  if(m&&!lu){location.hash="home";return}
+  var am=h.match(/^aff-([A-Za-z0-9]+)-(\d{1,2})$/);
+  if(am){var cd=am[1].toUpperCase(),ax=affs(),pc=Math.min(50,+am[2]);if(ax[cd]){ax[cd].k=(ax[cd].k||0)+1;ss("tf-affs",JSON.stringify(ax))}ss("tf-aff",JSON.stringify({c:cd,p:pc,l:ax[cd]?ax[cd].l:cd}));location.hash="unit-truefoods-svc";return}
+  var bm=h.match(/^backend-([a-z]+)(?:-(admin|customers|sales))?$/),lm=h.match(/^login-([a-z]+)$/);
+  PR=bm?bm[1]:lm?lm[1]:"";
+  if(h==="dashboard"){location.hash=curAuth()?"backend-"+curAuth():"home";return}
+  clearInterval(window.tm);DG.s=0;DG.q=0;R=h;LU=lu;navbar();
+  var tu=lu||(PR?find(PR):null);document.getElementById("lg").innerHTML=logo(tu?tu.lb:PR==="membership"?"Membership":"Foundation");
+  var th=Object.assign({n:"#03215D",hl:"#fff",ac2:"rgba(255,255,255,.7)",soft:"rgba(3,33,93,.06)",bd:"rgba(3,33,93,.16)"},tu&&tu.th),rs=document.documentElement.style;Object.keys(th).forEach(function(k){rs.setProperty("--"+k,th[k])});document.body.className=tu?"unit":"";
+  window.scrollTo(0,0);
+  if(lu)unit(lu,m[2]||"");
+  else if(h==="login")location.replace("#home");
+  else if(lm)loginP(lm[1]);
+  else if(bm)backendP(bm[1],bm[2]||"");
+  else if(h==="membership")member();
+  else if(h==="notifications")notif();
+  else if(h==="account")location.replace("#home");
+  else if(h==="businesses")bizpage();
+  else home();
+}
+
+function bgSvg(){var id=LU?LU.id:(PR&&PR!=="membership"?PR:""),cx=1010,cy=210,o='<svg viewBox="0 0 1200 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="dp" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="currentColor" opacity=".16"/></pattern></defs><rect width="1200" height="480" fill="url(#dp)"/><circle class="g" cx="'+cx+'" cy="'+cy+'" r="180"/>',k,a,x,y,pts=[];
+  [120,200,290,390].forEach(function(r){o+='<circle class="l" cx="'+cx+'" cy="'+cy+'" r="'+r+'"/>'});
+  [0,34,68].forEach(function(d){o+='<path class="l" d="M0 '+(380+d)+'C200 '+(320+d)+' 380 '+(440+d)+' 600 '+(380+d)+'S1000 '+(320+d)+' 1200 '+(370+d)+'"/>'});
+  if(!id){for(k=0;k<7;k++){a=k*Math.PI*2/7-Math.PI/2;pts.push([cx+Math.cos(a)*200,cy+Math.sin(a)*200])}
+    pts.forEach(function(p,n){var q=pts[(n+1)%7],z=pts[(n+2)%7];o+='<path class="l" d="M'+p[0]+' '+p[1]+'L'+q[0]+' '+q[1]+'M'+p[0]+' '+p[1]+'L'+cx+' '+cy+'" style="opacity:.22"/><path class="l" d="M'+p[0]+' '+p[1]+'L'+z[0]+' '+z[1]+'" style="opacity:.09"/><circle class="d" cx="'+p[0]+'" cy="'+p[1]+'" r="7"/>'});o+='<circle class="d" cx="'+cx+'" cy="'+cy+'" r="12"/>'}
+  else{[[200,.5],[290,2.6],[390,4.4],[120,5.3]].forEach(function(p){x=cx+Math.cos(p[1])*p[0];y=cy+Math.sin(p[1])*p[0];o+='<circle class="d" cx="'+x+'" cy="'+y+'" r="8"/>'});
+    o+='<g class="m" transform="translate(770 -30) scale(1.95)">'+(AR[id]||"")+'</g>'}
+  return o+'</svg>'}
+function paintBg(){document.querySelectorAll(".band").forEach(function(b){if(!b.querySelector(":scope>.bgart")){var d=document.createElement("div");d.className="bgart";d.setAttribute("aria-hidden","true");d.innerHTML=bgSvg();b.insertBefore(d,b.firstChild)}})}
+new MutationObserver(paintBg).observe(app,{childList:true});
+window.addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
