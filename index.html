@@ -153,7 +153,7 @@ body.unit .dg{background:var(--n);box-shadow:0 6px 20px rgba(0,0,0,.28),0 0 0 2p
 .dgp .it{display:grid;grid-template-columns:36px 1fr;gap:10px;margin:0 0 12px;font-size:14px}.dgp .it b{display:block;color:var(--n)}.dgp .it i{font-style:normal;font-size:24px}
 .dgp .btn{margin:0 6px 6px 0}
 
-/* Education Landing Showcase Card */
+/* Unacademy-Inspired Education Hub UI (Grades 6-10) */
 .edu-badge-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
 .edu-pill{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
 .edu-card-panel{background:#fff;color:var(--tx);border-radius:24px;padding:24px;box-shadow:0 12px 30px rgba(0,0,0,.18)}
@@ -163,6 +163,17 @@ body.unit .dg{background:var(--n);box-shadow:0 6px 20px rgba(0,0,0,.28),0 0 0 2p
 .edu-meter-top{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--n)}
 .edu-bar{height:8px;border-radius:999px;background:var(--soft);overflow:hidden;margin-top:6px}
 .edu-bar>i{display:block;height:100%;background:var(--n);border-radius:999px}
+.grade-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.gtab{min-height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--n);background:#fff;color:var(--n);font:700 14px "Helvetica Neue",Arial,sans-serif;cursor:pointer}
+.gtab.on{background:var(--n);color:#fff}
+.edu-detail-box{background:var(--soft);border:1px solid var(--bd);border-radius:24px;padding:24px;margin-bottom:24px}
+.poll-opt{display:block;width:100%;text-align:left;min-height:42px;padding:10px 14px;margin:6px 0;border-radius:14px;border:1px solid var(--bd);background:#fff;color:var(--tx);font:600 14px "Helvetica Neue",Arial,sans-serif;cursor:pointer}
+.poll-opt:hover{border-color:var(--n)}
+.poll-opt.picked{background:var(--n);color:#fff;border-color:var(--n)}
+.faq-item{padding:16px 0;border-top:1px solid var(--bd)}
+.faq-item:last-child{border-bottom:1px solid var(--bd)}
+.faq-item h3{margin:0 0 6px;color:var(--n);font-size:17px}
+.faq-item p{margin:0;color:var(--mu)}
 
 /* Per-business User Login Card */
 .auth-card{max-width:460px;margin:0 auto;border:1px solid var(--bd);border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 10px 28px rgba(0,0,0,.07)}
@@ -212,9 +223,11 @@ body{background:radial-gradient(1000px 520px at 100% 0,var(--soft),transparent 6
 var CFG={googleClientId:window.ATIRIS_GOOGLE_CLIENT_ID||"",authApi:"/api/auth",apiBase:"/api"},GOK="";
 var STAGES=["Booked","Team call","Delivery scheduled","Delivered"];
 var AUTH_MODE="login";
+var EDU_GRADE="Grade 8";
+var EDU_POLL_PICK=-1;
 var U=[
 {id:"consultancy",lb:"Consultancy",n:"Atiris Consultancy",sn:"Consultancy",i:"🧭",h:222,t:"Clarity for every decision",d:"A consulting and managed-services business with three distinct consulting models.",s:["Productized Consulting","Customized Consulting","Human Consulting"],k:"Part of Atiris Foundation"},
-{id:"education",lb:"Education",n:"Atiris Education",sn:"Education",i:"🎓",h:205,t:"Learning without limits",d:"Academic tuition for 90%+ outcomes and summer camps for experiential learning across Grades 6–10.",s:["90%+ Tuitions (Grades 6–10)","Summer Camps (Grades 6–10)"],k:"Part of Atiris Foundation"},
+{id:"education",lb:"Education",n:"Atiris Education",sn:"Education",i:"🎓",h:205,t:"Learning without limits",d:"Structured batches, practice tests and summer camps built for 90%+ outcomes across Grades 6–10.",s:["90%+ Tuitions (Grades 6–10)","Summer Camps (Grades 6–10)","Practice & Doubt Clinics"],k:"Part of Atiris Foundation"},
 {id:"truefoods",lb:"True Foods",th:{n:"#104d24",hl:"#fbaa13",ac2:"#fbaa13",soft:"rgba(16,77,36,.08)",bd:"rgba(16,77,36,.2)"},n:"Atiris True Foods",sn:"True Foods",i:"🌿",h:100,t:"True quality, True trust, and True goodness",d:"Trusted, traceable and consistent food products, brought directly to households.",s:["Edible Oils (T-Oil)","Ghee (T-Ghee)","Honey (T-Honey)"],k:"Part of Atiris Foundation"},
 {id:"sales",lb:"Sales",n:"Atiris Sales",sn:"Sales",i:"📈",h:28,t:"Reach that delivers",d:"Sales and distribution that connect products with the customers who need them.",s:["Distribution","Channel partnerships","Customer outreach"],k:"Part of Atiris Foundation"},
 {id:"health",lb:"Infinite Health",n:"Atiris Infinite Health",sn:"Infinite Health",i:"🩺",h:350,t:"Care without limits",d:"Health and wellness services focused on long-term wellbeing.",s:["Healthcare services","Wellness programmes","Preventive care"],k:"Part of Atiris Foundation"},
@@ -283,26 +296,76 @@ function add(id,v){var x=cart.filter(function(c){return c.p===id&&c.v===v})[0];x
 function qty(i,d){cart[i].q+=d;if(cart[i].q<1)cart.splice(i,1);save();route()}
 function tot(){return cart.reduce(function(a,x){return a+x.q*PM[x.p].v[x.v][1]},0)}
 
-/* Education — Grades 6–10 only (Class 11 & 12 removed) */
+/* Education — Unacademy-inspired hub strictly for Grades 6–10 (Class 11 & 12 removed) */
+var EDU_GRADES={
+  "Grade 6":{track:"Foundations & Curiosity",subjects:"Maths · Science · English · Social Studies",focus:"Building number sense, scientific observation, and structured reading/writing habits.",batch:"Morning & Evening Batches · Weekly Concept Quiz"},
+  "Grade 7":{track:"Concept Bridge",subjects:"Maths · Science · English · Social Studies",focus:"Connecting core definitions to word problems, experiments, and analytical answers.",batch:"Small-Group Batches · Fortnightly Practice Tests"},
+  "Grade 8":{track:"Analytical Leap",subjects:"Maths · Science · English · Social Studies",focus:"Strengthening algebra, geometry, science fundamentals, and structured answer writing.",batch:"Target 90%+ Batch · Doubt Clinics & Chapter Tests"},
+  "Grade 9":{track:"High-School Core",subjects:"Maths · Science · English · Social Studies",focus:"Mastering rigorous problem-solving, lab/theory concepts, and exam time management.",batch:"Intensive 90%+ Batch · Weekly Mock & Review"},
+  "Grade 10":{track:"Board Mastery",subjects:"Maths · Science · English · Social Studies",focus:"Complete syllabus mastery, sample paper drills, and accuracy checkpoints for board exams.",batch:"Board 90%+ Track · Full-Length Tests & Doubt Support"}
+};
+var EDU_POLL={
+  q:"Quick Concept Check (Grade 8 Maths): If 3x + 5 = 20, what is the value of x?",
+  opts:["x = 3","x = 5","x = 15","x = 25"],
+  ans:1,
+  exp:"Subtract 5 from both sides to get 3x = 15, then divide by 3 to get x = 5."
+};
 var SV={consultancy:[["Productized Consulting","Standardized, structured consulting solutions with clearly defined deliverables and packages.",["Fixed scope","Defined deliverables","Faster start"]],["Customized Consulting","Tailor-made consulting solutions designed around your individual requirements.",["Discovery workshop","Bespoke roadmap","Flexible engagement"]],["Human Consulting","Human-led professional expertise, strategic advice and execution support.",["Senior advisors","Strategic guidance","Hands-on execution"]]],
-education:[["90%+ Tuitions (Grades 6–10)","Academic tuition programmes for Grades 6–10 designed to build strong fundamentals and 90%+ outcomes.",["Grades 6–10","Structured curriculum","Regular tests"]],["Summer Camps (Grades 6–10)","Experiential learning, hands-on projects and skill workshops for Grades 6–10 beyond the classroom.",["Grades 6–10","Hands-on projects","Skill workshops"]]]};
+education:[["90%+ Tuitions (Grades 6–10)","Structured academic batches for Grades 6–10 with concept classes, regular tests, and doubt clinics.",["Grades 6–10","Structured syllabus","Tests & practice"]],["Summer Camps (Grades 6–10)","Hands-on skill labs, projects, and interactive challenges for Grades 6–10.",["Grades 6–10","Hands-on projects","Skill workshops"]],["Diagnostic & Doubt Clinics (Grades 6–10)","Targeted concept check-ins and one-on-one doubt resolution for Grades 6–10 learners.",["Grades 6–10","Concept check","Mentor guidance"]]]};
 var WY={d:[["Backed by Atiris Foundation","The governance, scale and standards of a trusted group."],["Dedicated team","Specialists focused on what you need."],["Transparent process","Clear steps and honest communication."],["Measured outcomes","Every interaction is tracked and reviewed."]],
 consultancy:[["Three ways to engage","Choose productized packages, customized solutions or human-led advisory."],["Clear deliverables","Know what you get, when you get it and what it costs."],["Experts who execute","Advice is backed by hands-on execution support."],["Managed services","Ongoing support after the project, not just a report."]],
-education:[["Results-focused (Grades 6–10)","Programmes built around concept mastery and 90% and above outcomes for Grades 6–10."],["Learning beyond books","Summer camps and labs for Grades 6–10 that build practical skills and confidence."],["Caring mentors","Small groups and regular feedback for every student in Grades 6–10."],["Easy registration","Enquire or book a diagnostic session online in minutes."]],
+education:[["90%+ outcome focus (Grades 6–10)","Structured learning paths, regular tests, and concept revision tailored for Grades 6–10."],["Interactive learning beyond books","Summer camps and practice labs for Grades 6–10 that build real confidence."],["Active doubt & test feedback","Clear explanations and regular progress checks so no learner falls behind in Grades 6–10."],["Simple goal-first onboarding","Pick your grade (6–10), test a quick concept check, and book a diagnostic in seconds."]],
 truefoods:[["True quality","Uncompromised quality through responsible sourcing and consistent standards."],["True trust","Trusted, traceable and consistent food products brought directly to households."],["True goodness","Cultivator- and customer-centric, environment-centric business initiatives."],["Giving back","We promote non-commercial food cultivation and consumption, and support medical research."]]};
 
-function eduLandingSections(){
-  var grades=["Grade 6","Grade 7","Grade 8","Grade 9","Grade 10"].map(function(g,idx){
-    return'<div class="box"><span class="bd">0'+(idx+1)+'</span><h3>'+g+'</h3><p>Concept mastery, guided practice sheets, and regular progress reviews tailored for '+g+'.</p><button type="button" class="btn p" onclick="pickEduGrade(\''+g+'\')">Enquire for '+g+'</button></div>';
+function eduGoalPickerHtml(){
+  var pills=Object.keys(EDU_GRADES).map(function(g){
+    return'<button type="button" class="gtab'+(g===EDU_GRADE?' on':'')+'" onclick="setEduGrade(\''+g+'\')">'+g+'</button>';
   }).join("");
-  var steps=[["01","Diagnostic & Goal Mapping","Assess current concept clarity across core subjects for Grades 6–10 and set clear learning milestones."],["02","Structured Weekly Sessions","Interactive concept teaching, doubt solving, and guided practice in small batches."],["03","Assessments & Parent Updates","Regular topic checks, actionable feedback, and transparent progress tracking."],["04","Experiential Camps & Labs","Hands-on projects and summer workshops that build curiosity and real-world confidence."]].map(function(s){
+  return'<div class="grade-tabs" role="tablist" aria-label="Select Grade 6 to 10">'+pills+'</div><div id="edu-grade-panel"></div>';
+}
+function renderEduGradePanel(){
+  var el=document.getElementById("edu-grade-panel");
+  if(!el)return;
+  var info=EDU_GRADES[EDU_GRADE]||EDU_GRADES["Grade 8"];
+  el.innerHTML='<div class="edu-detail-box"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center"><span class="chip c2" style="margin:0;font-weight:700">'+EDU_GRADE+' · '+esc(info.track)+'</span><span class="note"><b>'+esc(info.batch)+'</b></span></div><h3 style="margin:12px 0 6px;color:var(--n)">'+esc(info.subjects)+'</h3><p style="margin:0 0 14px">'+esc(info.focus)+'</p><button type="button" class="btn p" onclick="pickEduGrade(\''+EDU_GRADE+'\')">Book '+EDU_GRADE+' Diagnostic / Enquire →</button></div>';
+  var selEl=document.getElementById("edu-grade-sel");
+  if(selEl)selEl.value=EDU_GRADE;
+}
+function setEduGrade(g){
+  EDU_GRADE=g;
+  document.querySelectorAll(".gtab").forEach(function(b){b.classList.toggle("on",b.textContent.trim()===g)});
+  renderEduGradePanel();
+}
+function eduPollHtml(){
+  var opts=EDU_POLL.opts.map(function(o,idx){
+    return'<button type="button" class="poll-opt'+(EDU_POLL_PICK===idx?' picked':'')+'" onclick="pickEduPoll('+idx+')">'+esc(o)+'</button>';
+  }).join("");
+  var fb=EDU_POLL_PICK>=0
+    ?'<div class="'+(EDU_POLL_PICK===EDU_POLL.ans?'ok-box':'err-box')+'" style="margin-top:10px">'+(EDU_POLL_PICK===EDU_POLL.ans?'✓ Correct! ':'Not quite — Answer: <b>'+esc(EDU_POLL.opts[EDU_POLL.ans])+'</b>. ')+esc(EDU_POLL.exp)+'</div>'
+    :'<p class="note" style="margin:8px 0 0">Select an option to reveal the explanation (Unacademy-style live check).</p>';
+  return'<div class="box"><h3>Live Concept Poll · Grades 6–10</h3><p style="font-weight:600;color:var(--n)">'+esc(EDU_POLL.q)+'</p>'+opts+fb+'</div>';
+}
+function pickEduPoll(idx){
+  EDU_POLL_PICK=idx;
+  var box=document.getElementById("edu-poll-wrap");
+  if(box)box.innerHTML=eduPollHtml();
+}
+function eduLandingSections(){
+  var pillars=[["01","Structured Syllabus & Batches","Topic-wise lessons mapped to Grades 6–10 fundamentals with clear weekly goals."],["02","Regular Tests & Practice","Timed practice sets and chapter checks to build speed, accuracy, and 90%+ readiness."],["03","Doubt Clinics & Mentoring","Dedicated doubt-clearing support and mentor feedback so learners stay on track."],["04","Summer Camps & Skill Labs","Hands-on workshops and projects for Grades 6–10 beyond textbook learning."]].map(function(s){
     return'<div class="row"><b>'+s[0]+'</b><div><h3>'+s[1]+'</h3><p>'+s[2]+'</p></div></div>';
   }).join("");
-  return'<h2>Grades 6 to 10 Focus</h2><p class="sub">Dedicated academic support exclusively for Grades 6–10.</p><div class="grid">'+grades+'</div>'+
-    '<h2>How Atiris Education Works</h2><div class="box">'+steps+'</div>'+
-    '<h2 id="enq">Book a Diagnostic / Enquire (Grades 6–10)</h2><div class="two"><div class="box">'+fm("education",["90%+ Tuitions (Grades 6–10)","Summer Camps (Grades 6–10)","Free Diagnostic Session"],"Submit enquiry",'<select name="grade" id="edu-grade-sel" required><option value="">Select Grade (6–10)</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option></select>')+'</div><div class="box"><div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;color:var(--n)">'+logo("Education")+'</div><h3>Atiris Education · Grades 6–10</h3><p>Our academic team reviews every Grade 6–10 enquiry and schedules a diagnostic or callback with clear next steps.</p><p class="note">Every submission is recorded directly in the Atiris Education backend log.</p></div></div>';
+  var faqs=[["Which classes does Atiris Education cover?","Atiris Education focuses exclusively on Grades 6 through 10 (90%+ academic tuitions and summer camps)."],
+    ["How do I start with a diagnostic or summer camp enquiry?","Choose your grade (Grade 6–10) above, click Enquire, and submit the quick form below—our team follows up with next steps."],
+    ["Are both regular academic tuitions and summer camps available for Grades 6–10?","Yes, learners in Grades 6–10 can enquire for 90%+ academic batches, summer camps, or a diagnostic session."]].map(function(f){
+    return'<div class="faq-item"><h3>'+f[0]+'</h3><p>'+f[1]+'</p></div>';
+  }).join("");
+  return'<h2>Choose Your Grade (Grades 6–10)</h2><p class="sub">Pick a grade to view subjects, batch focus, and jump straight into registration.</p>'+eduGoalPickerHtml()+
+    '<h2>How Learning Works at Atiris Education</h2><div class="box">'+pillars+'</div>'+
+    '<h2 id="enq">Start Learning · Book a Diagnostic (Grades 6–10)</h2><div class="two"><div class="box">'+fm("education",["90%+ Tuitions (Grades 6–10)","Summer Camps (Grades 6–10)","Free Diagnostic Session"],"Submit enquiry",'<select name="grade" id="edu-grade-sel" required><option value="">Select Grade (6–10)</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option></select>')+'</div><div id="edu-poll-wrap">'+eduPollHtml()+'</div></div>'+
+    '<h2>Frequently Asked Questions</h2><div class="box">'+faqs+'</div>';
 }
 function pickEduGrade(g){
+  EDU_GRADE=g;
   var selEl=document.getElementById("edu-grade-sel");
   if(selEl)selEl.value=g;
   var enq=document.getElementById("enq");
@@ -760,17 +823,20 @@ function unit(u,pg){
     tail="bask"}
   else if(pg==="svc"){
     var cards=sv?sv.map(function(x,k){return'<div class="box"><span class="bd">0'+(k+1)+'</span><h3>'+x[0]+'</h3><p>'+x[1]+'</p><p>'+x[2].map(function(c){return'<span class="chip c2">'+c+'</span>'}).join("")+'</p><button class="btn p" onclick="pick(\''+x[0]+'\')">'+(id==="education"?"Register / Enquire":"Enquire")+'</button></div>'}).join(""):u.s.map(function(x,k){return'<div class="box"><span class="bd">0'+(k+1)+'</span><h3>'+x+'</h3><p>Delivered by '+u.n+' to the standards of Atiris Foundation.</p></div>'}).join("");
-    var extraField=id==="education"?'<select name="grade" required><option value="">Select Grade (6–10)</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option></select>':"";
-    body=hd("Services",u.d,"",1)+'<div class="w pg"><div class="two">'+cards+'</div><h2 id="enq">'+(id==="education"?"Register or enquire":"Submit an enquiry")+'</h2><div class="two"><div class="box">'+fm(id,sv?sv.map(function(x){return x[0]}):["General enquiry"],id==="education"?"Submit registration":"Send enquiry",extraField)+'</div><div class="box"><h3>What happens next</h3><p>The '+u.n+' team reviews your request and responds shortly. Every submission is logged in this business’s own data record.</p></div></div></div>'}
+    var extraField=id==="education"?'<select name="grade" id="edu-grade-sel" required><option value="">Select Grade (6–10)</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option></select>':"";
+    var gradeBar=id==="education"?'<h2>Select Grade (6–10)</h2>'+eduGoalPickerHtml():"";
+    body=hd("Services",u.d,"",1)+'<div class="w pg">'+gradeBar+'<div class="two">'+cards+'</div><h2 id="enq">'+(id==="education"?"Register or enquire":"Submit an enquiry")+'</h2><div class="two"><div class="box">'+fm(id,sv?sv.map(function(x){return x[0]}):["General enquiry"],id==="education"?"Submit registration":"Send enquiry",extraField)+'</div><div class="box"><h3>What happens next</h3><p>The '+u.n+' team reviews your request and responds shortly. Every submission is logged in this business’s own data record.</p></div></div></div>';
+    if(id==="education")tail="edu"}
   else{
-    var eduRight=ed?'<div class="edu-card-panel"><div class="edu-card-hd">'+logo("Education")+'<div><div class="note" style="font-weight:700">GRADES 6–10</div><div style="font-weight:800;font-size:17px">Concept &amp; Camp Hub</div></div></div><p class="note" style="margin:12px 0 0">Structured academic coaching and summer camps built specifically for Grades 6 through 10.</p><div class="edu-meter"><div class="edu-meter-top"><span>Concept Mastery Focus</span><span>90%+</span></div><div class="edu-bar"><i style="width:92%"></i></div></div><div class="edu-meter"><div class="edu-meter-top"><span>Small-Batch Mentoring</span><span>Grades 6–10</span></div><div class="edu-bar"><i style="width:88%"></i></div></div></div>':"";
+    var eduRight=ed?'<div class="edu-card-panel"><div class="edu-card-hd">'+logo("Education")+'<div><div class="note" style="font-weight:700">GRADES 6–10</div><div style="font-weight:800;font-size:17px">90%+ &amp; Camp Hub</div></div></div><p class="note" style="margin:12px 0 0">Structured batches, concept checks, and summer camps built specifically for Grades 6–10.</p><div class="edu-meter"><div class="edu-meter-top"><span>Concept Mastery Track</span><span>90%+ Goal</span></div><div class="edu-bar"><i style="width:92%"></i></div></div><div class="edu-meter"><div class="edu-meter-top"><span>Grades Covered</span><span>Grades 6–10</span></div><div class="edu-bar"><i style="width:100%"></i></div></div></div>':"";
     var eduBadges=ed?'<div class="edu-badge-row"><span class="edu-pill">Grades 6–10 Only</span><span class="edu-pill">90%+ Tuitions</span><span class="edu-pill">Summer Camps</span></div>':"";
     body=hd(u.n,'<b>'+u.t+'.</b> '+u.d,eduBadges+'<a class="btn a" href="'+b+'-svc">'+(sh?"Book a basket":"Explore services")+'</a> <a class="btn o" href="'+b+'-contact">Contact us</a>',0,eduRight)+'<div class="w"><h2>'+(sh?"What goes in our baskets":"What we do")+'</h2><div class="two">'+u.s.map(function(x,k){return'<a class="box" href="'+b+'-svc"><span class="bd">0'+(k+1)+'</span><h3>'+x+'</h3><p>'+(sv?sv[k][1]:sh?TFD[k]:"Delivered by "+u.n+" to the standards of Atiris Foundation.")+'</p></a>'}).join("")+'</div>'+(sh?tfhome():"")+(ed?eduLandingSections():"")+'<div class="box" style="margin-top:24px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between"><div><h3>Ready to get started?</h3><p style="margin:0">Talk to the '+u.n+' team.</p></div><a class="btn p" href="'+b+'-contact">Contact us</a></div></div>';
-  }
+    if(ed)tail="edu"}
   app.innerHTML='<div class="ubar"><div class="w"><a class="back" href="#home">← Atiris Foundation</a><div class="chips">'+chips+'</div></div></div>'+body+ft(u.n+", an Atiris Foundation company",id);
   bind();
   if(pg==="account")acctBind(u);
   if(tail==="bask")bkInit();
+  if(tail==="edu")renderEduGradePanel();
 }
 var MARK='<svg viewBox="152 437 241 252" aria-hidden="true"><g fill="currentColor" stroke="currentColor" stroke-width="6" stroke-linejoin="round"><polygon points="210,445 322,445 293,553 183,553"/><polygon points="326,493 385,493 371,553 307,553"/><polygon points="176,572 238,572 222,633 160,633"/><polygon points="251,572 362,572 333,682 222,682"/></g></svg>';
 function logo(l){return MARK+'<span class="tx"><b>ATIRIS</b><em class="sl">'+l+'</em></span>'}
