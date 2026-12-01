@@ -265,7 +265,7 @@ var U=[
 {id:"amc",lb:"AMC",n:"Atiris AMC",sn:"AMC",i:"🏛️",h:150,t:"Expertise you can rely on",d:"Atiris AMC delivers specialist services as part of the Atiris Foundation.",s:["Core services","Client advisory","Partnerships"],k:"Part of Atiris Foundation"}
 ];
 var ALL=U.concat([{id:"membership",lb:"Membership",n:"Foundation Membership",sn:"Membership",i:"🎟️"}]);var R="",LU=null,PR="",DG={s:0,q:0};
-var mem={};
+var mem={},AFS;
 function sg(k){try{var v=localStorage.getItem(k);return v==null?mem[k]:v}catch(e){return mem[k]}}
 function ss(k,v){mem[k]=v;try{localStorage.setItem(k,v)}catch(e){}}
 var cart;try{cart=JSON.parse(sg("atiris-cart")||"[]")}catch(e){cart=[]}
@@ -419,6 +419,25 @@ return'<h2 style="margin-top:0">'+(tf?"We are hiring":"Careers")+'</h2><div clas
 function cpy(t){try{navigator.clipboard.writeText(t)}catch(e){prompt("Copy link",t)}}
 function tb(h,rows,em){return'<div class="box tw"><table><tr>'+h.map(function(x){return'<th>'+x+'</th>'}).join("")+'</tr>'+(rows.length?rows.map(function(r){return'<tr>'+r.map(function(c){return'<td>'+c+'</td>'}).join("")+'</tr>'}).join(""):'<tr><td colspan="'+h.length+'">'+em+'</td></tr>')+'</table></div>'}
 function affDel(c){var a=affs();delete a[c];ss("tf-affs",JSON.stringify(a));backendP("truefoods","admin")}
+
+function affEv(){try{return JSON.parse(sg("tf-affev")||"[]")}catch(e){return[]}}
+function vid(){var v=sg("tf-vid");if(!v){v=Math.random().toString(36).slice(2,10);ss("tf-vid",v)}return v}
+function affSend(e){try{navigator.sendBeacon(CFG.apiBase+"/affiliates/events",new Blob([JSON.stringify(e)],{type:"application/json"}))}catch(x){}}
+function affTrack(c){var l=affEv(),v=vid(),p=l[l.length-1],e={c:c,t:Date.now(),v:v,y:"click"};if(p&&p.c===c&&p.v===v&&e.t-p.t<3e4)return;l.push(e);if(l.length>3000)l=l.slice(-3000);ss("tf-affev",JSON.stringify(l));affSend(e)}
+function affSync(){fetch(CFG.apiBase+"/affiliates/events").then(function(r){return r.ok?r.json():Promise.reject()}).then(function(a){if(Array.isArray(a)){AFS=a;backendP("truefoods","admin")}}).catch(function(){})}
+function affStats(){var a=affs(),S={},ev=AFS||affEv(),od=AFS?[]:getLog("truefoods").filter(function(r){return r.aff}).map(function(r){return{c:r.aff,y:"order",amt:r.amt}});
+function mk(c){return S[c]||(S[c]={c:c,l:a[c]?a[c].l:c,p:a[c]?a[c].p:0,m:a[c]&&a[c].m||0,ct:a[c]&&a[c].ct||"",ck:0,vs:{},o:0,rv:0,last:0,d:{}})}
+Object.keys(a).forEach(mk);
+ev.concat(od).forEach(function(e){if(!e.c)return;var s=mk(e.c);if(e.y==="order"){s.o++;s.rv+=+e.amt||0}else{s.ck++;s.vs[e.v]=1;if(e.t>s.last)s.last=e.t;var k=new Date(e.t).toISOString().slice(0,10);s.d[k]=(s.d[k]||0)+1}});return S}
+function affCsv(){var K=affStats(),r=[["ambassador","code","discount_pct","commission_pct","clicks","unique_visitors","orders","revenue","commission_due"]];Object.keys(K).forEach(function(c){var s=K[c];r.push([s.l,c,s.p,s.m,s.ck,Object.keys(s.vs).length,s.o,s.rv,Math.round(s.rv*s.m/100)])});var t=r.map(function(x){return x.map(function(v){return'"'+String(v).replace(/"/g,'""')+'"'}).join(",")}).join("\n"),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/csv"}));a.download="ambassadors.csv";a.click()}
+function affUI(base){var K=affStats(),cs=Object.keys(K),T={ck:0,o:0,rv:0,cm:0},days=[],i;
+cs.forEach(function(c){var s=K[c];T.ck+=s.ck;T.o+=s.o;T.rv+=s.rv;T.cm+=s.rv*s.m/100});
+for(i=13;i>=0;i--){var dt=new Date(Date.now()-i*864e5).toISOString().slice(0,10),n=0;cs.forEach(function(c){n+=K[c].d[dt]||0});days.push([dt,n])}
+var mx=Math.max.apply(null,days.map(function(x){return x[1]}).concat(1));
+var h='<h2>Ambassador analytics</h2><div class="stats" style="margin-top:16px"><div class="stat"><b>'+cs.length+'</b><span>Ambassadors</span></div><div class="stat"><b>'+T.ck+'</b><span>Link clicks</span></div><div class="stat"><b>'+T.o+'</b><span>Orders</span></div><div class="stat"><b>'+inr(T.rv)+'</b><span>Revenue</span></div><div class="stat"><b>'+inr(T.cm)+'</b><span>Commission due</span></div></div>';
+h+='<div class="box" style="margin-top:24px"><h3>Clicks, last 14 days</h3><div style="display:flex;align-items:flex-end;gap:6px;height:90px">'+days.map(function(x){return'<div title="'+x[0]+': '+x[1]+'" style="flex:1;background:var(--n);border-radius:3px 3px 0 0;height:'+Math.max(3,x[1]/mx*100)+'%"></div>'}).join("")+'</div></div><div style="margin-top:16px"></div>';
+h+=tb(["Ambassador","Code","Disc.","Comm.","Clicks","Visitors","Orders","Conv.","Revenue","Commission","Last click",""],cs.map(function(c){var s=K[c],uu=base+"#aff-"+c+"-"+s.p;return[esc(s.l)+(s.ct?'<br><small>'+esc(s.ct)+'</small>':""),c,s.p+"%",s.m+"%",s.ck,Object.keys(s.vs).length,s.o,s.ck?Math.round(s.o/s.ck*100)+"%":"–",inr(s.rv),inr(s.rv*s.m/100),s.last?new Date(s.last).toLocaleDateString():"–",s.p?'<button class="btn" onclick="cpy(\''+uu+'\')">Copy link</button> <button class="btn" onclick="affDel(\''+c+'\')">Delete</button>':""]}),"No affiliate links yet.");
+return h+'<p class="note">'+(AFS?"Live data from the server.":"Showing clicks and orders recorded in this browser only. Connect the /affiliates/events server endpoints to see your ambassadors’ visitors.")+'</p><button class="btn" onclick="affCsv()">Export CSV</button> <button class="btn" onclick="affSync()">Refresh</button>'}
 function updStage(oid,st){
 var l=getLog("truefoods");
 l.forEach(function(r){if(r.id===oid)r.stage=st});
@@ -453,14 +472,14 @@ return[esc(r.t),esc(r.id||""),esc(r.name),esc(r.phone||""),esc((r.city||"")+" "+
 }),"No bookings yet.")+'<h3 style="margin-top:28px">By affiliate</h3>'+tb(["Affiliate","Bookings","Sales"],Object.keys(ag).map(function(k){return[esc(k),ag[k][0],inr(ag[k][1])]}),"No affiliate sales yet.")}
 else if(mb)h+='<div class="stats"><div class="stat"><b>'+l.length+'</b><span>Memberships</span></div><div class="stat"><b>'+inr(l.length*500)+'</b><span>Fees (₹500 each, COD)</span></div></div>'+tb(["Time","Member ID","Name","Amount","Payment"],l.map(function(r){return[esc(r.t),esc(r.id||""),esc(r.name),inr(+r.amt||500),esc(r.pay||"")]}),"No memberships yet.");
 else{var tc={};l.forEach(function(r){tc[r.type||"Other"]=(tc[r.type||"Other"]||0)+1});h+='<div class="stats"><div class="stat"><b>'+l.length+'</b><span>Enquiries &amp; applications</span></div></div>'+tb(["Type","Count"],Object.keys(tc).map(function(k){return[esc(k),tc[k]]}),"Nothing yet.")+'<p class="note">Sales tracking for '+u.n+' can be added once its pricing is set.</p>'}}
-else{var st=staff(id),af=affs();
+else{var st=staff(id),af=affs();if(tf&&AFS===undefined){AFS=null;affSync()}
 h=H+'Admin</h2><div class="two"><div class="box"><h3>Create staff login</h3><form id="sfm"><input name="u" placeholder="Username" required><input name="p" type="password" placeholder="Password (min 6)" minlength="6" required><select name="r"><option value="admin">Admin (full access)</option><option value="staff">Staff (no Admin tab)</option></select><button class="btn p">Create login</button></form><p class="note">These logins work only for the '+u.n+' backend. Create a login named admin to replace the default password.</p></div>'+tb(["Username","Role"],Object.keys(st).map(function(k){return[esc(k),st[k].role]}),"")+'</div>';
-if(tf)h+='<h2>Affiliate links</h2><div class="two"><div class="box"><h3>Create affiliate link</h3><p class="note">Anyone who opens the link sees all True Foods prices with your discount applied to the MRP.</p><form id="aff"><input name="l" placeholder="Affiliate / campaign name" required><input name="p" type="number" min="1" max="50" placeholder="Discount % (1–50)" required><button class="btn p">Create link</button></form></div><div class="box"><h3>How it works</h3><p>The discount is carried inside the link, so it works on any device. Share the link with the affiliate.</p><p class="note">Demo: a real system needs a server to stop people editing the discount in a link.</p></div></div><div style="margin-top:16px"></div>'+tb(["Name","Discount","Link","Opens (this browser)",""],Object.keys(af).map(function(c){var uu=base+"#aff-"+c+"-"+af[c].p;return[esc(af[c].l),af[c].p+"%",'<span style="font-size:12px">'+esc(uu)+'</span>',af[c].k||0,'<button class="btn" onclick="cpy(\''+uu+'\')">Copy</button> <button class="btn" onclick="affDel(\''+c+'\')">Delete</button>']}),"No affiliate links yet.")}
+if(tf)h+='<h2>Affiliate links</h2><div class="two"><div class="box"><h3>Create affiliate link</h3><p class="note">Anyone who opens the link sees all True Foods prices with your discount applied to the MRP.</p><form id="aff"><input name="l" placeholder="Ambassador name" required><input name="ct" placeholder="Contact (email / phone, optional)"><input name="p" type="number" min="1" max="50" placeholder="Customer discount % (1–50)" required><input name="m" type="number" min="0" max="50" placeholder="Ambassador commission % (optional)"><button class="btn p">Create link</button></form></div><div class="box"><h3>How it works</h3><p>The discount is carried inside the link, so it works on any device. Share the link with the affiliate.</p><p class="note">Create as many links as you need, one per ambassador. Demo: a real system needs a server to stop people editing the discount in a link.</p></div></div><div style="margin-top:16px"></div>'+affUI(base)}
 app.innerHTML=bnav(id,t)+'<div class="w">'+h+'</div>';
 var cl=document.getElementById("cl");if(cl){cl.onclick=function(){if(confirm("Clear this log?")){ss("apex-log-"+id,"[]");backendP(id,"")}};
 document.getElementById("cp").onclick=function(){var c=["time,type,name,email,phone,details"].concat(l.map(function(r){return[r.t,r.type,r.name,r.email,r.phone||"",r.msg||""].map(function(x){return'"'+String(x==null?"":x).replace(/"/g,'""')+'"'}).join(",")})).join("\n");try{navigator.clipboard.writeText(c);this.textContent="Copied"}catch(e){this.textContent="Copy failed"}}}
 var sf=document.getElementById("sfm");if(sf){sf.onsubmit=function(e){e.preventDefault();var f=new FormData(e.target),x={};try{x=JSON.parse(sg("staff-"+id)||"{}")}catch(z){}x[String(f.get("u")).trim()]={pw:f.get("p"),role:f.get("r")};ss("staff-"+id,JSON.stringify(x));backendP(id,"admin")}}
-var af2=document.getElementById("aff");if(af2){af2.onsubmit=function(e){e.preventDefault();var f=new FormData(e.target),a=affs(),lb=String(f.get("l")).trim(),c=lb.replace(/[^A-Za-z0-9]/g,"").toUpperCase().slice(0,12)||"AFF",p=Math.max(1,Math.min(50,Math.round(+f.get("p"))));while(a[c])c=c.slice(0,10)+Math.floor(Math.random()*90+10);a[c]={l:lb,p:p,k:0};ss("tf-affs",JSON.stringify(a));backendP("truefoods","admin")}}}
+var af2=document.getElementById("aff");if(af2){af2.onsubmit=function(e){e.preventDefault();var f=new FormData(e.target),a=affs(),lb=String(f.get("l")).trim(),c=lb.replace(/[^A-Za-z0-9]/g,"").toUpperCase().slice(0,12)||"AFF",p=Math.max(1,Math.min(50,Math.round(+f.get("p"))));while(a[c])c=c.slice(0,10)+Math.floor(Math.random()*90+10);a[c]={l:lb,p:p,k:0,m:Math.max(0,Math.min(50,+f.get("m")||0)),ct:String(f.get("ct")||"").trim()};ss("tf-affs",JSON.stringify(a));backendP("truefoods","admin")}}}
 var BK={o:["sun","sun","sun"],gh:"cow",ho:"mfl",add:[]},MO=["Dec 2026","Jan 2027","Feb 2027"],CP={a:false};
 function inr(n){return"₹"+Math.round(n).toLocaleString("en-IN")}
 function ak(){return LU?LU.id:"truefoods"}
@@ -760,7 +779,7 @@ basket:bkTxt(),
 msg:"#"+oid+" · "+bkTxt()+" · "+fullAddr+" · "+d.get("pay")
 };
 var l=getLog("truefoods");l.unshift(r);ss("apex-log-truefoods",JSON.stringify(l));
-fetch(CFG.apiBase+"/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(r)}).catch(function(){});
+fetch(CFG.apiBase+"/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(r)}).catch(function(){});if(r.aff)affSend({c:r.aff,t:Date.now(),v:vid(),y:"order",amt:r.amt,id:r.id});
 var u=me();
 if(u){
 if(!u.phone && d.get("phone"))u.phone=d.get("phone");
@@ -813,7 +832,7 @@ function route(){
 var h=(location.hash||"#home").slice(1),m=h.match(/^unit-([a-z]+)(?:-(why|svc|contact|cart|products|partners|careers|account))?$/),lu=m?find(m[1]):null;
 if(m&&!lu){location.hash="home";return}
 var am=h.match(/^aff-([A-Za-z0-9]+)-(\d{1,2})$/);
-if(am){var cd=am[1].toUpperCase(),ax=affs(),pc=Math.min(50,+am[2]);if(ax[cd]){ax[cd].k=(ax[cd].k||0)+1;ss("tf-affs",JSON.stringify(ax))}ss("tf-aff",JSON.stringify({c:cd,p:pc,l:ax[cd]?ax[cd].l:cd}));location.hash="unit-truefoods-svc";return}
+if(am){var cd=am[1].toUpperCase(),ax=affs(),pc=Math.min(50,+am[2]);if(ax[cd]){ax[cd].k=(ax[cd].k||0)+1;ss("tf-affs",JSON.stringify(ax))}ss("tf-aff",JSON.stringify({c:cd,p:pc,l:ax[cd]?ax[cd].l:cd}));affTrack(cd);location.hash="unit-truefoods-svc";return}
 var bm=h.match(/^backend-([a-z]+)(?:-(admin|customers|sales))?$/),lm=h.match(/^login-([a-z]+)$/);
 PR=bm?bm[1]:lm?lm[1]:"";
 if(h==="dashboard"){location.hash=curAuth()?"backend-"+curAuth():"home";return}
