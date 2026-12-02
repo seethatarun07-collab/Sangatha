@@ -252,7 +252,12 @@ body{background:radial-gradient(1000px 520px at 100% 0,var(--soft),transparent 6
 <div id="dg"></div>
 <script src="/config.js"></script>
 <script>
-var CFG={googleClientId:window.ATIRIS_GOOGLE_CLIENT_ID||"",authApi:"/api/auth",apiBase:"/api"},GOK="";
+var API_BASE = "https://atiris-truefoods.onrender.com/api";
+var CFG = {
+  googleClientId: window.ATIRIS_GOOGLE_CLIENT_ID || "",
+  authApi: API_BASE + "/auth",
+  apiBase: API_BASE
+}, GOK = "";
 var STAGES=["Booked","Team call","Delivery scheduled","Delivered"];
 var AUTH_MODE="login";
 var U=[
