@@ -252,7 +252,7 @@ body{background:radial-gradient(1000px 520px at 100% 0,var(--soft),transparent 6
 <div id="dg"></div>
 <script src="/config.js"></script>
 <script>
-var CFG={googleClientId:window.ATIRIS_GOOGLE_CLIENT_ID||"",authApi:"/api/auth",apiBase:"/api"},GOK="";
+var CFG={googleClientId:window.ATIRIS_GOOGLE_CLIENT_ID||"",authApi:"https://atiris-true-foods.onrender.com/api/auth",apiBase:"https://atiris-true-foods.onrender.com/api"},GOK="";
 var STAGES=["Booked","Team call","Delivery scheduled","Delivered"];
 var AUTH_MODE="login";
 var U=[
@@ -418,13 +418,13 @@ function carBody(u){var tf=u.id==="truefoods",jb=tf?[["📣","Social Media Execu
 return'<h2 style="margin-top:0">'+(tf?"We are hiring":"Careers")+'</h2><div class="two">'+jb.map(function(x){return'<div class="box"><div class="bf">'+x[0]+'</div><h3>'+x[1]+'</h3><p>'+x[2]+'</p><p>'+x[3].map(function(c){return'<span class="chip c2">'+c+'</span>'}).join("")+'</p><button class="btn p" onclick="pick(\''+x[1]+'\')">Apply</button></div>'}).join("")+'</div><h2 id="enq">Apply</h2><div class="two"><div class="box">'+fm(u.id,jb.map(function(x){return x[1]}),"Submit application",'<input name="link" placeholder="Resume / LinkedIn link">')+'</div><div class="box"><h3>What happens next</h3><p>The '+u.n+' team reviews every application and contacts shortlisted candidates.</p></div></div>'}
 function cpy(t){try{navigator.clipboard.writeText(t)}catch(e){prompt("Copy link",t)}}
 function tb(h,rows,em){return'<div class="box tw"><table><tr>'+h.map(function(x){return'<th>'+x+'</th>'}).join("")+'</tr>'+(rows.length?rows.map(function(r){return'<tr>'+r.map(function(c){return'<td>'+c+'</td>'}).join("")+'</tr>'}).join(""):'<tr><td colspan="'+h.length+'">'+em+'</td></tr>')+'</table></div>'}
-function affDel(c){if(!confirm("Delete this affiliate from the server?"))return;fetch(CFG.apiBase+"/admin/affiliates/"+encodeURIComponent(c),{method:"DELETE",credentials:"include"}).then(function(r){return r.json().catch(function(){return{}}).then(function(d){if(!r.ok)throw new Error(d.error||"Affiliate deletion failed.");return d})}).then(function(){var a=affs();delete a[c];ss("tf-affs",JSON.stringify(a));affSync()}).catch(function(e){alert(e.message||"Affiliate deletion failed. The local record was preserved.")})}
+function affDel(c){var a=affs();delete a[c];ss("tf-affs",JSON.stringify(a));backendP("truefoods","admin")}
 
 function affEv(){try{return JSON.parse(sg("tf-affev")||"[]")}catch(e){return[]}}
 function vid(){var v=sg("tf-vid");if(!v){v=Math.random().toString(36).slice(2,10);ss("tf-vid",v)}return v}
 function affSend(e){try{navigator.sendBeacon(CFG.apiBase+"/affiliates/events",new Blob([JSON.stringify(e)],{type:"application/json"}))}catch(x){}}
 function affTrack(c){var l=affEv(),v=vid(),p=l[l.length-1],e={c:c,t:Date.now(),v:v,y:"click"};if(p&&p.c===c&&p.v===v&&e.t-p.t<3e4)return;l.push(e);if(l.length>3000)l=l.slice(-3000);ss("tf-affev",JSON.stringify(l));affSend(e)}
-function affSync(){fetch(CFG.apiBase+"/admin/affiliates",{credentials:"include"}).then(function(r){return r.json().catch(function(){return{}}).then(function(d){if(!r.ok)throw new Error(d.error||"Could not load server affiliates.");return d})}).then(function(d){if(!d||typeof d!=="object"||Array.isArray(d))throw new Error("Unexpected affiliate list response.");var a=affs();Object.keys(d).forEach(function(c){var x=d[c]||{},old=a[c]||{};a[c]={l:x.label||c,p:Number(x.percent)||0,k:old.k||0,m:Number(x.commission)||0,ct:x.contact||"",u:x.username||c.toLowerCase(),pw:old.server?old.pw:"",server:true}});Object.keys(a).forEach(function(c){if(a[c].server&&!Object.prototype.hasOwnProperty.call(d,c))delete a[c]});ss("tf-affs",JSON.stringify(a));return fetch(CFG.apiBase+"/affiliates/events",{credentials:"include"})}).then(function(r){if(!r.ok)throw new Error("Could not load affiliate events.");return r.json()}).then(function(events){if(Array.isArray(events))AFS=events;backendP("truefoods","admin")}).catch(function(e){alert(e.message||"Could not refresh affiliates. Check admin login.")})}
+function affSync(){fetch(CFG.apiBase+"/affiliates/events").then(function(r){return r.ok?r.json():Promise.reject()}).then(function(a){if(Array.isArray(a)){AFS=a;backendP("truefoods","admin")}}).catch(function(){})}
 function affStats(){var a=affs(),S={},ev=AFS||affEv(),od=AFS?[]:getLog("truefoods").filter(function(r){return r.aff}).map(function(r){return{c:r.aff,y:"order",amt:r.amt,stage:r.stage}});
 function mk(c){return S[c]||(S[c]={c:c,l:a[c]?a[c].l:c,p:a[c]?a[c].p:0,m:a[c]&&a[c].m||0,ct:a[c]&&a[c].ct||"",dv:0,ck:0,vs:{},o:0,rv:0,last:0,d:{}})}
 Object.keys(a).forEach(mk);
@@ -443,18 +443,38 @@ function affView(c){AFD=AFD===c?"":c;backendP("truefoods","admin");var e=documen
 function affDetail(c,K,days){var s=K[c];if(!s)return"";var ev=(AFS||affEv()).filter(function(e){return e.c===c}),ck=ev.filter(function(e){return e.y!=="order"}).slice(-15).reverse(),od=AFS?ev.filter(function(e){return e.y==="order"}).map(function(e){return[esc(e.id||""),new Date(e.t).toLocaleString(),inr(e.amt)]}):getLog("truefoods").filter(function(r){return r.aff===c}).map(function(r){return[esc(r.id),esc(r.t),inr(r.amt)]}),mx=Math.max.apply(null,days.map(function(x){return s.d[x[0]]||0}).concat(1)),vs=Object.keys(s.vs).length;
 return'<div id="affd" style="margin-top:24px"><h2>'+esc(s.l)+' <small style="font-size:16px;color:var(--mu)">'+c+'</small></h2><div class="stats" style="margin-top:16px"><div class="stat"><b>'+s.ck+'</b><span>Clicks</span></div><div class="stat"><b>'+vs+'</b><span>Unique visitors</span></div><div class="stat"><b>'+s.o+'</b><span>Orders</span></div><div class="stat"><b>'+(s.ck?Math.min(100,Math.round(s.o/s.ck*100))+"%":"–")+'</b><span>Conversion</span></div><div class="stat"><b>'+inr(s.rv)+'</b><span>Revenue</span></div><div class="stat"><b>'+inr(s.rv*s.m/100)+'</b><span>Commission ('+s.m+'%)</span></div></div><div class="box" style="margin-top:24px"><h3>Clicks, last 14 days</h3><div style="display:flex;align-items:flex-end;gap:6px;height:90px">'+days.map(function(x){var v=s.d[x[0]]||0;return'<div title="'+x[0]+': '+v+'" style="flex:1;background:var(--n);border-radius:3px 3px 0 0;height:'+Math.max(3,v/mx*100)+'%"></div>'}).join("")+'</div></div><div class="two" style="margin-top:16px"><div><h3>Recent clicks</h3>'+tb(["Time","Visitor"],ck.map(function(e){return[new Date(e.t).toLocaleString(),esc(e.v||"")]}),"No clicks yet.")+'</div><div><h3>Orders</h3>'+tb(["Order","Date","Amount"],od,"No orders yet.")+'</div></div></div>'}
 function affCred(){var a=affs(),ch=0;Object.keys(a).forEach(function(c){if(!a[c].u){a[c].u=c.toLowerCase();a[c].pw=Math.random().toString(36).slice(2,6)+Math.random().toString(36).slice(2,6);ch=1}});if(ch)ss("tf-affs",JSON.stringify(a))}
-function affCopyLogin(c){var a=affs()[c];if(!a)return;if(!a.pw){alert("The existing password is not stored. Use the backend password-reset option to issue a new password.");return}cpy("Promoter Club login: "+location.href.split("#")[0]+"#promoter\nUsername: "+a.u+"\nPassword: "+a.pw)}
+function affCopyLogin(c){var a=affs()[c];if(a)cpy("Promoter Club login: "+location.href.split("#")[0]+"#promoter\nUsername: "+a.u+"\nPassword: "+a.pw)}
 function proGet(){try{return sessionStorage.getItem("tf-pro")||""}catch(e){return mem.pro||""}}
 function proSet(c){mem.pro=c;try{sessionStorage.setItem("tf-pro",c)}catch(e){}}
-function proLogin(){document.title="Promoter Club login — Atiris True Foods";app.innerHTML='<section class="band hx"><div class="w"><div class="eyebrow">Atiris True Foods</div><h1>Promoter Club <em>login</em></h1><p>Sign in to see how your link is performing.</p></div></section><div class="w pg"><div class="box login"><form id="pf"><input id="pu" placeholder="Username" autocomplete="username" required><input id="pp" type="password" placeholder="Password" autocomplete="current-password" required><button class="btn p">Log in</button><p class="note" id="pe" style="color:#b00020"></p></form></div></div>'+ft("Atiris True Foods");
-document.getElementById("pf").onsubmit=function(e){e.preventDefault();var a=affs(),u=document.getElementById("pu").value.trim().toLowerCase(),p=document.getElementById("pp").value,c=Object.keys(a).filter(function(k){return a[k].u===u&&a[k].pw===p})[0];if(c){proSet(c);location.hash="promoter-dash"}else document.getElementById("pe").textContent="Wrong username or password."}}
-function proDash(){var c=proGet(),a=affs()[c];if(!a){location.hash="promoter";return}
-document.title=a.l+" · Promoter Club";var K=affStats(),s=K[c],vs=Object.keys(s.vs).length,days=[],i,share=location.href.split("#")[0]+"#aff-"+c+"-"+s.p;
-for(i=13;i>=0;i--){var dt=new Date(Date.now()-i*864e5).toISOString().slice(0,10);days.push([dt,s.d[dt]||0])}
-var mx=Math.max.apply(null,days.map(function(x){return x[1]}).concat(1)),best=days.slice().sort(function(x,y){return y[1]-x[1]})[0],ev=(AFS||affEv()).filter(function(e){return e.c===c}),
-od=AFS?ev.filter(function(e){return e.y==="order"}).map(function(e){return[e.id||"",new Date(e.t).toLocaleString(),+e.amt||0,""]}):getLog("truefoods").filter(function(r){return r.aff===c}).map(function(r){return[r.id,r.t,+r.amt||0,r.stage||"Booked"]}),
-cd=[[s.ck,"Times your link was opened"],[vs,"Unique visitors"],[Math.max(0,s.ck-vs),"Repeat opens"],[s.o,"Orders"],[s.ck?Math.min(100,Math.round(s.o/s.ck*100))+"%":"–","Conversion (opens to orders)"],[inr(s.rv),"Sales through your link"],[inr(s.o?s.rv/s.o:0),"Average order value"],[inr(s.p>0&&s.p<100?s.rv*s.p/(100-s.p):0),"Customer savings ("+s.p+"% off)"],[inr(s.rv*s.m/100),"Commission earned ("+s.m+"%)"],[inr(s.dv*s.m/100),"Payable (delivered orders)"],[inr((s.rv-s.dv)*s.m/100),"Pending (not yet delivered)"],[best[1]?best[0].slice(5):"–","Best day"],[s.last?new Date(s.last).toLocaleDateString():"–","Last opened"]];
-app.innerHTML='<section class="band hx"><div class="w"><div class="eyebrow">Promoter Club</div><h1>'+esc(a.l)+'</h1><p>Your link performance and earnings.</p></div></section><div class="w pg"><div class="box"><h3>Your link</h3><p style="word-break:break-all">'+esc(share)+'</p><button class="btn p" onclick="cpy(\''+share+'\')">Copy link</button> <button class="btn" onclick="proSet(\'\');location.hash=\'promoter\'">Log out</button></div><div class="stats" style="gap:20px">'+cd.map(function(x){return'<div class="stat"><b style="font-size:32px">'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join("")+'</div><div class="box" style="margin-top:24px"><h3>Opens, last 14 days</h3><div style="display:flex;align-items:flex-end;gap:6px;height:90px">'+days.map(function(x){return'<div title="'+x[0]+': '+x[1]+'" style="flex:1;background:var(--n);border-radius:3px 3px 0 0;height:'+Math.max(3,x[1]/mx*100)+'%"></div>'}).join("")+'</div></div><h2>Your orders</h2>'+tb(["Order","Date","Amount","Your commission","Status"],od.map(function(r){return[esc(r[0]),esc(r[1]),inr(r[2]),inr(r[2]*s.m/100),esc(r[3]||"–")]}),"No orders yet.")+'<p class="note">Commission becomes payable once the order is delivered.</p></div>'+ft("Atiris True Foods")}
+function proLogin(){
+document.title="Promoter Club login — Atiris True Foods";
+app.innerHTML='<section class="band hx"><div class="w"><div class="eyebrow">Atiris True Foods</div><h1>Promoter Club <em>login</em></h1><p>Sign in to see how your link is performing.</p></div></section><div class="w pg"><div class="box login"><form id="pf"><input id="pu" placeholder="Username" autocomplete="username" required><input id="pp" type="password" placeholder="Password" autocomplete="current-password" required><button class="btn p">Log in</button><p class="note" id="pe" style="color:#b00020" role="status"></p></form></div></div>'+ft("Atiris True Foods");
+document.getElementById("pf").onsubmit=function(e){e.preventDefault();var er=document.getElementById("pe"),b=this.querySelector("button");er.textContent="Signing in…";b.disabled=true;
+fetch(CFG.apiBase+"/promoters/login",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:document.getElementById("pu").value.trim(),password:document.getElementById("pp").value})})
+.then(function(r){return r.json().catch(function(){return{}}).then(function(d){return{ok:r.ok,data:d}})})
+.then(function(x){if(!x.ok)throw Error(x.data.error||"Wrong username or password.");proSet(x.data.code||"");location.hash="promoter-dash";})
+.catch(function(err){er.textContent=err.message||"Unable to sign in. Please try again.";b.disabled=false;});
+};
+}
+function proDash(){
+document.title="Promoter Club — Atiris True Foods";
+app.innerHTML='<div class="w pg"><div class="box"><p class="note">Loading your promoter dashboard…</p></div></div>';
+fetch(CFG.apiBase+"/promoters/me",{credentials:"include"})
+.then(function(r){return r.json().catch(function(){return{}}).then(function(d){return{ok:r.ok,data:d}})})
+.then(function(x){
+if(!x.ok){proSet("");location.hash="promoter";return}
+var d=x.data||{},p=d.profile||{},s=d.stats||{},orders=Array.isArray(d.orders)?d.orders:[],days=[],i;
+for(i=13;i>=0;i--){var dt=new Date(Date.now()-i*864e5).toISOString().slice(0,10);days.push([dt,+((s.daily||{})[dt]||0)])}
+var mx=Math.max.apply(null,days.map(function(x){return x[1]}).concat(1));
+var base=location.href.split("#")[0],share=base+(p.link||("#aff-"+(p.code||"") +"-"+(p.percent||0)));
+var cards=[[s.clicks||0,"Link opens"],[s.visitors||0,"Unique visitors"],[s.orders||0,"Orders"],[inr(s.revenue||0),"Sales through your link"],[inr(s.commissionEarned||0),"Commission earned"],[inr(s.commissionPayable||0),"Payable (delivered)"],[inr(s.commissionPending||0),"Pending commission"]];
+document.title=(p.label||"Promoter")+" · Promoter Club";
+app.innerHTML='<section class="band hx"><div class="w"><div class="eyebrow">Promoter Club</div><h1>'+esc(p.label||"Your dashboard")+'</h1><p>Your link performance and earnings.</p></div></section><div class="w pg"><div class="box"><h3>Your link</h3><p style="word-break:break-all">'+esc(share)+'</p><button class="btn p" id="promoter-copy">Copy link</button> <button class="btn" onclick="promoLogout()">Log out</button></div><div class="stats" style="gap:20px">'+cards.map(function(c){return'<div class="stat"><b style="font-size:30px">'+esc(String(c[0]))+'</b><span>'+esc(c[1])+'</span></div>'}).join("")+'</div><div class="box" style="margin-top:24px"><h3>Link opens, last 14 days</h3><div style="display:flex;align-items:flex-end;gap:6px;height:90px">'+days.map(function(x){return'<div title="'+x[0]+': '+x[1]+'" style="flex:1;background:var(--n);border-radius:3px 3px 0 0;height:'+Math.max(3,x[1]/mx*100)+'%"></div>'}).join("")+'</div></div><h2>Your orders</h2>'+tb(["Order","Date","Amount","Your commission","Status"],orders.map(function(r){var ts=+r.t||0;return[esc(r.id||""),esc(ts?new Date(ts).toLocaleString():r.t||""),inr(r.amt||0),inr(r.commission||0),esc(r.stage||"—")]}),"No orders yet.")+'<p class="note">Commission becomes payable once the order is delivered. Customer personal details are not shown here.</p></div>'+ft("Atiris True Foods");
+document.getElementById("promoter-copy").onclick=function(){cpy(share)};
+})
+.catch(function(){app.innerHTML='<div class="w pg"><div class="box"><p>Unable to load your dashboard. Please sign in again.</p><a class="btn p" href="#promoter">Back to login</a></div></div>';});
+}
+function promoLogout(){fetch(CFG.apiBase+"/promoters/logout",{method:"POST",credentials:"include"}).catch(function(){}).then(function(){proSet("");location.hash="promoter";});}
 function updStage(oid,st){
 var l=getLog("truefoods");
 l.forEach(function(r){if(r.id===oid)r.stage=st});
@@ -464,30 +484,39 @@ backendP("truefoods","sales");
 }
 function loginPick(){document.title="Staff login — Atiris Foundation";
 app.innerHTML='<section class="band hx"><div class="w"><div class="eyebrow">Backend</div><h1>Staff <em>login</em></h1><p>Each business and the Foundation Membership has its own separate login and backend.</p></div></section><div class="w pg"><div class="grid">'+ALL.map(function(u,i){return'<a class="card" href="#login-'+u.id+'"><span class="no">0'+(i+1)+'</span>'+gl(i)+'<h3>'+u.n+'</h3><p>Backend login</p><small>LOG IN →</small></a>'}).join("")+'</div></div>'+ft("Atiris Foundation")}
-function loginP(id){var u=fa(id);if(!u){location.hash="login";return}document.title="Staff login — "+u.n;
-var isTF=id==="truefoods";
-app.innerHTML='<div class="w"><div class="box login"><h2 style="margin-top:0">'+u.n+' login</h2><form id="lf"><input id="u" placeholder="Username" autocomplete="username" required><input id="p" type="password" placeholder="Password" autocomplete="current-password" required><button class="btn p">Log in</button><div id="e" class="note" role="status"></div></form><p class="note">'+(isTF?'Use your existing True Foods staff account.':'Demo access: admin / atiris-'+id+'. Change it in Backend → Admin. This is a front-end demo; real security needs a server.')+'</p><a href="'+(id==="membership"?"#membership":"#unit-"+id)+'" class="note">← Back to '+(id==="membership"?"Membership":esc(u.n))+'</a></div></div>';
-document.getElementById("lf").onsubmit=function(e){e.preventDefault();
-var username=document.getElementById("u").value.trim(),password=document.getElementById("p").value,err=document.getElementById("e"),btn=e.target.querySelector("button");
-if(!isTF){var x=staff(id)[username];if(x&&x.pw===password){setAuth(id,x.role);location.hash="backend-"+id}else err.textContent="Incorrect username or password.";return}
-btn.disabled=true;err.textContent="Verifying staff account…";
-fetch(CFG.apiBase+"/staff/login",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:username,password:password})})
-.then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||"Login failed.");return d})})
-.then(function(){return fetch(CFG.apiBase+"/staff/me",{credentials:"include"}).then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||"Session verification failed.");if(d.role!=="admin")throw new Error("This account does not have admin access.");return d})})})
-.then(function(d){setAuth(id,d.role);window.tfStaffVerified=true;window.tfStaffRole=d.role;location.hash="backend-"+id})
-.catch(function(e){window.tfStaffVerified=false;window.tfStaffRole="";err.textContent=e.message||"Unable to verify staff login."})
-.finally(function(){btn.disabled=false})
-}}
-function bnav(id,a){var t=[["","Overview"],["admin","Admin"],["customers","Customers"],["sales","Sales"]].filter(function(x){return x[0]!=="admin"||role()==="admin"});return'<div class="w" style="padding-top:24px"><p>'+t.map(function(x){return'<a class="btn'+(a===x[0]?" p":"")+'" href="#backend-'+id+(x[0]?"-"+x[0]:"")+'">'+x[1]+'</a>'}).join(" ")+'</p></div>'}
-function backendP(id,t){var u=fa(id);if(!u){location.hash="login";return}
-if(!authed(id)){location.hash="login-"+id;return}
-if(id==="truefoods"&&!window.tfStaffVerified){
+function loginP(id){
+var u=fa(id);if(!u){location.hash="login";return}
+document.title="Staff login — "+u.n;
+if(id!=="truefoods"){
+app.innerHTML='<div class="w"><div class="box login"><h2 style="margin-top:0">'+u.n+' login</h2><form id="lf"><input id="u" placeholder="Username" autocomplete="username"><input id="p" type="password" placeholder="Password" autocomplete="current-password"><button class="btn p">Log in</button><div id="e" class="note"></div></form><p class="note">Use your assigned credentials.</p><a href="'+(id==="membership"?"#membership":"#unit-"+id)+'" class="note">← Back to '+(id==="membership"?"Membership":esc(u.n))+'</a></div></div>';
+document.getElementById("lf").onsubmit=function(e){e.preventDefault();var x=staff(id)[document.getElementById("u").value.trim()];if(x&&x.pw===document.getElementById("p").value){setAuth(id,x.role);location.hash="backend-"+id}else document.getElementById("e").textContent="Incorrect username or password."};return;
+}
+app.innerHTML='<div class="w"><div class="box login"><h2 style="margin-top:0">True Foods staff login</h2><form id="lf"><input id="u" placeholder="Username" autocomplete="username" required><input id="p" type="password" placeholder="Password" autocomplete="current-password" required><button class="btn p">Log in</button><div id="e" class="note" role="status"></div></form><p class="note">Sign in with your assigned staff or administrator account.</p><a href="#unit-truefoods" class="note">← Back to True Foods</a></div></div>';
+document.getElementById("lf").onsubmit=function(e){e.preventDefault();var er=document.getElementById("e"),b=this.querySelector("button");er.textContent="Signing in…";b.disabled=true;
+fetch(CFG.apiBase+"/staff/login",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:document.getElementById("u").value.trim(),password:document.getElementById("p").value})})
+.then(function(r){return r.json().catch(function(){return{}}).then(function(d){return{ok:r.ok,status:r.status,data:d}})})
+.then(function(x){if(!x.ok)throw Error(x.data.error||"Incorrect username or password.");setAuth("truefoods",x.data.role);location.hash="backend-truefoods";})
+.catch(function(err){er.textContent=err.message||"Unable to sign in. Please try again.";b.disabled=false;});
+};
+}
+function clearStaffAuth(){mem.auth="";mem.role="";try{sessionStorage.removeItem("apex-auth");sessionStorage.removeItem("apex-role")}catch(e){}}
+function staffLogout(){fetch(CFG.apiBase+"/staff/logout",{method:"POST",credentials:"include"}).catch(function(){}).then(function(){clearStaffAuth();location.hash="login-truefoods";});}
+function bnav(id,a){var t=[["","Overview"],["admin","Admin"],["customers","Customers"],["sales","Sales"]].filter(function(x){return x[0]!=="admin"||role()==="admin"});return'<div class="w" style="padding-top:24px"><p>'+t.map(function(x){return'<a class="btn'+(a===x[0]?" p":"")+'" href="#backend-'+id+(x[0]?"-"+x[0]:"")+'">'+x[1]+'</a>'}).join(" ")+(id==="truefoods"?' <button class="btn" type="button" onclick="staffLogout()">Log out</button>':"")+'</p></div>'}
+function backendP(id,t){
+if(id!=="truefoods"){return backendPOriginal(id,t)}
+var ticket=(window.__tfStaffCheck||0)+1;window.__tfStaffCheck=ticket;
 fetch(CFG.apiBase+"/staff/me",{credentials:"include"})
-.then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||"Staff login required.");return d})})
-.then(function(d){window.tfStaffVerified=true;window.tfStaffRole=d.role||"";setAuth(id,d.role);backendP(id,t)})
-.catch(function(){window.tfStaffVerified=false;window.tfStaffRole="";setAuth("","");location.hash="login-"+id});
-return}
-if(t==="admin"&&(id==="truefoods"?window.tfStaffRole!=="admin":role()!=="admin")){location.hash="backend-"+id;return}
+.then(function(r){return r.json().catch(function(){return{}}).then(function(d){return{ok:r.ok,data:d}})})
+.then(function(x){if(ticket!==window.__tfStaffCheck)return;if(!x.ok||!x.data||!x.data.role){clearStaffAuth();location.hash="login-truefoods";return}
+setAuth("truefoods",x.data.role);
+if(t==="admin"&&x.data.role!=="admin"){location.hash="backend-truefoods";return}
+backendPOriginal(id,t);
+})
+.catch(function(){if(ticket!==window.__tfStaffCheck)return;clearStaffAuth();location.hash="login-truefoods";});
+}
+function backendPOriginal(id,t){var u=fa(id);if(!u){location.hash="login";return}
+if(!authed(id)){location.hash="login-"+id;return}
+if(t==="admin"&&role()!=="admin"){location.hash="backend-"+id;return}
 document.title=u.n+" backend — Atiris Foundation";
 var l=getLog(id),h="",tf=id==="truefoods",mb=id==="membership",base=location.href.split("#")[0],H='<h2 style="margin-top:16px">'+u.n+' · ';
 if(t===""){h=H+'Overview</h2><div class="stats"><div class="stat"><b>'+l.length+'</b><span>Total records</span></div></div><p class="note">Latest: '+(l[0]?esc(l[0].t):"—")+'. Records are stored in this browser &amp; synced with backend API.</p><p><button class="btn" id="cp">Copy CSV</button> <button class="btn" id="cl">Clear log</button></p>'+tb(["Time","Type","Name","Email","Phone","Details"],l.map(function(r){return[esc(r.t),esc(r.type||""),esc(r.name||""),esc(r.email||""),esc(r.phone||""),'<span style="white-space:normal;display:inline-block;min-width:240px">'+esc(r.msg||"")+'</span>']}),"No records yet.")}
@@ -508,12 +537,12 @@ else if(mb)h+='<div class="stats"><div class="stat"><b>'+l.length+'</b><span>Mem
 else{var tc={};l.forEach(function(r){tc[r.type||"Other"]=(tc[r.type||"Other"]||0)+1});h+='<div class="stats"><div class="stat"><b>'+l.length+'</b><span>Enquiries &amp; applications</span></div></div>'+tb(["Type","Count"],Object.keys(tc).map(function(k){return[esc(k),tc[k]]}),"Nothing yet.")+'<p class="note">Sales tracking for '+u.n+' can be added once its pricing is set.</p>'}}
 else{var st=staff(id),af=affs();if(tf&&AFS===undefined){AFS=null;affSync()}
 h=H+'Admin</h2><div class="two"><div class="box"><h3>Create staff login</h3><form id="sfm"><input name="u" placeholder="Username" required><input name="p" type="password" placeholder="Password (min 6)" minlength="6" required><select name="r"><option value="admin">Admin (full access)</option><option value="staff">Staff (no Admin tab)</option></select><button class="btn p">Create login</button></form><p class="note">These logins work only for the '+u.n+' backend. Create a login named admin to replace the default password.</p></div>'+tb(["Username","Role"],Object.keys(st).map(function(k){return[esc(k),st[k].role]}),"")+'</div>';
-if(tf)h+='<h2>Affiliate links</h2><div class="two"><div class="box"><h3>Create affiliate link</h3><p class="note">Anyone who opens the link sees all True Foods prices with your discount applied to the MRP.</p><form id="aff"><input name="l" placeholder="Company / promoter name" required><input name="ct" placeholder="Contact (email / phone, optional)"><input name="p" type="number" min="1" max="18" placeholder="Customer discount % (1–18)" required><input name="m" type="number" min="0" max="50" placeholder="Promoter commission % (optional)"><button class="btn p">Create link</button></form></div><div class="box"><h3>How it works</h3><p>The discount is carried inside the link, so it works on any device. Share the link with the affiliate.</p><p class="note">Create as many links as you need, one per promoter. Each link also creates a Promoter Club login (shown in the table) so the promoter can see their own results at #promoter. Demo: a real system needs a server to stop people editing the discount in a link.</p></div></div><div style="margin-top:16px"></div>'+affUI(base)}
+if(tf)h+='<h2>Affiliate links</h2><div class="two"><div class="box"><h3>Create affiliate link</h3><p class="note">Anyone who opens the link sees all True Foods prices with your discount applied to the MRP.</p><form id="aff"><input name="l" placeholder="Promoter name" required><input name="ct" placeholder="Contact (email / phone, optional)"><input name="p" type="number" min="1" max="50" placeholder="Customer discount % (1–50)" required><input name="m" type="number" min="0" max="50" placeholder="Promoter commission % (optional)"><button class="btn p">Create link</button></form></div><div class="box"><h3>How it works</h3><p>The discount is carried inside the link, so it works on any device. Share the link with the affiliate.</p><p class="note">Create as many links as you need, one per promoter. Each link also creates a Promoter Club login (shown in the table) so the promoter can see their own results at #promoter. Demo: a real system needs a server to stop people editing the discount in a link.</p></div></div><div style="margin-top:16px"></div>'+affUI(base)}
 app.innerHTML=bnav(id,t)+'<div class="w">'+h+'</div>';
 var cl=document.getElementById("cl");if(cl){cl.onclick=function(){if(confirm("Clear this log?")){ss("apex-log-"+id,"[]");backendP(id,"")}};
 document.getElementById("cp").onclick=function(){var c=["time,type,name,email,phone,details"].concat(l.map(function(r){return[r.t,r.type,r.name,r.email,r.phone||"",r.msg||""].map(function(x){return'"'+String(x==null?"":x).replace(/"/g,'""')+'"'}).join(",")})).join("\n");try{navigator.clipboard.writeText(c);this.textContent="Copied"}catch(e){this.textContent="Copy failed"}}}
 var sf=document.getElementById("sfm");if(sf){sf.onsubmit=function(e){e.preventDefault();var f=new FormData(e.target),x={};try{x=JSON.parse(sg("staff-"+id)||"{}")}catch(z){}x[String(f.get("u")).trim()]={pw:f.get("p"),role:f.get("r")};ss("staff-"+id,JSON.stringify(x));backendP(id,"admin")}}
-var af2=document.getElementById("aff");if(af2){af2.onsubmit=function(e){e.preventDefault();var f=new FormData(e.target),lb=String(f.get("l")||"").trim(),pct=Math.round(Number(f.get("p"))),com=Math.max(0,Math.min(50,Number(f.get("m"))||0)),ct=String(f.get("ct")||"").trim();if(!lb){alert("Company / promoter name is required.");return}if(!Number.isFinite(pct)||pct<1||pct>18){alert("Customer discount must be between 1% and 18%.");return}var btn=e.target.querySelector('button[type="submit"],button:not([type])');if(btn)btn.disabled=true;fetch(CFG.apiBase+"/admin/affiliates",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json"},body:JSON.stringify({label:lb,percent:pct,commission:com,contact:ct})}).then(function(r){return r.json().catch(function(){return{}}).then(function(d){if(!r.ok)throw new Error(d.error||"Could not create affiliate.");return d})}).then(function(d){if(!d.code||!d.link||!d.username||!d.password)throw new Error("Backend response was incomplete.");var a=affs();a[d.code]={l:lb,p:Number(d.percent)||pct,k:0,m:Number(d.commission)||0,ct:ct,u:d.username,pw:d.password,server:true};ss("tf-affs",JSON.stringify(a));alert("Affiliate created successfully.\nCompany / promoter: "+lb+"\nLink: "+location.href.split("#")[0]+d.link+"\nUsername: "+d.username+"\nPassword: "+d.password+"\n\nSave these credentials securely.");e.target.reset();backendP("truefoods","admin")}).catch(function(err){alert(err.message||"Affiliate creation failed. Check admin login and try again.")}).finally(function(){if(btn)btn.disabled=false})}}}
+var af2=document.getElementById("aff");if(af2){af2.onsubmit=function(e){e.preventDefault();var f=new FormData(e.target),a=affs(),lb=String(f.get("l")).trim(),c=lb.replace(/[^A-Za-z0-9]/g,"").toUpperCase().slice(0,12)||"AFF",p=Math.max(1,Math.min(50,Math.round(+f.get("p"))));while(a[c])c=c.slice(0,10)+Math.floor(Math.random()*90+10);a[c]={l:lb,p:p,k:0,m:Math.max(0,Math.min(50,+f.get("m")||0)),ct:String(f.get("ct")||"").trim()};ss("tf-affs",JSON.stringify(a));backendP("truefoods","admin")}}}
 var BK={o:["sun","sun","sun"],gh:"cow",ho:"mfl",add:[]},MO=["Dec 2026","Jan 2027","Feb 2027"],CP={a:false};
 function inr(n){return"₹"+Math.round(n).toLocaleString("en-IN")}
 function ak(){return LU?LU.id:"truefoods"}
@@ -725,6 +754,27 @@ var p=bkP(),m=me(),R2=function(n,q,pr){return'<tr><td>'+n+'</td><td>'+q+'</td><t
 var cp=m?(m.coupon&&m.coupon.used?'<p class="note">Welcome coupon already used.</p>':'<label class="note"><input type="checkbox" style="width:auto;min-height:0" '+(CP.a?"checked":"")+' onchange="CP.a=this.checked;bkR()"> Apply ₹500 welcome coupon (WELCOME500)</label>'):'<p class="note">🎁 <a href="#unit-truefoods-account" style="text-decoration:underline">Create an account</a> to get a ₹500 welcome coupon.</p>';
 document.getElementById("bks").innerHTML='<h3>Your 3-month basket</h3><div class="tw"><table><tr><th>Item</th><th>Qty</th><th>MRP</th></tr>'+BK.o.map(function(id,k){return R2(PM[id].n+" (month "+(k+1)+")","5 L",PM[id].v[1][1])}).join("")+R2(PM[BK.gh].n,"500 ml",p.g)+R2(PM[BK.ho].n,"500 g",p.h)+BK.add.map(function(x){return R2("Add-on: "+PM[x.id].n+" "+PM[x.id].v[x.v][0],"× "+x.q,PM[x.id].v[x.v][1]*x.q)}).join("")+(p.c?'<tr><td>Welcome coupon</td><td></td><td>−'+inr(p.c)+'</td></tr>':"")+'<tr><th>Total</th><th></th><th>'+inr(p.n)+'</th></tr></table></div>'+cp+'<p class="note"><b>Supply plan:</b> '+MO.map(function(x,k){return x+' — '+PM[BK.o[k]].n+' 5 L'+(k===0?" + ghee, honey"+(BK.add.length?" + add-ons":""):"")}).join(" · ")+'</p>'}
 function bkTxt(){var p=bkP(),a=AF();return"Family Basket: oil "+BK.o.map(function(i){return PM[i].n}).join(" + ")+" (3×5 L), "+PM[BK.gh].n+" 500 ml, "+PM[BK.ho].n+" 500 g"+(BK.add.length?" · Add-ons: "+BK.add.map(function(x){return PM[x.id].n+" "+PM[x.id].v[x.v][0]+" ×"+x.q}).join(", "):"")+(a?" · Affiliate "+a.c+" −"+a.p+"%":"")+(p.c?" · coupon −"+inr(p.c):"")+" · Total "+inr(p.n)}
+function isServiceableLocal(pin){
+if(!/^\d{6}$/.test(pin))return false;
+var prefix=parseInt(pin.slice(0,3),10);
+return prefix>=500 && prefix<=509;
+}
+function checkServiceability(pin,box,btn){
+if(!/^\d{6}$/.test(pin)){box.innerHTML="";btn.disabled=false;return}
+fetch(CFG.apiBase+"/serviceability?pincode="+encodeURIComponent(pin))
+.then(function(r){if(!r.ok)throw new Error();return r.json()})
+.then(function(d){applyServiceabilityUI(d.serviceable,box,btn)})
+.catch(function(){applyServiceabilityUI(isServiceableLocal(pin),box,btn)});
+}
+function applyServiceabilityUI(ok,box,btn){
+if(ok){
+box.innerHTML='<div class="ok-box">✓ Deliverable to your location</div>';
+btn.disabled=false;
+}else{
+box.innerHTML='<div class="err-box">not serviceable in your location yet</div>';
+btn.disabled=true;
+}
+}
 function bkInit(){
 var m=me();CP.a=!!(m&&m.coupon&&!m.coupon.used);bkR();
 var f=document.getElementById("bf"),locBtn=document.getElementById("bkloc"),locMsg=document.getElementById("bklocmsg"),srvBox=document.getElementById("bksrv"),subBtn=document.getElementById("bksub");
@@ -737,6 +787,12 @@ f.phone.value=m.phone;
 f.phone.readOnly=true;
 }
 }
+f.pincode.addEventListener("input",function(){
+locationCheckId++;
+verifiedCoords=null;
+subBtn.disabled=true;
+srvBox.innerHTML='<div class="err-box">Use My Location to verify delivery serviceability.</div>';
+});
 locBtn.onclick=function(){
 var checkId=++locationCheckId;
 verifiedCoords=null;
@@ -820,7 +876,6 @@ phone:d.get("phone"),
 pincode:pin,
 lat:verifiedCoords.lat,
 lng:verifiedCoords.lng,
-source:"gps",
 city:d.get("city"),
 state:d.get("state"),
 amt:Math.round(p.n),
